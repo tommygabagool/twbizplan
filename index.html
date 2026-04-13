@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="ThetaWire"/>
+<meta name="theme-color" content="#080e1a"/>
+<title>ThetaWire</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#080e1a;-webkit-text-size-adjust:100%;overflow:hidden}
+body{color:#e8f0ff;font-family:'Trebuchet MS','Gill Sans',sans-serif;-webkit-tap-highlight-color:transparent}
+#app{display:flex;flex-direction:column;height:100%}
+#header{background:#0d1626;border-bottom:1px solid #1a2d45;flex-shrink:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;display:flex;align-items:center;justify-content:space-between}
+#content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 16px}
+#bottomnav{background:#0d1626;border-top:1px solid #1a2d45;padding-bottom:env(safe-area-inset-bottom,0px);display:flex;flex-shrink:0;z-index:50}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px;background:none;border:none;min-height:54px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .15s}
+.nb-label{font-family:'Trebuchet MS',sans-serif;font-size:9px;letter-spacing:.04em;text-transform:uppercase}
+.nb-dot{width:4px;height:4px;border-radius:50%;background:#00c896;margin-top:1px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:#1a2d45;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#00c896;margin-top:-10px;box-shadow:0 0 0 3px rgba(0,200,150,.2)}
+::-webkit-scrollbar{display:none}
+table{border-collapse:collapse;width:100%}
+.stbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px}
+th{font-family:'Trebuchet MS',sans-serif;font-size:11px;color:#5a7090;text-transform:uppercase;letter-spacing:.07em;padding:8px 10px;border-bottom:1px solid #1a2d45;text-align:left;white-space:nowrap}
+td{font-size:13px;color:#e8f0ff;padding:9px 10px;border-bottom:1px solid #1e2e42;white-space:nowrap}
+.tr-alt{background:#0d1626}
+.card{background:#111d30;border:1px solid #1a2d45;border-radius:10px;padding:14px 16px}
+.stat{background:#111d30;border:1px solid #1a2d45;border-radius:8px;padding:12px 14px}
+.stat-label{font-family:'Trebuchet MS',sans-serif;font-size:10px;color:#5a7090;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.stat-val{font-family:'Courier New',monospace;font-size:20px;font-weight:700}
+.stat-sub{font-family:'Trebuchet MS',sans-serif;font-size:10px;color:#5a7090;margin-top:3px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g2c{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stitle{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.stitle-bar{width:3px;height:18px;background:#00c896;border-radius:2px}
+.stitle h2{font-family:Georgia,serif;font-size:18px;font-weight:400;color:#e8f0ff;margin:0}
+.stitle-sub{font-size:12px;color:#5a7090;padding-left:11px;margin-bottom:14px}
+.mb14{margin-bottom:14px}
+.mb20{margin-bottom:20px}
+.mb16{margin-bottom:16px}
+.mth20{margin-top:20px}
+.slider-row{margin-bottom:14px}
+.slider-top{display:flex;justify-content:space-between;margin-bottom:4px}
+.slider-lbl{font-size:12px;color:#5a7090}
+.slider-val{font-family:'Courier New',monospace;font-size:13px;color:#00c896;font-weight:700}
+.pvbtn{padding:7px 18px;font-size:12px;font-family:'Trebuchet MS',sans-serif;letter-spacing:.06em;background:transparent;color:#5a7090;border:1px solid #1a2d45;border-radius:20px;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
+.pvbtn.active{background:#00c896;color:#000;border-color:#00c896;font-weight:600}
+.ph-btn{padding:8px 16px;font-size:12px;font-family:'Trebuchet MS',sans-serif;white-space:nowrap;background:transparent;color:#5a7090;border:1px solid #1a2d45;border-radius:20px;cursor:pointer;flex-shrink:0;touch-action:manipulation}
+.check-item{background:#111d30;border:1px solid #1a2d45;border-left:3px solid #1a2d45;border-radius:10px;padding:14px 16px;cursor:pointer;display:flex;align-items:flex-start;gap:14px;transition:all .2s;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation}
+.check-box{width:26px;height:26px;border-radius:7px;border:2px solid #1a2d45;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s}
+.check-icon{display:none;color:#000;font-size:14px;font-weight:800;line-height:1}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;gap:16px;font-size:11px;color:#5a7090;margin:8px 0 16px}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend-line{width:16px;height:2px;display:inline-block}
+.legend-bar{width:14px;height:8px;display:inline-block;border-radius:2px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="header">
+    <div>
+      <div style="font-family:Georgia,serif;font-size:18px;color:#00c896;font-weight:700">ThetaWire</div>
+      <div style="font-size:10px;color:#5a7090">Business Plan 2025</div>
+    </div>
+    <div id="header-badge" style="background:#0a3028;border:1px solid rgba(0,200,150,.2);border-radius:6px;padding:4px 10px;font-size:11px;color:#00c896;font-family:'Trebuchet MS',sans-serif"></div>
+  </div>
+  <div id="content"></div>
+  <div id="bottomnav"></div>
+</div>
+<script>
+(function(){
+'use strict';
+
+var C={bg:'#080e1a',surface:'#0d1626',card:'#111d30',border:'#1a2d45',accent:'#00c896',accentDim:'#0a3028',dim:'#1e2e42',text:'#e8f0ff',muted:'#5a7090',amber:'#f0a040',red:'#e05060',blue:'#38bdf8',purple:'#a78bfa',pink:'#fb7185',yellow:'#fbbf24'};
+var FIXED=332,FREE_COST=0.42;
+
+var state={nav:'overview',price:15,freeU:500,conv:5,churn:5,tts:4.5,llm:0.5,checks:{},projView:'mrr',roadmapPhase:0};
+
+var CLUSTERS=[
+  {topic:'Stocks & Markets',src:'Polygon, Finnhub, FMP, FRED',out:'Trade / watch / avoid',color:C.accent},
+  {topic:'Sports Signals',src:'ESPN, Rotowire, Odds API',out:'Bet / DFS lineup / parlay',color:C.amber},
+  {topic:'Crypto',src:'CoinGecko, Glassnode',out:'Buy / sell / hold',color:C.purple},
+  {topic:'Macro & Policy',src:'FRED, Reuters, FT RSS',out:'Portfolio hedge / biz call',color:C.blue},
+  {topic:'Company News',src:'RSS + LLM extraction',out:'Long / short / risk',color:C.pink},
+  {topic:'Local News',src:'User-configured RSS',out:'Property / biz / civic',color:C.yellow}
+];
+
+var COMPS=[
+  {name:'Morning Brew',cat:'Newsletter',price:'Free / $10+',gap:'Generic, no audio or signals'},
+  {name:'Motley Fool',cat:'Finance',price:'$99/yr',gap:'Picks only, not personalized'},
+  {name:'Action Network',cat:'Sports Betting',price:'$8\u201320/mo',gap:'Sports only, no portfolio layer'},
+  {name:'Bloomberg Terminal',cat:'Finance',price:'$2,000+/mo',gap:'Enterprise, no personalization'},
+  {name:'Robinhood Snacks',cat:'Finance',price:'Free',gap:'Shallow, no custom signals'}
+];
+
+var PROJ=[
+  {m:'M1',free:50,paid:0,mrr:0,cost:278,pl:-278},
+  {m:'M2',free:120,paid:3,mrr:45,cost:332,pl:-287},
+  {m:'M3',free:250,paid:8,mrr:120,cost:403,pl:-283},
+  {m:'M4',free:400,paid:18,mrr:270,cost:484,pl:-214},
+  {m:'M5',free:500,paid:28,mrr:420,cost:622,pl:-202},
+  {m:'M6',free:600,paid:42,mrr:630,cost:688,pl:-58},
+  {m:'M7',free:700,paid:60,mrr:900,cost:762,pl:138},
+  {m:'M8',free:900,paid:82,mrr:1230,cost:860,pl:370},
+  {m:'M9',free:1100,paid:108,mrr:1620,cost:966,pl:654},
+  {m:'M10',free:1400,paid:140,mrr:2100,cost:1103,pl:997},
+  {m:'M11',free:1700,paid:178,mrr:2670,cost:1274,pl:1396},
+  {m:'M12',free:2000,paid:220,mrr:3300,cost:1458,pl:1842}
+];
+
+var PHASES=[
+  {id:'P0',label:'Foundation',time:'Complete \u2713',color:C.accent,items:[
+    {done:true,t:'Python pipeline \u2014 extractor, analyst, scorer'},
+    {done:true,t:'Supabase backend \u2014 auth, storage, DB'},
+    {done:true,t:'Financial APIs (Polygon, Finnhub, FMP, FRED, Tiingo)'},
+    {done:true,t:'THETAWIRE_BRAIN.md heuristic + self-learning loop'},
+    {done:true,t:'Alpaca paper trading + scorer feedback loop'},
+    {done:true,t:'Confluence scoring \u2014 dark pool, options, insider, congress'},
+    {done:false,t:'ElevenLabs TTS wired in with intro/outro stitching'}
+  ]},
+  {id:'P1',label:'V1 Launch',time:'Weeks 1\u20136',color:C.blue,items:[
+    {done:false,t:'Scheduler \u2192 GitHub Actions cron'},
+    {done:false,t:'Landing page \u2014 Vercel, email signup, sample brief'},
+    {done:false,t:'Supabase Auth + onboarding \u2014 tickers + topics'},
+    {done:false,t:'Podcast LLM prompt \u2014 cold open, transitions, sign-off'},
+    {done:false,t:'pydub intro/outro audio stitching'},
+    {done:false,t:'Daily email delivery via Resend'},
+    {done:false,t:'Stripe checkout \u2014 Free vs Premium $15/mo'},
+    {done:false,t:'Pipeline on Railway \u2014 5:30am daily run'}
+  ]},
+  {id:'P2',label:'Multi-Topic',time:'Weeks 7\u201312',color:C.amber,items:[
+    {done:false,t:'The Odds API \u2014 NFL, NBA, MLB, NHL lines'},
+    {done:false,t:'Rotowire RSS \u2014 injuries, lineups, weather'},
+    {done:false,t:'Sports confluence scorer'},
+    {done:false,t:'Expand interest profile \u2014 teams, leagues, bet types'},
+    {done:false,t:'Interest clustering \u2014 shared pipeline runs'},
+    {done:false,t:'Brief history page \u2014 30 days'},
+    {done:false,t:'A/B test brief length \u2014 4-min vs 8-min'}
+  ]},
+  {id:'P3',label:'Retention',time:'Months 4\u20136',color:C.purple,items:[
+    {done:false,t:'Prediction outcome scoring \u2014 calls vs results'},
+    {done:false,t:'Accuracy stats dashboard for users'},
+    {done:false,t:'Referral program \u2014 1 month free per referral'},
+    {done:false,t:'Saturday weekly deep-dive audio edition'},
+    {done:false,t:'Crypto cluster \u2014 CoinGecko + Glassnode'},
+    {done:false,t:'Mobile-first PWA'}
+  ]},
+  {id:'P4',label:'Scale',time:'Months 7\u201312',color:C.pink,items:[
+    {done:false,t:'Product Hunt launch'},
+    {done:false,t:'Paid Twitter/X + Reddit ads \u2014 $200\u2013500/mo'},
+    {done:false,t:'Higher tier \u2014 $25/mo deep signal access'},
+    {done:false,t:'SEO content \u2014 2\u20134 articles/month'},
+    {done:false,t:'Prefect Cloud for orchestration'},
+    {done:false,t:'Evaluate native iOS/Android vs PWA'}
+  ]}
+];
+
+var CHECKS=[
+  {id:'pipeline',t:'Pipeline runs daily without intervention',d:'7 consecutive days, zero manual restarts'},
+  {id:'quality',t:"Brief quality is something you'd pay for",d:'Listen to 10 consecutive briefs and feel informed'},
+  {id:'landing',t:'Landing page converts cold visitors',d:'At least 15% email signup rate from test traffic'},
+  {id:'audio',t:'Audio sounds like a podcast, not a robot',d:'3 people listen \u2014 none mention the voice quality'},
+  {id:'stripe',t:'Stripe checkout works end-to-end',d:'A real card completes a transaction successfully'},
+  {id:'beta',t:'10 beta users received briefs for 14 days',d:'Zero failures, feedback from at least 5 users'}
+];
+
+// ── SVG Chart Helpers ─────────────────────────────────────────────
+
+function mkTicks(minV,maxV){
+  var range=maxV-minV||1,mag=Math.pow(10,Math.floor(Math.log10(range/4)));
+  var step=Math.ceil((range/4)/mag)*mag||1,ticks=[],start=Math.ceil(minV/step)*step;
+  for(var v=start;v<=maxV+step*.01;v+=step)ticks.push(Math.round(v));
+  return ticks;
+}
+function fY(v){return v>=1000?'$'+(v/1000)+'k':v<=-1000?'-$'+(Math.abs(v)/1000)+'k':'$'+v;}
+
+function mkLineChart(data,series){
+  var W=300,H=155,pL=44,pR=8,pT=8,pB=20,cW=W-pL-pR,cH=H-pT-pB,n=data.length;
+  var allV=[];series.forEach(function(s){data.forEach(function(d){allV.push(d[s.key]);});});
+  var minV=Math.min.apply(null,[0].concat(allV)),maxV=Math.max.apply(null,allV),range=maxV-minV||1;
+  function px(i){return pL+(i/(n-1))*cW;}
+  function py(v){return pT+cH-((v-minV)/range)*cH;}
+  var ticks=mkTicks(minV,maxV),skip=Math.ceil(n/6),out='';
+  ticks.forEach(function(v){
+    out+='<line x1="'+pL+'" x2="'+(W-pR)+'" y1="'+py(v)+'" y2="'+py(v)+'" stroke="'+C.dim+'" stroke-width=".5" stroke-dasharray="3 3"/>';
+    out+='<text x="'+(pL-4)+'" y="'+(py(v)+4)+'" text-anchor="end" font-size="9" fill="'+C.muted+'" font-family="Courier New,monospace">'+fY(v)+'</text>';
+  });
+  if(minV<0)out+='<line x1="'+pL+'" x2="'+(W-pR)+'" y1="'+py(0)+'" y2="'+py(0)+'" stroke="'+C.muted+'" stroke-width="1" stroke-dasharray="4 3"/>';
+  data.forEach(function(d,i){if(i%skip===0)out+='<text x="'+px(i)+'" y="'+(H-2)+'" text-anchor="middle" font-size="9" fill="'+C.muted+'" font-family="Trebuchet MS,sans-serif">'+(d.m||'')+'</text>';});
+  series.forEach(function(s){
+    var pts=data.map(function(d,i){return px(i)+','+py(d[s.key]);}).join(' ');
+    out+='<polyline points="'+pts+'" fill="none" stroke="'+s.color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'+(s.dashed?' stroke-dasharray="6 3"':'')+'/>';
+    out+='<circle cx="'+px(n-1)+'" cy="'+py(data[n-1][s.key])+'" r="3" fill="'+s.color+'"/>';
+  });
+  return '<svg viewBox="0 0 '+W+' '+H+'" class="chart-svg">'+out+'</svg>';
+}
+
+function mkBarChart(data,yKey,colorFn){
+  var W=300,H=155,pL=44,pR=8,pT=8,pB=20,cW=W-pL-pR,cH=H-pT-pB,n=data.length;
+  var allV=data.map(function(d){return d[yKey];});
+  var minV=Math.min.apply(null,[0].concat(allV)),maxV=Math.max.apply(null,allV),range=maxV-minV||1;
+  function py(v){return pT+cH-((v-minV)/range)*cH;}
+  var zero=py(0),barW=(cW/n)*.6,ticks=mkTicks(minV,maxV),skip=Math.ceil(n/6),out='';
+  ticks.forEach(function(v){
+    out+='<line x1="'+pL+'" x2="'+(W-pR)+'" y1="'+py(v)+'" y2="'+py(v)+'" stroke="'+C.dim+'" stroke-width=".5" stroke-dasharray="3 3"/>';
+    out+='<text x="'+(pL-4)+'" y="'+(py(v)+4)+'" text-anchor="end" font-size="9" fill="'+C.muted+'" font-family="Courier New,monospace">'+fY(v)+'</text>';
+  });
+  out+='<line x1="'+pL+'" x2="'+(W-pR)+'" y1="'+zero+'" y2="'+zero+'" stroke="'+C.muted+'" stroke-width="1"/>';
+  data.forEach(function(d,i){
+    var v=d[yKey],bx=pL+(i/n)*cW+(cW/n-barW)/2,by=v>=0?py(v):zero,bh=Math.max(Math.abs(py(v)-zero),1);
+    out+='<rect x="'+bx+'" y="'+by+'" width="'+barW+'" height="'+bh+'" fill="'+colorFn(v)+'" rx="2"/>';
+    if(i%skip===0)out+='<text x="'+(pL+(i/n)*cW+(cW/n)/2)+'" y="'+(H-2)+'" text-anchor="middle" font-size="9" fill="'+C.muted+'" font-family="Trebuchet MS,sans-serif">'+(d.m||'')+'</text>';
+  });
+  return '<svg viewBox="0 0 '+W+' '+H+'" class="chart-svg">'+out+'</svg>';
+}
+
+function mkStackedBar(data){
+  var W=300,H=155,pL=44,pR=8,pT=8,pB=20,cW=W-pL-pR,cH=H-pT-pB,n=data.length;
+  var maxV=Math.max.apply(null,data.map(function(d){return d.free+d.paid;}));
+  function py(v){return pT+cH-(v/maxV)*cH;}
+  var barW=(cW/n)*.6,skip=Math.ceil(n/6),ticks=[0,Math.round(maxV*.5/100)*100,maxV],out='';
+  ticks.forEach(function(v){
+    out+='<line x1="'+pL+'" x2="'+(W-pR)+'" y1="'+py(v)+'" y2="'+py(v)+'" stroke="'+C.dim+'" stroke-width=".5" stroke-dasharray="3 3"/>';
+    out+='<text x="'+(pL-4)+'" y="'+(py(v)+4)+'" text-anchor="end" font-size="9" fill="'+C.muted+'" font-family="Courier New,monospace">'+(v>=1000?(v/1000)+'k':v)+'</text>';
+  });
+  data.forEach(function(d,i){
+    var bx=pL+(i/n)*cW+(cW/n-barW)/2,fH=(d.free/maxV)*cH,pH=(d.paid/maxV)*cH;
+    out+='<rect x="'+bx+'" y="'+(pT+cH-fH-pH)+'" width="'+barW+'" height="'+fH+'" fill="'+C.dim+'"/>';
+    out+='<rect x="'+bx+'" y="'+(pT+cH-pH)+'" width="'+barW+'" height="'+Math.max(pH,1)+'" fill="'+C.accent+'" rx="2"/>';
+    if(i%skip===0)out+='<text x="'+(pL+(i/n)*cW+(cW/n)/2)+'" y="'+(H-2)+'" text-anchor="middle" font-size="9" fill="'+C.muted+'" font-family="Trebuchet MS,sans-serif">'+(d.m||'')+'</text>';
+  });
+  return '<svg viewBox="0 0 '+W+' '+H+'" class="chart-svg">'+out+'</svg>';
+}
+
+function mkFinChart(price,vc,freeU){
+  var data=[10,25,50,100,200,300,500,750,1000].map(function(u){return{m:u>=1000?(u/1000)+'k':String(u),rev:u*price,cost:Math.round(FIXED+u*vc+freeU*FREE_COST)};});
+  return mkLineChart(data,[{key:'rev',color:C.accent},{key:'cost',color:C.red,dashed:true}]);
+}
+
+// ── UI Fragments ──────────────────────────────────────────────────
+
+function mkSTitle(title,sub){
+  return '<div class="mb14"><div class="stitle"><div class="stitle-bar"></div><h2>'+title+'</h2></div>'+(sub?'<div class="stitle-sub">'+sub+'</div>':'')+'</div>';
+}
+
+function mkStat(label,value,sub,color){
+  return '<div class="stat" style="border-top:2px solid '+(color||C.accent)+'"><div class="stat-label">'+label+'</div><div class="stat-val" style="color:'+(color||C.accent)+'">'+value+'</div>'+(sub?'<div class="stat-sub">'+sub+'</div>':'')+'</div>';
+}
+
+function mkSlider(id,label,value,min,max,step,fmtStr){
+  return '<div class="slider-row"><div class="slider-top"><span class="slider-lbl">'+label+'</span><span class="slider-val" id="sv-'+id+'">'+fmtStr+'</span></div><input type="range" id="sl-'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" oninput="onSlider(\''+id+'\',+this.value)"></div>';
+}
+
+function mkTable(headers,rows){
+  var h='<thead><tr>'+headers.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead>';
+  var b='<tbody>'+rows.map(function(row,ri){
+    return '<tr'+(ri%2===0?' class="tr-alt"':'')+'>'+row.map(function(cell){
+      var txt=(cell&&cell.text!==undefined)?cell.text:cell;
+      var col=(cell&&cell.color)?cell.color:C.text;
+      var ff=(cell&&cell.mono)?'font-family:\'Courier New\',monospace;':'';
+      var fw=(cell&&cell.bold)?'font-weight:600;':'';
+      var ws=(cell&&cell.nowrap)?'white-space:nowrap;':'';
+      return '<td style="color:'+col+';'+ff+fw+ws+'">'+txt+'</td>';
+    }).join('')+'</tr>';
+  }).join('')+'</tbody>';
+  return '<table>'+h+b+'</table>';
+}
+
+// ── Financials Logic ──────────────────────────────────────────────
+
+function calcFin(){
+  var vc=+(state.tts+state.llm+0.2).toFixed(2);
+  var margin=+(state.price-vc).toFixed(2);
+  var overhead=FIXED+state.freeU*FREE_COST;
+  var be=margin>0?Math.ceil(overhead/margin):null;
+  var ltv=state.churn>0?Math.round(margin/(state.churn/100)):0;
+  var pctM=margin>0?((margin/state.price)*100).toFixed(0):'0';
+  var paidFromFree=Math.round(state.freeU*(state.conv/100));
+  return {vc:vc,margin:margin,overhead:overhead,be:be,ltv:ltv,pctM:pctM,paidFromFree:paidFromFree};
+}
+
+function sliderFmt(id,v){
+  if(id==='price')return'$'+v+'/mo';
+  if(id==='freeU')return v.toLocaleString();
+  if(id==='conv')return v+'%';
+  if(id==='churn')return v+'%';
+  if(id==='tts')return'$'+v.toFixed(2);
+  if(id==='llm')return'$'+v.toFixed(2);
+  return String(v);
+}
+
+window.onSlider=function(id,v){
+  state[id]=v;
+  var el=document.getElementById('sv-'+id);
+  if(el)el.textContent=sliderFmt(id,v);
+  var f=calcFin();
+  var beColor=f.be===null?C.red:f.be<100?C.accent:f.be<300?C.amber:C.red;
+  setEl('m-be',f.be===null?'\u221e':f.be,beColor);
+  setEl('m-margin',f.pctM+'%',f.margin>5?C.accent:C.red);
+  setEl('m-margin-sub','$'+f.margin+'/user',null);
+  setEl('m-paid',f.paidFromFree,C.blue);
+  setEl('m-ltv','$'+f.ltv,C.purple);
+  setEl('m-vc','$'+f.vc,C.accent);
+  var chart=document.getElementById('fin-chart');
+  if(chart)chart.innerHTML=mkFinChart(state.price,f.vc,state.freeU);
+  updateBETable(f);
+};
+
+function setEl(id,val,color){
+  var el=document.getElementById(id);
+  if(!el)return;
+  if(color)el.style.color=color;
+  el.textContent=val;
+}
+
+function updateBETable(f){
+  var tbody=document.getElementById('be-tbody');
+  if(!tbody)return;
+  var rows='';
+  [10,12,15,18,22].forEach(function(p,i){
+    var cm=+(p-f.vc).toFixed(2),bep=cm>0?Math.ceil(f.overhead/cm):'\u221e',sel=p===state.price;
+    var beColor=typeof bep==='number'?(bep<100?C.accent:bep<300?C.amber:C.red):C.red;
+    rows+='<tr style="background:'+(sel?C.accentDim:i%2===0?C.surface:'transparent')+';cursor:pointer" onclick="onSlider(\'price\','+p+')">';
+    rows+='<td style="text-align:center;font-family:\'Courier New\',monospace;color:'+(sel?C.accent:C.text)+';font-weight:'+(sel?700:400)+'">$'+p+'</td>';
+    rows+='<td style="text-align:center;font-family:\'Courier New\',monospace;color:'+(cm>0?C.accent:C.red)+'">$'+cm+'</td>';
+    rows+='<td style="text-align:center;color:'+C.muted+'">'+((cm/p)*100).toFixed(0)+'%</td>';
+    rows+='<td style="text-align:center;font-family:\'Courier New\',monospace;font-weight:600;color:'+beColor+'">'+bep+'</td>';
+    rows+='</tr>';
+  });
+  tbody.innerHTML=rows;
+}
+
+// ── Projections ───────────────────────────────────────────────────
+
+window.onProjView=function(v){
+  state.projView=v;
+  ['mrr','users','pl'].forEach(function(k){
+    var btn=document.getElementById('pvbtn-'+k);
+    if(btn){btn.className=k===v?'pvbtn active':'pvbtn';}
+  });
+  var chart=document.getElementById('proj-chart');
+  if(chart){
+    if(v==='mrr')chart.innerHTML=mkLineChart(PROJ,[{key:'mrr',color:C.accent},{key:'cost',color:C.red,dashed:true}]);
+    if(v==='users')chart.innerHTML=mkStackedBar(PROJ);
+    if(v==='pl')chart.innerHTML=mkBarChart(PROJ,'pl',function(val){return val>=0?C.accent:C.red;});
+  }
+  var leg=document.getElementById('proj-legend');
+  if(leg){
+    if(v==='mrr')leg.innerHTML='<span><span class="legend-line" style="background:'+C.accent+'"></span>MRR</span><span><span class="legend-line" style="background:'+C.red+'"></span>Cost</span>';
+    if(v==='users')leg.innerHTML='<span><span class="legend-bar" style="background:'+C.accent+'"></span>Paid</span><span><span class="legend-bar" style="background:'+C.dim+'"></span>Free</span>';
+    if(v==='pl')leg.innerHTML='';
+  }
+};
+
+// ── Roadmap ───────────────────────────────────────────────────────
+
+function mkPhaseContent(idx){
+  var phase=PHASES[idx],done=phase.items.filter(function(i){return i.done;}).length;
+  var pct=Math.round((done/phase.items.length)*100);
+  var out='<div class="card" style="border-left:4px solid '+phase.color+';margin-bottom:16px">';
+  out+='<div style="display:flex;justify-content:space-between;align-items:center">';
+  out+='<div><div style="font-size:10px;color:'+phase.color+';text-transform:uppercase;letter-spacing:.1em">'+phase.id+'</div><div style="font-family:Georgia,serif;font-size:20px;color:'+C.text+';margin:3px 0 2px">'+phase.label+'</div></div>';
+  out+='<div style="background:'+C.surface+';border:1px solid '+C.border+';border-radius:6px;padding:5px 11px;font-family:\'Courier New\',monospace;font-size:12px;color:'+C.muted+'">'+phase.time+'</div>';
+  out+='</div>';
+  out+='<div style="margin-top:12px;height:5px;background:'+C.dim+';border-radius:3px;overflow:hidden"><div style="height:100%;background:'+phase.color+';border-radius:3px;width:'+pct+'%;transition:width .3s"></div></div>';
+  out+='<div style="text-align:right;font-size:11px;color:'+C.muted+';margin-top:4px">'+done+'/'+phase.items.length+' complete</div>';
+  out+='</div>';
+  out+='<div style="display:grid;gap:8px">';
+  phase.items.forEach(function(item,ii){
+    out+='<div class="card" style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px">';
+    out+='<div style="width:22px;height:22px;border-radius:50%;border:2px solid '+(item.done?phase.color:C.border)+';background:'+(item.done?phase.color:'transparent')+';display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">';
+    if(item.done)out+='<span style="color:#000;font-size:12px;font-weight:800">\u2713</span>';
+    out+='</div>';
+    out+='<div style="font-size:13px;color:'+(item.done?C.muted:C.text)+';text-decoration:'+(item.done?'line-through':'none')+';line-height:1.5;flex:1">'+item.t+'</div>';
+    if(item.done)out+='<div style="font-size:10px;color:'+phase.color+';flex-shrink:0;margin-top:3px">Done</div>';
+    out+='</div>';
+  });
+  out+='</div>';
+  return out;
+}
+
+window.onPhase=function(idx){
+  state.roadmapPhase=idx;
+  document.querySelectorAll('.ph-btn').forEach(function(btn,bi){
+    btn.style.background=bi===idx?PHASES[idx].color:'transparent';
+    btn.style.color=bi===idx?'#000':C.muted;
+    btn.style.borderColor=bi===idx?PHASES[idx].color:C.border;
+    btn.style.fontWeight=bi===idx?'600':'400';
+  });
+  var content=document.getElementById('roadmap-content');
+  if(content)content.innerHTML=mkPhaseContent(idx);
+};
+
+// ── Checklist ─────────────────────────────────────────────────────
+
+function checkDoneCount(){return Object.keys(state.checks).filter(function(k){return state.checks[k];}).length;}
+
+function updateCheckProgress(){
+  var done=checkDoneCount(),total=CHECKS.length,allDone=done===total;
+  var bar=document.getElementById('ck-bar');
+  if(bar)bar.style.width=Math.round((done/total)*100)+'%';
+  var bcolor=allDone?C.accent:C.amber;
+  if(bar){bar.style.background=bcolor;}
+  var header=document.getElementById('ck-header');
+  if(header)header.style.borderTopColor=bcolor;
+  var count=document.getElementById('ck-count');
+  if(count){count.textContent=done+'/'+total;count.style.color=bcolor;}
+  var msg=document.getElementById('ck-msg');
+  if(msg)msg.style.display=allDone?'block':'none';
+}
+
+window.onCheck=function(id){
+  state.checks[id]=!state.checks[id];
+  var isDone=state.checks[id];
+  var item=document.querySelector('[data-checkid="'+id+'"]');
+  if(!item)return;
+  item.style.borderLeftColor=isDone?C.accent:C.border;
+  item.style.background=isDone?C.accentDim:C.card;
+  var box=item.querySelector('.check-box');
+  if(box){box.style.background=isDone?C.accent:'transparent';box.style.borderColor=isDone?C.accent:C.border;}
+  var icon=item.querySelector('.check-icon');
+  if(icon)icon.style.display=isDone?'block':'none';
+  var title=item.querySelector('.ck-title');
+  if(title){title.style.color=isDone?C.accent:C.text;title.style.fontWeight=isDone?'600':'400';}
+  updateCheckProgress();
+};
+
+// ── Section Renderers ─────────────────────────────────────────────
+
+function renderOverview(){
+  var out='<div>';
+  out+='<div style="margin-bottom:24px"><div style="font-family:Georgia,serif;font-size:32px;color:'+C.text+';line-height:1.1">ThetaWire</div><div style="font-family:\'Trebuchet MS\',sans-serif;font-size:13px;color:'+C.accent+';font-style:italic;margin:4px 0 10px">Every Morning. Every Edge.</div><div style="font-size:13px;color:'+C.muted+';line-height:1.7">Personalized daily podcast briefings \u2014 finance, sports betting signals, crypto, macro &amp; local news. Signal scoring, not noise aggregation.</div></div>';
+  out+='<div class="g2 mb20">'+mkStat('Launch Price','$15/mo','Premium tier')+mkStat('Break-even','~55 users','Paid subscribers',C.amber)+mkStat('Month 12 MRR','$3,300','Conservative model',C.blue)+mkStat('Cash-flow+','Month 7','Base growth rate',C.purple)+'</div>';
+  out+=mkSTitle('Topic Clusters','Every category drives a downstream action');
+  out+='<div class="g2c mb20">'+CLUSTERS.map(function(c){return'<div class="card" style="border-left:3px solid '+c.color+'"><div style="font-size:12px;font-weight:600;color:'+C.text+';margin-bottom:3px">'+c.topic+'</div><div style="font-size:10px;color:'+C.muted+';margin-bottom:4px">'+c.src+'</div><div style="font-size:11px;color:'+c.color+';font-style:italic">'+c.out+'</div></div>';}).join('')+'</div>';
+  out+=mkSTitle('Free vs Premium');
+  out+='<div class="stbl">'+mkTable(['Feature','Free','$15/mo'],[
+    [{text:'Daily text brief'},{text:'3 topics',color:C.muted},{text:'Unlimited',color:C.accent}],
+    [{text:'Tickers / teams'},{text:'3\u20135',color:C.muted},{text:'Unlimited',color:C.accent}],
+    [{text:'Confluence detail'},{text:'H/M/L only',color:C.muted},{text:'Full breakdown',color:C.accent}],
+    [{text:'Audio podcast'},{text:'\u2014',color:C.dim},{text:'Daily + weekly',color:C.accent}],
+    [{text:'Sports betting'},{text:'\u2014',color:C.dim},{text:'Full scoring',color:C.accent}],
+    [{text:'Brief history'},{text:'7 days',color:C.muted},{text:'Full archive',color:C.accent}]
+  ])+'</div>';
+  out+='<div style="height:20px"></div></div>';
+  return out;
+}
+
+function renderMarket(){
+  var out='<div>';
+  out+=mkSTitle('Total Addressable Market');
+  out+='<div style="display:grid;gap:10px;margin-bottom:20px">'+[{label:'Financial Newsletter & Intel',value:'$3.1B',note:'8% CAGR',color:C.accent},{label:'Sports Betting Analytics/DFS',value:'$2.5B',note:'US market post-legalization',color:C.amber},{label:'Audio & Podcast Subscriptions',value:'$4.0B',note:'13% CAGR',color:C.purple}].map(function(m){return'<div class="card" style="display:flex;align-items:center;gap:14px;border-left:3px solid '+m.color+'"><div style="font-family:\'Courier New\',monospace;font-size:22px;color:'+m.color+';min-width:60px">'+m.value+'</div><div><div style="font-size:13px;color:'+C.text+'">'+m.label+'</div><div style="font-size:11px;color:'+C.muted+'">'+m.note+'</div></div></div>';}).join('')+'</div>';
+  out+=mkSTitle('Competitive Landscape');
+  out+='<div class="stbl">'+mkTable(['Competitor','Category','Price','Gap'],COMPS.map(function(c){return[{text:c.name,bold:true,nowrap:true},{text:c.cat,color:C.muted,nowrap:true},{text:c.price,color:C.amber,mono:true,nowrap:true},{text:c.gap,color:C.accent}];}))+'</div>';
+  out+='<div style="height:20px"></div>';
+  out+=mkSTitle('Customer Profiles');
+  out+='<div style="display:grid;gap:10px;margin-bottom:20px">'+[{label:'Primary',name:'Retail Investor + Sports Fan',age:'25\u201345',desc:'Tracks 5\u201320 stocks, watches sports seriously. Pays for newsletters. Listens during commute.',wtp:'$12\u201318/mo',color:C.accent},{label:'Secondary',name:'Sports Bettor Who Invests',age:'22\u201338',desc:'DFS, sports betting, and a brokerage account. High WTP for proven signals.',wtp:'$15\u201322/mo',color:C.amber},{label:'Tertiary',name:'Busy Professional',age:'30\u201350',desc:'Holds a 401k, wants to feel informed without 45 minutes of reading.',wtp:'$10\u201315/mo',color:C.purple}].map(function(p){return'<div class="card" style="border-top:2px solid '+p.color+'"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px"><div><div style="font-size:10px;color:'+p.color+';text-transform:uppercase;letter-spacing:.1em">'+p.label+'</div><div style="font-size:14px;font-weight:600;color:'+C.text+';margin-top:2px">'+p.name+'</div><div style="font-size:11px;color:'+C.muted+'">Age '+p.age+'</div></div><div style="background:'+p.color+'22;border:1px solid '+p.color+'55;border-radius:6px;padding:4px 10px;font-size:11px;color:'+p.color+';font-family:\'Courier New\',monospace;white-space:nowrap">'+p.wtp+'</div></div><div style="font-size:12px;color:'+C.muted+';line-height:1.6">'+p.desc+'</div></div>';}).join('')+'</div>';
+  out+=mkSTitle('Marketing Phases');
+  out+='<div style="display:grid;gap:10px">'+[{phase:'Phase 1',label:'Beta Launch',time:'Months 1\u20133',color:C.accent,items:['Waitlist landing page + email capture','Twitter/X: post one public signal daily','Reddit: r/investing, r/sportsbetting, r/DraftKings','30-day free premium trial for first 100','Target: 200\u2013400 free users']},{phase:'Phase 2',label:'Paid Conversion',time:'Months 4\u20136',color:C.blue,items:['Email sequence D7/D14/D30 \u2014 missed signals','Audio player paywall with Upgrade CTA','Referral: 1 month free per referred user','Affiliate outreach to finance/sports YouTube','Target: 15\u201340 paid users']},{phase:'Phase 3',label:'Growth',time:'Months 7\u201312',color:C.amber,items:['Paid social: Twitter/X + Reddit $200\u2013500/mo','SEO: personalized brief, sports intel 2025','Product Hunt launch','Podcast guest spots / sponsorships','Target: 200\u2013300 paid users']}].map(function(p){return'<div class="card" style="border-left:3px solid '+p.color+'"><div style="font-size:10px;color:'+p.color+';text-transform:uppercase;letter-spacing:.1em">'+p.phase+' \u2014 '+p.time+'</div><div style="font-size:14px;font-weight:600;color:'+C.text+';margin:3px 0 10px">'+p.label+'</div>'+p.items.map(function(it){return'<div style="display:flex;gap:8px;margin-bottom:5px"><span style="color:'+p.color+';font-size:13px;flex-shrink:0">\u203a</span><span style="font-size:12px;color:'+C.muted+';line-height:1.5">'+it+'</span></div>';}).join('')+'</div>';}).join('')+'</div>';
+  out+='<div style="height:20px"></div></div>';
+  return out;
+}
+
+function renderFinancials(){
+  var f=calcFin();
+  var beColor=f.be===null?C.red:f.be<100?C.accent:f.be<300?C.amber:C.red;
+  var out='<div>';
+  out+='<div class="g2 mb16">';
+  out+='<div class="stat" style="border-top:2px solid '+beColor+'"><div class="stat-label">Break-even</div><div class="stat-val" id="m-be" style="color:'+beColor+'">'+(f.be===null?'\u221e':f.be)+'</div><div class="stat-sub">paid users</div></div>';
+  out+='<div class="stat" style="border-top:2px solid '+(f.margin>5?C.accent:C.red)+'"><div class="stat-label">Unit Margin</div><div class="stat-val" id="m-margin" style="color:'+(f.margin>5?C.accent:C.red)+'">'+f.pctM+'%</div><div class="stat-sub" id="m-margin-sub">$'+f.margin+'/user</div></div>';
+  out+='<div class="stat" style="border-top:2px solid '+C.blue+'"><div class="stat-label">Paid from Free</div><div class="stat-val" id="m-paid" style="color:'+C.blue+'">'+f.paidFromFree+'</div><div class="stat-sub">At '+state.conv+'% conv</div></div>';
+  out+='<div class="stat" style="border-top:2px solid '+C.purple+'"><div class="stat-label">LTV</div><div class="stat-val" id="m-ltv" style="color:'+C.purple+'">'+'$'+f.ltv+'</div><div class="stat-sub">At '+state.churn+'% churn</div></div>';
+  out+='</div>';
+  out+='<div class="card mb16"><div style="font-size:11px;color:'+C.muted+';text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">Pricing &amp; Scale</div>';
+  out+=mkSlider('price','Price / month',state.price,8,25,1,'$'+state.price+'/mo');
+  out+=mkSlider('freeU','Free users',state.freeU,0,5000,50,state.freeU.toLocaleString());
+  out+=mkSlider('conv','Free \u2192 paid %',state.conv,1,20,1,state.conv+'%');
+  out+=mkSlider('churn','Monthly churn',state.churn,1,15,1,state.churn+'%');
+  out+='</div>';
+  out+='<div class="card mb16"><div style="font-size:11px;color:'+C.muted+';text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">Variable Cost / Premium User</div>';
+  out+=mkSlider('tts','TTS (ElevenLabs)',state.tts,0.5,12,0.5,'$'+state.tts.toFixed(2));
+  out+=mkSlider('llm','LLM (Claude API)',state.llm,0.1,3,0.1,'$'+state.llm.toFixed(2));
+  out+='<div style="border-top:1px solid '+C.border+';padding-top:12px;margin-top:4px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;color:'+C.muted+'">Storage + delivery</span><span style="font-family:\'Courier New\',monospace;font-size:12px;color:'+C.muted+'">$0.20</span></div><div style="display:flex;justify-content:space-between"><span style="font-size:13px;font-weight:600;color:'+C.text+'">Total variable / user</span><span id="m-vc" style="font-family:\'Courier New\',monospace;font-size:15px;color:'+C.accent+';font-weight:700">$'+f.vc+'</span></div></div></div>';
+  out+=mkSTitle('Revenue vs Cost');
+  out+='<div id="fin-chart">'+mkFinChart(state.price,f.vc,state.freeU)+'</div>';
+  out+='<div class="legend"><span><span class="legend-line" style="background:'+C.accent+'"></span>Revenue</span><span><span class="legend-line" style="background:'+C.red+'"></span>Total Cost</span></div>';
+  out+=mkSTitle('Break-even by Price Point','Tap a row to set active price');
+  out+='<div class="stbl"><table><thead><tr>'+['Price','Margin','Margin %','Break-even'].map(function(h){return'<th style="text-align:center">'+h+'</th>';}).join('')+'</tr></thead><tbody id="be-tbody"></tbody></table></div>';
+  out+='<div style="height:20px"></div>';
+  out+=mkSTitle('Fixed Cost Stack');
+  out+='<div class="stbl">'+mkTable(['Service','Plan','$/mo'],[
+    [{text:'Polygon.io',bold:true,nowrap:true},{text:'Developer',color:C.muted,nowrap:true},{text:'$79',color:C.amber,mono:true,nowrap:true}],
+    [{text:'Finnhub',bold:true,nowrap:true},{text:'Professional',color:C.muted,nowrap:true},{text:'$50',color:C.amber,mono:true,nowrap:true}],
+    [{text:'FMP',bold:true,nowrap:true},{text:'Professional',color:C.muted,nowrap:true},{text:'$49',color:C.amber,mono:true,nowrap:true}],
+    [{text:'Tiingo',bold:true,nowrap:true},{text:'Power',color:C.muted,nowrap:true},{text:'$10',color:C.amber,mono:true,nowrap:true}],
+    [{text:'FRED',bold:true,nowrap:true},{text:'Free',color:C.muted,nowrap:true},{text:'$0',color:C.muted,mono:true,nowrap:true}],
+    [{text:'The Odds API',bold:true,nowrap:true},{text:'Basic',color:C.muted,nowrap:true},{text:'$0\u201350',color:C.amber,mono:true,nowrap:true}],
+    [{text:'Supabase',bold:true,nowrap:true},{text:'Pro',color:C.muted,nowrap:true},{text:'$25',color:C.amber,mono:true,nowrap:true}],
+    [{text:'Railway',bold:true,nowrap:true},{text:'Starter',color:C.muted,nowrap:true},{text:'$15',color:C.amber,mono:true,nowrap:true}],
+    [{text:'ElevenLabs',bold:true,nowrap:true},{text:'Creator\u2192Pro',color:C.muted,nowrap:true},{text:'$22\u201399',color:C.amber,mono:true,nowrap:true}],
+    [{text:'Domain + email',bold:true,nowrap:true},{text:'Misc',color:C.muted,nowrap:true},{text:'$5',color:C.amber,mono:true,nowrap:true}],
+    [{text:'Total Fixed',bold:true,nowrap:true,color:C.accent},{text:'',color:C.muted,nowrap:true},{text:'$332/mo',color:C.accent,mono:true,bold:true,nowrap:true}]
+  ])+'</div>';
+  out+='<div style="height:20px"></div></div>';
+  return out;
+}
+
+function renderProjections(){
+  var v=state.projView;
+  var out='<div>';
+  out+='<div class="g2 mb16">'+mkStat('Month 12 MRR','$3,300','220 paid users')+mkStat('Cash-flow+','Month 7','$138/mo profit',C.amber)+mkStat('Year 1 Revenue','~$16K','Cumulative',C.blue)+mkStat('LTV (5% churn)','~$113','Per paid user',C.purple)+'</div>';
+  out+='<div style="display:flex;gap:6px;margin-bottom:16px"><button id="pvbtn-mrr" class="pvbtn'+(v==='mrr'?' active':'')+'" onclick="onProjView(\'mrr\')">MRR</button><button id="pvbtn-users" class="pvbtn'+(v==='users'?' active':'')+'" onclick="onProjView(\'users\')">Users</button><button id="pvbtn-pl" class="pvbtn'+(v==='pl'?' active':'')+'" onclick="onProjView(\'pl\')">P/L</button></div>';
+  out+='<div id="proj-chart">';
+  if(v==='mrr')out+=mkLineChart(PROJ,[{key:'mrr',color:C.accent},{key:'cost',color:C.red,dashed:true}]);
+  if(v==='users')out+=mkStackedBar(PROJ);
+  if(v==='pl')out+=mkBarChart(PROJ,'pl',function(val){return val>=0?C.accent:C.red;});
+  out+='</div>';
+  out+='<div id="proj-legend" class="legend">';
+  if(v==='mrr')out+='<span><span class="legend-line" style="background:'+C.accent+'"></span>MRR</span><span><span class="legend-line" style="background:'+C.red+'"></span>Cost</span>';
+  if(v==='users')out+='<span><span class="legend-bar" style="background:'+C.accent+'"></span>Paid</span><span><span class="legend-bar" style="background:'+C.dim+'"></span>Free</span>';
+  out+='</div>';
+  out+=mkSTitle('Month-by-Month');
+  out+='<div class="stbl">'+mkTable(['Mo','Free','Paid','MRR','P/L'],PROJ.map(function(r){return[{text:r.m,color:C.muted,mono:true,nowrap:true},{text:r.free.toLocaleString(),color:C.muted,nowrap:true},{text:r.paid,color:C.accent,bold:true,nowrap:true},{text:'$'+r.mrr.toLocaleString(),mono:true,nowrap:true},{text:(r.pl>=0?'+$':'-$')+Math.abs(r.pl).toLocaleString(),color:r.pl>=0?C.accent:C.red,mono:true,bold:true,nowrap:true}];}))+'</div>';
+  out+='<div style="height:20px"></div>';
+  out+=mkSTitle('Year 2 Scenarios');
+  out+='<div style="display:grid;gap:10px">'+[{label:'Conservative',users:'500',mrr:'$7,500',profit:'$38K',note:'5% conv, word-of-mouth only',color:C.muted},{label:'Base Case',users:'900',mrr:'$13,500',profit:'$80K',note:'7% conv + referral program',color:C.accent},{label:'Aggressive',users:'1,800',mrr:'$27,000',profit:'$175K',note:'10% conv + paid acquisition',color:C.amber}].map(function(sc){return'<div class="card" style="border-top:2px solid '+sc.color+'"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:10px;color:'+sc.color+';text-transform:uppercase;letter-spacing:.1em">'+sc.label+'</div><div style="font-family:\'Courier New\',monospace;font-size:20px;color:'+sc.color+';margin:4px 0 2px">'+sc.mrr+'</div><div style="font-size:11px;color:'+C.muted+'">MRR year end \u00b7 '+sc.users+' paid users</div></div><div style="text-align:right"><div style="font-size:10px;color:'+C.muted+'">Net profit</div><div style="font-family:\'Courier New\',monospace;font-size:16px;color:'+sc.color+';font-weight:700">'+sc.profit+'</div></div></div><div style="font-size:11px;color:'+C.muted+';margin-top:8px;font-style:italic">'+sc.note+'</div></div>';}).join('')+'</div>';
+  out+='<div style="height:20px"></div></div>';
+  return out;
+}
+
+function renderRoadmap(){
+  var out='<div>';
+  out+='<div style="display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px 16px;padding:0 16px 4px;scrollbar-width:none">';
+  PHASES.forEach(function(p,i){
+    var act=i===state.roadmapPhase;
+    out+='<button class="ph-btn" onclick="onPhase('+i+')" style="background:'+(act?p.color:'transparent')+';color:'+(act?'#000':C.muted)+';border-color:'+(act?p.color:C.border)+';font-weight:'+(act?600:400)+'">'+p.id+': '+p.label+'</button>';
+  });
+  out+='</div>';
+  out+='<div id="roadmap-content">'+mkPhaseContent(state.roadmapPhase)+'</div>';
+  out+='<div style="height:20px"></div></div>';
+  return out;
+}
+
+function renderChecklist(){
+  var done=checkDoneCount(),total=CHECKS.length,allDone=done===total;
+  var bcolor=allDone?C.accent:C.amber;
+  var pct=Math.round((done/total)*100);
+  var out='<div>';
+  out+='<div id="ck-header" class="card mb20" style="border-top:2px solid '+bcolor+'">';
+  out+='<div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:15px;font-weight:600;color:'+C.text+'">Launch Readiness</div><div style="font-size:12px;color:'+C.muted+';margin-top:2px">All 6 must be true before charging anyone</div></div><div style="text-align:right"><div id="ck-count" style="font-family:\'Courier New\',monospace;font-size:30px;color:'+bcolor+';line-height:1">'+done+'/'+total+'</div><div style="font-size:10px;color:'+C.muted+'">criteria met</div></div></div>';
+  out+='<div style="margin-top:12px;height:6px;background:'+C.dim+';border-radius:3px;overflow:hidden"><div id="ck-bar" style="height:100%;background:'+bcolor+';border-radius:3px;width:'+pct+'%;transition:width .4s"></div></div>';
+  out+='</div>';
+  out+='<div style="display:grid;gap:10px">';
+  CHECKS.forEach(function(item){
+    var isDone=!!state.checks[item.id];
+    out+='<div class="check-item" data-checkid="'+item.id+'" onclick="onCheck(\''+item.id+'\')" style="border-left-color:'+(isDone?C.accent:C.border)+';background:'+(isDone?C.accentDim:C.card)+'">';
+    out+='<div class="check-box" style="background:'+(isDone?C.accent:'transparent')+';border-color:'+(isDone?C.accent:C.border)+'"><span class="check-icon" style="display:'+(isDone?'block':'none')+'">\u2713</span></div>';
+    out+='<div style="flex:1"><div class="ck-title" style="font-size:14px;color:'+(isDone?C.accent:C.text)+';font-weight:'+(isDone?600:400)+';margin-bottom:3px">'+item.t+'</div><div style="font-size:12px;color:'+C.muted+'">'+item.d+'</div></div>';
+    out+='</div>';
+  });
+  out+='</div>';
+  out+='<div id="ck-msg" style="display:'+(allDone?'block':'none')+';margin-top:16px" class="card"><div style="background:'+C.accentDim+';border:1px solid '+C.accent+';border-radius:10px;text-align:center;padding:22px 16px"><div style="font-family:Georgia,serif;font-size:22px;color:'+C.accent+';margin-bottom:6px">You\'re ready to launch. \uD83D\uDE80</div><div style="font-size:13px;color:'+C.muted+'">All criteria met \u2014 go find your first subscriber.</div></div></div>';
+  out+='<div style="height:20px"></div></div>';
+  return out;
+}
+
+// ── Navigation ────────────────────────────────────────────────────
+
+var NAV=[
+  {id:'overview',label:'Overview',render:renderOverview,attach:function(){updateBETable(calcFin());}},
+  {id:'market',label:'Market',render:renderMarket,attach:function(){}},
+  {id:'financials',label:'Financials',render:renderFinancials,attach:function(){updateBETable(calcFin());}},
+  {id:'projections',label:'Forecast',render:renderProjections,attach:function(){}},
+  {id:'roadmap',label:'Roadmap',render:renderRoadmap,attach:function(){}},
+  {id:'checklist',label:'Launch',render:renderChecklist,attach:function(){}}
+];
+
+function iconSVG(id,color){
+  var s='width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  if(id==='overview')return'<svg '+s+'><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';
+  if(id==='market')return'<svg '+s+'><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>';
+  if(id==='financials')return'<svg '+s+'><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
+  if(id==='projections')return'<svg '+s+'><polyline points="3 17 9 11 13 15 21 7"/><line x1="3" y1="21" x2="21" y2="21"/></svg>';
+  if(id==='roadmap')return'<svg '+s+'><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>';
+  if(id==='checklist')return'<svg '+s+'><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+  return'';
+}
+
+function navigate(id){
+  state.nav=id;
+  var nav=NAV.find(function(n){return n.id===id;});
+  document.getElementById('content').scrollTop=0;
+  document.getElementById('content').innerHTML=nav.render();
+  document.getElementById('header-badge').textContent=nav.label;
+  nav.attach();
+  document.querySelectorAll('.nb').forEach(function(btn){
+    var bid=btn.dataset.nav,active=bid===id;
+    btn.style.color=active?C.accent:C.muted;
+    var dot=btn.querySelector('.nb-dot');
+    if(dot)dot.style.display=active?'block':'none';
+    btn.querySelector('svg').setAttribute('stroke',active?C.accent:C.muted);
+  });
+}
+
+function buildNav(){
+  return NAV.map(function(n){
+    var active=n.id===state.nav;
+    return'<button class="nb" data-nav="'+n.id+'" onclick="navigate(\''+n.id+'\')" style="color:'+(active?C.accent:C.muted)+'">'+iconSVG(n.id,active?C.accent:C.muted)+'<span class="nb-label">'+n.label+'</span><span class="nb-dot" style="display:'+(active?'block':'none')+'"></span></button>';
+  }).join('');
+}
+
+// ── Init ──────────────────────────────────────────────────────────
+
+document.getElementById('bottomnav').innerHTML=buildNav();
+navigate('overview');
+
+})();
+</script>
+</body>
+</html>
