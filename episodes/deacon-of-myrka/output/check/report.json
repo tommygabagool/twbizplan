@@ -12,6 +12,11 @@
    "detail": "60.38s (allowed 55.0\u201362.0s)"
   },
   {
+   "check": "file size",
+   "ok": true,
+   "detail": "46.9 MB (kept under 50 MB; TikTok's app upload limit is 72 MB on Android)"
+  },
+  {
    "check": "review frames not black",
    "ok": true,
    "detail": "mean luma 115, 96, 120, 63, 124"

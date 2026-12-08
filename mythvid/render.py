@@ -81,8 +81,10 @@ def render_video(ep: Episode, images, shots, chunks, T: float, mix_wav: Path) ->
     clip.write_videofile(
         str(tmp), fps=FPS, codec="libx264", audio_codec="aac", audio_bitrate="192k", audio_fps=48000,
         preset="medium", threads=4, pixel_format="yuv420p", logger=None,
-        ffmpeg_params=["-crf", "18", "-profile:v", "high", "-level:v", "4.2", "-movflags", "+faststart",
-                       "-g", str(FPS * 2)],
+        # CRF 18 with a 6 Mbit/s ceiling: detailed engravings otherwise balloon past TikTok's 72 MB app
+        # upload limit, and TikTok re-encodes to a lower rate anyway
+        ffmpeg_params=["-crf", "18", "-maxrate", "6M", "-bufsize", "12M", "-profile:v", "high", "-level:v", "4.2",
+                       "-movflags", "+faststart", "-g", str(FPS * 2)],
     )
     audio.close()
     clip.close()

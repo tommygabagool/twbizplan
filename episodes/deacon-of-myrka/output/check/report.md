@@ -5,6 +5,7 @@ Duration: 60.38s
 
 - ✅ **format** — h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz
 - ✅ **duration** — 60.38s (allowed 55.0–62.0s)
+- ✅ **file size** — 46.9 MB (kept under 50 MB; TikTok's app upload limit is 72 MB on Android)
 - ✅ **review frames not black** — mean luma 115, 96, 120, 63, 124
 - ✅ **no black frames** — none detected
 - ✅ **hook lands < 2s** — first sentence spoken by 1.86s (last word 'dead.' ends)

@@ -160,6 +160,8 @@ def run_checks(ep: Episode, layout: dict | None = None, review_dir: Path | None 
         f"{v['codec_name']} {v['width']}x{v['height']} {fps:g} fps {v.get('pix_fmt')}, "
         f"audio {a['codec_name'] if a else 'none'} {a.get('sample_rate') if a else ''} Hz")
     add("duration", t["min"] <= dur <= t["max"], f"{dur:.2f}s (allowed {t['min']}–{t['max']}s)")
+    mb = mp4.stat().st_size / 1e6
+    add("file size", mb <= 50, f"{mb:.1f} MB (kept under 50 MB; TikTok's app upload limit is 72 MB on Android)")
 
     # review frames
     times = [0.0, 15.0, 30.0, 45.0, max(0.0, dur - 0.5)]
