@@ -50,17 +50,26 @@
    "check": "captions in sync",
    "ok": true,
    "detail": "voice offset in the MP4 +0 ms; caption vs heard word over 66 captions: mean 50 ms, 90% within 70 ms, worst 90 ms (captions appear 50 ms early on purpose)"
+  },
+  {
+   "check": "smooth S's",
+   "ok": true,
+   "detail": "loudest S's sit -7.5 dB vs the loud vowels (typical S -13.6 dB); harsh at > -4 dB"
   }
  ],
  "sync": {
   "captions": 66,
   "skipped": 0,
-  "mean_abs_offset": 0.049696969696970066,
+  "mean_abs_offset": 0.04954545454545478,
   "p90_abs_offset": 0.07000000000000028,
   "max_abs_offset": 0.0899999999999963,
   "over_0.25s": 0,
   "audio_lag": 0.0,
   "asr_words": 151
+ },
+ "sibilance": {
+  "s_peak_vs_vowels_db": -7.456632461979368,
+  "s_median_vs_vowels_db": -13.59615641719257
  },
  "duration": 59.92,
  "frames": [

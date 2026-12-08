@@ -5,17 +5,18 @@ One episode a week. Start one with `python make_video.py episodes/<slug> --new`.
 | Week | Slug | Status |
 |------|------|--------|
 | 1 | `tsukumogami-ki` | Rendered |
-| 2 | `deacon-of-myrka` | Next. It's set on Christmas Eve, so post it before then. |
+| 2 | `deacon-of-myrka` | Rendered. It's set on Christmas Eve, so post it before then. |
 | 3+ | `ara-the-beautiful`, `shipwrecked-sailor`, `ina-and-the-eel` | Ideas |
 
 ## The Deacon of Myrká (Iceland)
 - **Hook:** "On Christmas Eve, her boyfriend rode up to take her to the celebration. She didn't know he was already dead."
-- **Culture and era:** Icelandic folk legend from north Iceland, first printed in 1862.
+- **Culture and era:** Icelandic folk legend from north Iceland, first printed in German in 1860 and in Icelandic in 1862.
 - **Sources:**
   - Jón Árnason, *Íslenzkar þjóðsögur og æfintýri* I (Leipzig, 1862), pp. 280–283.
+  - English: *Icelandic Legends*, trans. Powell and Magnússon (London, 1864), pp. 173–177. This is public domain and scanned on Commons.
   - Jacqueline Simpson, *Icelandic Folktales and Legends* (University of California Press, 1972), pp. 132–136.
   - A study of the tale in *Scottish Studies*: <https://open.journals.ed.ac.uk/ScottishStudies/article/view/724>
-- **Visuals:** there is no old art of this tale. Use 19th-century winter, churchyard and moonlit-rider paintings from Commons, for example Caspar David Friedrich. If those don't cover a beat, an AI image or two may be needed.
+- **Visuals:** the 1864 English translation has its own engraving of the ride (Meyer-Heine after Worms, facing p. 174), on Commons as `File:Djákninn á Myrká.jpg`. The rest are winter, moonlight and churchyard paintings by Friedrich, Thaulow, Balke and Sohlberg, plus *Lenore* ghost-rider art (Vernet, Nanteuil, Kirchbach), which is the same tale type.
 
 ## Ara the Beautiful (Armenia)
 - **Hook:** "A queen invaded Armenia because its king wouldn't marry her. Then she ordered her gods to lick his corpse back to life."

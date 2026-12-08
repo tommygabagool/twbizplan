@@ -1,0 +1,1111 @@
+{
+ "duration": 60.38,
+ "shots": [
+  {
+   "index": 1,
+   "start": 0.0,
+   "end": 5.3,
+   "desired": 0.0,
+   "image": "File:Dj\u00e1kninn \u00e1 Myrk\u00e1.jpg"
+  },
+  {
+   "index": 2,
+   "start": 5.3,
+   "end": 10.16,
+   "desired": 5.3,
+   "image": "File:(Baumg1889) Isl\u00e4nderin in der allt\u00e4glichen Volkstracht.jpg"
+  },
+  {
+   "index": 3,
+   "start": 10.16,
+   "end": 14.8,
+   "desired": 10.1,
+   "image": "File:Caspar David Friedrich \u2013 Das Eismeer.jpg"
+  },
+  {
+   "index": 4,
+   "start": 14.8,
+   "end": 18.88,
+   "desired": 14.92,
+   "image": "File:Friedrich, Caspar David - Klosterfriedhof im Schnee (Farbe).jpg"
+  },
+  {
+   "index": 5,
+   "start": 18.88,
+   "end": 22.92,
+   "desired": 19.0,
+   "image": "File:Frits Thaulow - Winter at the River Simoa - Google Art Project.jpg"
+  },
+  {
+   "index": 6,
+   "start": 22.92,
+   "end": 27.879,
+   "desired": 23.04,
+   "image": "File:La Ballade de L\u00e9nore - H.Vernet (1839).jpg"
+  },
+  {
+   "index": 7,
+   "start": 27.879,
+   "end": 32.7,
+   "desired": 27.999,
+   "image": "File:Dj\u00e1kninn \u00e1 Myrk\u00e1.jpg"
+  },
+  {
+   "index": 8,
+   "start": 32.7,
+   "end": 37.89,
+   "desired": 32.6,
+   "image": "File:Peder Balke - The North Cape by Moonlight - 2019.167.4 - Metropolitan Museum of Art.jpg"
+  },
+  {
+   "index": 9,
+   "start": 37.89,
+   "end": 43.585,
+   "desired": 37.48,
+   "image": "File:NanteuilLenore.jpg"
+  },
+  {
+   "index": 10,
+   "start": 43.585,
+   "end": 47.94,
+   "desired": 43.705,
+   "image": "File:Caspar David Friedrich - The Cemetery - Google Art Project.jpg"
+  },
+  {
+   "index": 11,
+   "start": 47.94,
+   "end": 52.036,
+   "desired": 47.94,
+   "image": "File:Lenore-Kirchbach.jpg"
+  },
+  {
+   "index": 12,
+   "start": 52.036,
+   "end": 56.38,
+   "desired": 52.156,
+   "image": "File:Beinagrindin \u00ed H\u00f3lakirkju.jpg"
+  },
+  {
+   "index": 13,
+   "start": 56.38,
+   "end": 60.38,
+   "desired": 56.38,
+   "image": "File:Caspar David Friedrich - Cairn in Snow - Google Art Project.jpg"
+  }
+ ],
+ "captions": [
+  {
+   "text": "Her Christmas date",
+   "start": 0.01,
+   "end": 0.99,
+   "box": [
+    191,
+    1088,
+    890,
+    1281
+   ],
+   "font_px": 80,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "was dead.",
+   "start": 0.99,
+   "end": 2.06,
+   "box": [
+    284,
+    1139,
+    791,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "In old Iceland,",
+   "start": 2.71,
+   "end": 4.03,
+   "box": [
+    325,
+    1084,
+    750,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "a deacon promised",
+   "start": 4.03,
+   "end": 4.81,
+   "box": [
+    303,
+    1084,
+    777,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "to fetch",
+   "start": 4.81,
+   "end": 5.25,
+   "box": [
+    318,
+    1139,
+    761,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "his sweetheart,",
+   "start": 5.25,
+   "end": 6.55,
+   "box": [
+    212,
+    1084,
+    862,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Gu\u00f0r\u00fan, on",
+   "start": 6.55,
+   "end": 7.33,
+   "box": [
+    256,
+    1121,
+    823,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Christmas Eve.",
+   "start": 7.33,
+   "end": 8.5,
+   "box": [
+    268,
+    1084,
+    813,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Riding home,",
+   "start": 9.059,
+   "end": 10.05,
+   "box": [
+    227,
+    1139,
+    847,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "the river",
+   "start": 10.05,
+   "end": 10.35,
+   "box": [
+    305,
+    1139,
+    775,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "ice broke.",
+   "start": 10.35,
+   "end": 11.63,
+   "box": [
+    288,
+    1139,
+    786,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "He was found,",
+   "start": 11.63,
+   "end": 12.81,
+   "box": [
+    188,
+    1139,
+    887,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "the back",
+   "start": 12.81,
+   "end": 13.11,
+   "box": [
+    310,
+    1139,
+    768,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "of his",
+   "start": 13.07,
+   "end": 13.37,
+   "box": [
+    391,
+    1139,
+    689,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "head torn",
+   "start": 13.33,
+   "end": 13.83,
+   "box": [
+    278,
+    1139,
+    801,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "to the skull,",
+   "start": 13.83,
+   "end": 14.87,
+   "box": [
+    211,
+    1139,
+    863,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and buried",
+   "start": 14.87,
+   "end": 15.29,
+   "box": [
+    269,
+    1139,
+    812,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "a week",
+   "start": 15.29,
+   "end": 15.69,
+   "box": [
+    357,
+    1139,
+    721,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "before Christmas.",
+   "start": 15.69,
+   "end": 16.82,
+   "box": [
+    252,
+    1084,
+    823,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Floods cut",
+   "start": 17.67,
+   "end": 18.07,
+   "box": [
+    259,
+    1139,
+    823,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "her off.",
+   "start": 18.07,
+   "end": 18.95,
+   "box": [
+    338,
+    1139,
+    736,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Nobody told her.",
+   "start": 18.95,
+   "end": 20.22,
+   "box": [
+    304,
+    1084,
+    771,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "On Christmas Eve,",
+   "start": 20.681,
+   "end": 22.09,
+   "box": [
+    194,
+    1084,
+    885,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "a knock.",
+   "start": 22.09,
+   "end": 22.99,
+   "box": [
+    310,
+    1139,
+    764,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "She threw",
+   "start": 22.99,
+   "end": 23.35,
+   "box": [
+    275,
+    1139,
+    805,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "on her cloak,",
+   "start": 23.35,
+   "end": 24.31,
+   "box": [
+    196,
+    1139,
+    879,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "one arm in,",
+   "start": 24.31,
+   "end": 25.23,
+   "box": [
+    259,
+    1139,
+    816,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and rode",
+   "start": 25.23,
+   "end": 25.57,
+   "box": [
+    307,
+    1139,
+    773,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "off behind",
+   "start": 25.57,
+   "end": 26.11,
+   "box": [
+    278,
+    1139,
+    803,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "the silent deacon.",
+   "start": 26.11,
+   "end": 27.4,
+   "box": [
+    282,
+    1084,
+    799,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "At the river,",
+   "start": 27.949,
+   "end": 28.39,
+   "box": [
+    224,
+    1139,
+    851,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "his hat slipped,",
+   "start": 28.39,
+   "end": 29.67,
+   "box": [
+    339,
+    1084,
+    736,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "and his bare",
+   "start": 29.67,
+   "end": 30.25,
+   "box": [
+    228,
+    1139,
+    851,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "skull gleamed.",
+   "start": 30.25,
+   "end": 31.81,
+   "box": [
+    303,
+    1084,
+    771,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "He said:",
+   "start": 31.81,
+   "end": 32.55,
+   "box": [
+    344,
+    1139,
+    731,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "The moon glides,",
+   "start": 32.55,
+   "end": 33.65,
+   "box": [
+    295,
+    1084,
+    783,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "death rides.",
+   "start": 33.65,
+   "end": 34.5,
+   "box": [
+    234,
+    1139,
+    841,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Do you see",
+   "start": 34.89,
+   "end": 35.25,
+   "box": [
+    276,
+    1139,
+    804,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "the white spot",
+   "start": 35.25,
+   "end": 35.93,
+   "box": [
+    289,
+    1084,
+    790,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "on the back",
+   "start": 35.93,
+   "end": 36.37,
+   "box": [
+    238,
+    1139,
+    842,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "of my head,",
+   "start": 36.37,
+   "end": 37.43,
+   "box": [
+    247,
+    1139,
+    828,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Gar\u00fan, Gar\u00fan?",
+   "start": 37.43,
+   "end": 38.5,
+   "box": [
+    349,
+    1066,
+    730,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Gu\u00f0r\u00fan begins",
+   "start": 38.93,
+   "end": 39.69,
+   "box": [
+    342,
+    1066,
+    736,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "with Gu\u00f0,",
+   "start": 39.69,
+   "end": 40.65,
+   "box": [
+    293,
+    1139,
+    782,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "meaning God.",
+   "start": 40.65,
+   "end": 41.79,
+   "box": [
+    203,
+    1139,
+    871,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "The dead can't",
+   "start": 41.79,
+   "end": 42.55,
+   "box": [
+    313,
+    1084,
+    767,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "say it.",
+   "start": 42.55,
+   "end": 43.28,
+   "box": [
+    375,
+    1139,
+    700,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "At his church,",
+   "start": 43.655,
+   "end": 44.29,
+   "box": [
+    328,
+    1084,
+    746,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "she saw",
+   "start": 44.29,
+   "end": 44.79,
+   "box": [
+    332,
+    1139,
+    747,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "an open grave",
+   "start": 44.79,
+   "end": 45.71,
+   "box": [
+    336,
+    1084,
+    744,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "and rang",
+   "start": 45.71,
+   "end": 46.21,
+   "box": [
+    298,
+    1139,
+    782,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "the bell.",
+   "start": 46.21,
+   "end": 47.21,
+   "box": [
+    316,
+    1139,
+    758,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "He tore away",
+   "start": 47.21,
+   "end": 47.89,
+   "box": [
+    206,
+    1139,
+    874,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "her cloak,",
+   "start": 47.89,
+   "end": 49.07,
+   "box": [
+    269,
+    1139,
+    806,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "dove in,",
+   "start": 49.07,
+   "end": 49.77,
+   "box": [
+    339,
+    1139,
+    735,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and the earth",
+   "start": 49.77,
+   "end": 50.29,
+   "box": [
+    337,
+    1084,
+    742,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "closed over him.",
+   "start": 50.29,
+   "end": 51.756,
+   "box": [
+    302,
+    1084,
+    772,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "He came back",
+   "start": 52.106,
+   "end": 52.73,
+   "box": [
+    202,
+    1139,
+    877,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "every night,",
+   "start": 52.73,
+   "end": 53.92,
+   "box": [
+    225,
+    1139,
+    850,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "until a sorcerer",
+   "start": 53.92,
+   "end": 54.67,
+   "box": [
+    300,
+    1084,
+    780,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "forced him under",
+   "start": 54.67,
+   "end": 55.59,
+   "box": [
+    289,
+    1084,
+    792,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "a stone",
+   "start": 55.59,
+   "end": 56.11,
+   "box": [
+    340,
+    1139,
+    739,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "in the floor,",
+   "start": 56.11,
+   "end": 57.27,
+   "box": [
+    225,
+    1139,
+    850,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "where he lies",
+   "start": 57.27,
+   "end": 57.89,
+   "box": [
+    208,
+    1139,
+    872,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "to this day.",
+   "start": 57.89,
+   "end": 59.28,
+   "box": [
+    247,
+    1139,
+    826,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  }
+ ],
+ "titles": [
+  {
+   "box": [
+    64,
+    236,
+    1012,
+    523
+   ],
+   "font_px": 126,
+   "safe": true
+  },
+  {
+   "box": [
+    99,
+    557,
+    982,
+    717
+   ],
+   "font_px": 64,
+   "safe": true
+  }
+ ],
+ "title_seconds": 3.2,
+ "upscale": [
+  1.93,
+  1.37,
+  0.74,
+  0.78,
+  0.85,
+  0.54,
+  1.92,
+  0.78,
+  1.4,
+  0.84,
+  2.08,
+  1.91,
+  0.72
+ ]
+}

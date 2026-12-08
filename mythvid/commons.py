@@ -267,12 +267,19 @@ class CommonsClient:
 
     @staticmethod
     def thumb_php_url(info: FileInfo, url: str) -> str | None:
-        """The same image via https://commons.wikimedia.org/w/thumb.php (None for originals/non-images)."""
-        m = re.search(r"/(\d+)px-[^/]+$", url)
-        if not m or "/thumb/" not in url:
-            return None
+        """The same image via https://commons.wikimedia.org/w/thumb.php (None for non-images).
+
+        For an original, it asks for a copy 1 px narrower, because thumb.php only scales down."""
         name = info.title.split(":", 1)[1].replace(" ", "_")
-        return "https://commons.wikimedia.org/w/thumb.php?" + urllib.parse.urlencode({"f": name, "w": m.group(1)})
+        m = re.search(r"/(\d+)px-[^/]+$", url)
+        if m and "/thumb/" in url:
+            width = int(m.group(1))
+        elif url == info.original_url and name.lower().endswith((".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp")) \
+                and (info.width or 0) > 2:
+            width = int(info.width) - 1
+        else:
+            return None
+        return "https://commons.wikimedia.org/w/thumb.php?" + urllib.parse.urlencode({"f": name, "w": width})
 
     def download_original(self, info: FileInfo, dest_dir: str | Path | None = None) -> tuple[Path, str]:
         """Download the original file (used for multi-page PDF scans: one request for all pages)."""

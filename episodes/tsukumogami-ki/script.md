@@ -1,6 +1,6 @@
 # Tsukumogami: the tools that became demons
 
-**Status:** v2. No teaser, bigger title, and a softer storyteller voice (Kokoro `bm_fable`, local and free). Edit `episode.yaml`, then run `python make_video.py episodes/tsukumogami-ki` to re-render.
+**Status:** v2.1. No teaser, bigger title, a softer storyteller voice (Kokoro `bm_fable`, local and free), and de-essed S's. Edit `episode.yaml`, then run `python make_video.py episodes/tsukumogami-ki` to re-render.
 
 **Story:** *Tsukumogami ki* (The Record of Tool Specters), a Japanese illustrated tale from the Muromachi period (1336–1573). It is told here as legend, not history.
 

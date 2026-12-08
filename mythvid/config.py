@@ -20,7 +20,7 @@ DEFAULTS: dict = {
     "sources": [],
     "voice": {
         "provider": "auto",  # auto = openai (if OPENAI_API_KEY) -> edge-tts -> kokoro
-        "kokoro": {"voice": "bm_fable", "lang": "en-gb", "speed": 1.0},
+        "kokoro": {"voice": "bm_george", "lang": "en-gb", "speed": 1.0},
         "edge": {"voice": "en-GB-RyanNeural", "rate": "+0%"},
         "openai": {
             "model": "gpt-4o-mini-tts",
@@ -33,6 +33,7 @@ DEFAULTS: dict = {
         "say": {},
         "fx": "warm",  # warm = soft low-end lift, tamed harshness, gentle compression; none = dry
         "reverb": 0.14,  # faint room reverb on the voice (0 = off)
+        "deess": 12,  # de-esser: most dB the S/hiss band is turned down on an S (0 = off)
     },
     "title_lines": None,  # e.g. ["Tsukumo-", "gami"] to break a long title into big lines
     "title_style": {"size": 230, "subtitle_size": 76, "top": 225},

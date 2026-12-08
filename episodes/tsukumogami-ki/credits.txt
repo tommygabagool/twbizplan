@@ -76,7 +76,7 @@ VOICE
 - Narration: Kokoro-82M (Apache-2.0, runs locally), voice bm_fable, speed 0.869.
 
 AUDIO
-- Voice treatment: warm EQ + gentle compression, faint room reverb (14%).
+- Voice treatment: warm EQ + gentle compression, de-essed (up to 12 dB), faint room reverb (14%).
 - Ambient bed: synthesized 'temple' bed with 1 bowl strike(s). No music or third-party recordings.
 
 FONTS

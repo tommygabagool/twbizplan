@@ -16,7 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from . import log
-from .align import align_words, transcribe
+from .align import align_words, load16k, snap_onsets, transcribe
 from .captions import RAIL_TOP, SAFE_BOTTOM, SAFE_LEFT, SAFE_RIGHT, SAFE_TOP
 from .config import FPS, H, W, Episode
 from .textutil import words as split_words
@@ -68,6 +68,36 @@ def audio_lag(ep: Episode) -> float:
     return lag / 16000.0
 
 
+def sibilance(path: Path) -> dict:
+    """How hard the S's hit in the final audio. Per 10 ms frame, it compares the hiss band (4.5–10 kHz) with
+    the voice body (150–3000 Hz). It returns how loud the loudest S frames are (95th percentile) against the
+    loud vowel frames (90th percentile), in dB. Harsh S's sit at or above the vowels; smooth ones sit well below."""
+    sr = 48000
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(np.float64)
+    win, hop = 1024, 480
+    n = (len(x) - win) // hop
+    w = np.hanning(win)
+    f = np.fft.rfftfreq(win, 1 / sr)
+    hi = np.empty(n); lo = np.empty(n); tot = np.empty(n)
+    for a in range(0, n, 4096):
+        b = min(n, a + 4096)
+        idx = np.arange(win)[None, :] + hop * np.arange(a, b)[:, None]
+        P = np.abs(np.fft.rfft(x[idx] * w, axis=1)) ** 2
+        hi[a:b] = P[:, (f >= 4500) & (f < 10000)].sum(1)
+        lo[a:b] = P[:, (f >= 150) & (f < 3000)].sum(1)
+        tot[a:b] = P[:, f >= 80].sum(1)
+    db = lambda v: 10 * np.log10(v + 1e-12)
+    active = db(tot) > db(tot).max() - 45
+    s_frames, v_frames = active & (hi > lo), active & (lo > 10 * hi)
+    if s_frames.sum() < 20 or v_frames.sum() < 20:
+        return {"s_peak_vs_vowels_db": None}
+    vowel = np.percentile(db(tot[v_frames]), 90)
+    return {"s_peak_vs_vowels_db": float(np.percentile(db(tot[s_frames]), 95) - vowel),
+            "s_median_vs_vowels_db": float(np.median(db(tot[s_frames])) - vowel)}
+
+
 def sync_report(ep: Episode, layout: dict) -> dict:
     """Re-transcribe the final MP4 and compare each caption's start with when its words are heard.
 
@@ -78,11 +108,18 @@ def sync_report(ep: Episode, layout: dict) -> dict:
     hyp = transcribe(ep.mp4, ep.cfg["whisper"]["model"])
     voice = json.loads((ep.cache / "voice.json").read_text())
     script_words = json.loads((ep.cache / "words.json").read_text())["words"]
+    lag = audio_lag(ep)
+    voice_audio = load16k(ep.cache / "voice.wav")
     heard: list[tuple[float, bool]] = []
     for s in voice["units"]:
         h = [w for w in hyp if s["start"] - 0.4 <= (w["start"] + w["end"]) / 2 <= s["end"] + 0.4]
-        timed, _, _ = align_words(split_words(s["text"]), h, (s["start"], s["end"]))
-        heard += [(st, ok) for st, _, ok in timed]
+        ref = split_words(s["text"])
+        timed, _, _ = align_words(ref, h, (s["start"], s["end"]))
+        # whisper tends to start the word after a pause where the pause begins; take the start from
+        # where the voice actually comes back (the voice track lines up with the MP4 to within `lag`)
+        uw = [{"text": w, "start": st - lag, "end": en - lag} for w, (st, en, _) in zip(ref, timed)]
+        snap_onsets(uw, voice_audio)
+        heard += [(u["start"] + lag, ok) for u, (_, _, ok) in zip(uw, timed)]
     offsets, skipped, i = [], 0, 0
     for c in layout["captions"]:
         n = len(c["text"].split())
@@ -96,7 +133,7 @@ def sync_report(ep: Episode, layout: dict) -> dict:
     a = np.abs(np.array(offsets)) if offsets else np.array([0.0])
     return {"captions": len(offsets), "skipped": skipped, "mean_abs_offset": float(a.mean()),
             "p90_abs_offset": float(np.percentile(a, 90)), "max_abs_offset": float(a.max()),
-            "over_0.25s": int((a > 0.25).sum()), "audio_lag": audio_lag(ep), "asr_words": len(hyp)}
+            "over_0.25s": int((a > 0.25).sum()), "audio_lag": lag, "asr_words": len(hyp)}
 
 
 def run_checks(ep: Episode, layout: dict | None = None, review_dir: Path | None = None) -> dict:
@@ -182,7 +219,13 @@ def run_checks(ep: Episode, layout: dict | None = None, review_dir: Path | None 
         f"90% within {sync['p90_abs_offset'] * 1000:.0f} ms, worst {sync['max_abs_offset'] * 1000:.0f} ms "
         "(captions appear 50 ms early on purpose)")
 
-    report = {"ok": all(r["ok"] for r in results), "checks": results, "sync": sync, "duration": dur,
+    sib = sibilance(mp4)
+    if sib["s_peak_vs_vowels_db"] is not None:
+        add("smooth S's", sib["s_peak_vs_vowels_db"] <= -4.0,
+            f"loudest S's sit {sib['s_peak_vs_vowels_db']:+.1f} dB vs the loud vowels (typical S "
+            f"{sib['s_median_vs_vowels_db']:+.1f} dB); harsh at > -4 dB")
+
+    report = {"ok": all(r["ok"] for r in results), "checks": results, "sync": sync, "sibilance": sib, "duration": dur,
               "frames": [str(rd / f"frame_{lab.split(' ')[0]}.png") for lab in labels]}
     (rd / "report.json").write_text(json.dumps(report, indent=1))
     md = ["# Render check", "", f"File: `{mp4.name}`  ", f"Duration: {dur:.2f}s", ""]

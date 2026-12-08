@@ -1,0 +1,82 @@
+{
+ "ok": true,
+ "checks": [
+  {
+   "check": "format",
+   "ok": true,
+   "detail": "h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz"
+  },
+  {
+   "check": "duration",
+   "ok": true,
+   "detail": "60.38s (allowed 55.0\u201362.0s)"
+  },
+  {
+   "check": "review frames not black",
+   "ok": true,
+   "detail": "mean luma 115, 96, 120, 63, 124"
+  },
+  {
+   "check": "no black frames",
+   "ok": true,
+   "detail": "none detected"
+  },
+  {
+   "check": "hook lands < 2s",
+   "ok": true,
+   "detail": "first sentence spoken by 1.86s (last word 'dead.' ends)"
+  },
+  {
+   "check": "shot cadence 4\u20136s",
+   "ok": true,
+   "detail": "13 shots, 4.00\u20135.70s each"
+  },
+  {
+   "check": "captions in safe zone",
+   "ok": true,
+   "detail": "all 65 captions inside x 43\u2013918, y 153\u20131536 (rightmost edge 890px, lowest edge 1302px)"
+  },
+  {
+   "check": "title in safe zone",
+   "ok": true,
+   "detail": "title 126px spans x 64\u20131012, y 236\u2013717: below the top tabs (y \u2265 153) and above the button rail (y < 902), clear of the bottom 20%"
+  },
+  {
+   "check": "captions readable",
+   "ok": true,
+   "detail": "font 80\u201384px Inter Black, 9px black outline, \u22642 lines, 2\u20133 words each"
+  },
+  {
+   "check": "captions in sync",
+   "ok": true,
+   "detail": "voice offset in the MP4 +0 ms; caption vs heard word over 64 captions: mean 53 ms, 90% within 70 ms, worst 190 ms (captions appear 50 ms early on purpose)"
+  },
+  {
+   "check": "smooth S's",
+   "ok": true,
+   "detail": "loudest S's sit -8.5 dB vs the loud vowels (typical S -14.4 dB); harsh at > -4 dB"
+  }
+ ],
+ "sync": {
+  "captions": 64,
+  "skipped": 1,
+  "mean_abs_offset": 0.0526562499999993,
+  "p90_abs_offset": 0.07000000000000028,
+  "max_abs_offset": 0.18999999999999773,
+  "over_0.25s": 0,
+  "audio_lag": 0.0,
+  "asr_words": 160
+ },
+ "sibilance": {
+  "s_peak_vs_vowels_db": -8.54604289898581,
+  "s_median_vs_vowels_db": -14.436687412246144
+ },
+ "duration": 60.38,
+ "frames": [
+  "/home/user/twbizplan/episodes/deacon-of-myrka/output/check/frame_0s.png",
+  "/home/user/twbizplan/episodes/deacon-of-myrka/output/check/frame_15s.png",
+  "/home/user/twbizplan/episodes/deacon-of-myrka/output/check/frame_30s.png",
+  "/home/user/twbizplan/episodes/deacon-of-myrka/output/check/frame_45s.png",
+  "/home/user/twbizplan/episodes/deacon-of-myrka/output/check/frame_final.png"
+ ]
+}

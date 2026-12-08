@@ -11,12 +11,13 @@ sources:
 
 voice:
   provider: auto          # auto = OpenAI (if OPENAI_API_KEY is set) -> edge-tts -> Kokoro (local, free)
-  kokoro: {voice: bm_fable, lang: en-gb}    # storyteller voice; also try bm_george, af_heart, am_michael
+  kokoro: {voice: bm_george, lang: en-gb}   # deep British male; also try bm_fable (storyteller), af_heart, am_michael
   edge: {voice: en-GB-RyanNeural}
   unit: beat              # read each beat in one go (smooth intonation); "sentence" for tighter control
   beat_pause: 0.6         # silence between beats (s)
   fx: warm                # warm EQ + gentle compression; none = dry
   reverb: 0.14            # faint room reverb (0 = off)
+  deess: 12               # de-esser: turns harsh S's down by up to 12 dB (0 = off)
   say: {}                 # pronunciation fixes, e.g. {"Myrká": "Meer-kow"}; captions keep the script spelling
 
 timing: {target: 60.0}    # the video lands within 55–62 s

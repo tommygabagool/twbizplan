@@ -85,7 +85,7 @@ class Kokoro:
                 log(f"Downloading Kokoro voice model file {fname} (one time)…")
                 subprocess.run(["curl", "-sSfL", "-o", str(d / fname), url], check=True)
         self.k = _K(str(d / "kokoro-v1.0.onnx"), str(d / "voices-v1.0.bin"))
-        self.voice = cfg.get("voice", "bm_fable")
+        self.voice = cfg.get("voice", "bm_george")
         self.lang = cfg.get("lang") or ("en-gb" if self.voice.startswith("b") else "en-us")
 
     def describe(self) -> str:
@@ -209,7 +209,7 @@ def synthesize(ep: Episode, force: bool = False) -> dict:
     """Create cache/voice.wav (lead-in included) + cache/voice.json. Returns the manifest."""
     vcfg, tcfg = ep.cfg["voice"], ep.cfg["timing"]
     out_wav, out_json = ep.cache / "voice.wav", ep.cache / "voice.json"
-    synth_cfg = {k: v for k, v in vcfg.items() if k not in ("fx", "reverb")}  # fx are applied at the mix
+    synth_cfg = {k: v for k, v in vcfg.items() if k not in ("fx", "reverb", "deess")}  # fx are applied at the mix
     sig = hashlib.sha1(json.dumps([synth_cfg, tcfg, ep.voice_units()], sort_keys=True).encode()).hexdigest()[:12]
     if not force and out_wav.exists() and out_json.exists():
         meta = json.loads(out_json.read_text())

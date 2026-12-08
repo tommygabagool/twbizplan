@@ -118,7 +118,62 @@ def _convolve(x: np.ndarray, ir: np.ndarray) -> np.ndarray:
     return np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(ir, size), size)[: len(x)].astype(np.float32)
 
 
-def treat_voice(v: np.ndarray, fx: str, reverb: float) -> tuple[np.ndarray, str]:
+def deess(v: np.ndarray, depth_db: float = 12.0, below_vowels_db: float = 16.0, ratio: float = 4.0,
+          lo_hz: float = 3800.0, full_hz: float = 5200.0) -> np.ndarray:
+    """Split-band de-esser that is zero-phase, so timing is unchanged.
+
+    Works on a 128-sample-hop STFT. A frame's hiss band (lo_hz and up) is turned down when it rises above
+    a threshold set `below_vowels_db` under the voice's loud vowels. The reduction uses `ratio` and goes at
+    most `depth_db` deep, with fast attack and about 40 ms release. Only the hiss band is touched, so vowels
+    keep their brightness and the S's stop spiking above them.
+    """
+    n = len(v)
+    win, hop, block = 1024, 128, 2048
+    w = np.hanning(win)
+    pad = np.concatenate([np.zeros(win), v.astype(np.float64), np.zeros(win + hop)])
+    frames = (len(pad) - win) // hop
+    f = np.fft.rfftfreq(win, 1 / SR)
+    hi_bins, body_bins = f >= lo_hz, (f >= 150) & (f < 3000)
+
+    def spectra(a, b):  # STFT of frames a..b-1
+        idx = np.arange(win)[None, :] + hop * np.arange(a, b)[:, None]
+        return np.fft.rfft(pad[idx] * w, axis=1)
+
+    hi, body = np.empty(frames), np.empty(frames)
+    for a in range(0, frames, block):
+        P = np.abs(spectra(a, min(frames, a + block))) ** 2
+        hi[a:a + len(P)], body[a:a + len(P)] = P[:, hi_bins].sum(1), P[:, body_bins].sum(1)
+    db = lambda x: 10 * np.log10(x + 1e-14)
+    loud = db(body) > db(body).max() - 40
+    if not loud.any():
+        return v
+    vowels = loud & (body > 10 * hi)
+    vowel_level = np.percentile(db(body[vowels] if vowels.any() else body[loud]), 90)
+    over = db(hi) - (vowel_level - below_vowels_db)
+    red = np.clip(over * (1 - 1 / ratio), 0, depth_db)            # dB of reduction per frame
+    # fast attack (2 frames either side, ~5 ms) and ~40 ms release, run both ways so it stays zero-phase
+    red = np.maximum.reduce([np.roll(red, k) for k in (-2, -1, 0, 1, 2)])
+    rel = np.exp(-hop / (0.040 * SR))
+    for i in range(1, len(red)):
+        red[i] = max(red[i], red[i - 1] * rel)
+    for i in range(len(red) - 2, -1, -1):
+        red[i] = max(red[i], red[i + 1] * rel)
+    weight = np.clip((f - lo_hz) / (full_hz - lo_hz), 0, 1)       # smooth crossover into the hiss band
+    out = np.zeros(len(pad))
+    norm = np.zeros(len(pad))
+    for a in range(0, frames, block):
+        b = min(frames, a + block)
+        gain = 10 ** (-(red[a:b, None] * weight[None, :]) / 20)
+        y = np.fft.irfft(spectra(a, b) * gain, win, axis=1) * w
+        for k in range(b - a):  # overlap-add with window-power normalization
+            s0 = (a + k) * hop
+            out[s0:s0 + win] += y[k]
+            norm[s0:s0 + win] += w ** 2
+    out = out / np.maximum(norm, 1e-8)
+    return out[win:win + n].astype(np.float32)
+
+
+def treat_voice(v: np.ndarray, fx: str, reverb: float, deess_db: float = 12.0) -> tuple[np.ndarray, str]:
     """Mono 48 kHz voice -> stereo (N, 2). Timing is unchanged: the dry signal is never delayed."""
     desc = []
     if fx == "warm":
@@ -129,6 +184,9 @@ def treat_voice(v: np.ndarray, fx: str, reverb: float) -> tuple[np.ndarray, str]
             input=v.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32)[:n]
         v = np.pad(v, (0, n - len(v)))
         desc.append("warm EQ + gentle compression")
+    if deess_db and deess_db > 0:
+        v = deess(v, depth_db=deess_db)
+        desc.append(f"de-essed (up to {deess_db:g} dB)")
     out = np.stack([v, v], axis=1)
     if reverb and reverb > 0:
         dry_rms = float(np.sqrt(np.mean(v ** 2)) + 1e-9)
@@ -151,7 +209,8 @@ def build_mix(ep: Episode, video_len: float, bell_times: list[float]) -> tuple[P
     v = np.zeros(n, np.float32)
     v[: min(n, len(voice48))] = voice48[:n]
     vcfg = ep.cfg["voice"]
-    mix, voice_desc = treat_voice(v, vcfg.get("fx", "warm"), float(vcfg.get("reverb", 0) or 0))
+    mix, voice_desc = treat_voice(v, vcfg.get("fx", "warm"), float(vcfg.get("reverb", 0) or 0),
+                                  float(vcfg.get("deess", 12) or 0))
     v = mix[:, 0]
     info = {"ambient": "none", "voice_fx": voice_desc}
     preset = acfg.get("preset", "drone")

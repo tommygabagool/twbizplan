@@ -129,12 +129,59 @@ def align_words(ref_words: list[str], hyp: list[dict], span: tuple[float, float]
     return out, sum(exact), len(ref_tok)
 
 
+ALIGN_VERSION = 2  # bump when the timing logic changes, so cached words.json files are rebuilt
+
+
+def snap_onsets(words_: list[dict], audio: np.ndarray, sr: int = 16000, min_gap: float = 0.11,
+                margin: float = 0.03, below_db: float = 38.0) -> int:
+    """Move a word's start past the pause in front of it.
+
+    Whisper often starts the word after a comma pause at (or just after) the end of the previous word,
+    so its caption would show up early. This looks at the first half of each word that follows
+    punctuation, or that starts in silence. If that part holds a pause of at least `min_gap` seconds
+    (audio `below_db` under the loud frames), the start moves to where the voice comes back. Short blips
+    inside the pause, such as a stop's release, don't count as speech. Returns how many words moved."""
+    hop = int(0.01 * sr)
+    n = len(audio) // hop
+    if n == 0:
+        return 0
+    frames = audio[: n * hop].reshape(n, hop).astype(np.float64)
+    level = 10 * np.log10(np.mean(frames ** 2, axis=1) + 1e-12)
+    speech = level > np.percentile(level, 95) - below_db
+    moved = 0
+    for k, w in enumerate(words_):
+        i0 = int(round(w["start"] / 0.01))
+        i_end = min(n, int((w["end"] - 0.02) / 0.01))
+        if i0 >= i_end:
+            continue
+        after_pause = k > 0 and words_[k - 1]["text"].rstrip("\"'”’)")[-1:] in ",;:.!?—…"
+        if not after_pause and speech[i0]:
+            continue
+        lim = min(i_end, i0 + max(1, int(0.5 * (w["end"] - w["start"]) / 0.01)))
+        j, onset = i0, None
+        while j < lim:
+            if speech[j]:
+                j += 1
+                continue
+            g = j
+            while g < i_end and not speech[g]:
+                g += 1
+            if (g - j) * 0.01 >= min_gap and g < i_end:
+                onset = g
+                break
+            j = max(g, j + 1)
+        if onset is not None:
+            w["start"] = round(max(w["start"], onset * 0.01 - margin), 3)
+            moved += 1
+    return moved
+
+
 def word_timings(ep: Episode, voice_meta: dict, force: bool = False) -> dict:
     """Write cache/words.json: every script word with start/end in video time."""
     out = ep.cache / "words.json"
     if not force and out.exists():
         data = json.loads(out.read_text())
-        if data.get("voice_signature") == voice_meta["signature"]:
+        if data.get("voice_signature") == voice_meta["signature"] and data.get("version") == ALIGN_VERSION:
             log(f"Word timings up to date ({data['match_rate']:.0%} of words matched exactly)")
             return data
     hyp = transcribe(ep.cache / "voice.wav", ep.cfg["whisper"]["model"])
@@ -152,8 +199,10 @@ def word_timings(ep: Episode, voice_meta: dict, force: bool = False) -> dict:
                 sentence += 1
         if all_words and not is_sentence_end(all_words[-1]["text"]):
             sentence += 1  # a unit always ends a sentence
-    data = {"voice_signature": voice_meta["signature"], "match_rate": matched / max(1, total), "words": all_words,
-            "asr": hyp}
+    moved = snap_onsets(all_words, load16k(ep.cache / "voice.wav"))
+    data = {"voice_signature": voice_meta["signature"], "version": ALIGN_VERSION,
+            "match_rate": matched / max(1, total), "words": all_words, "onsets_snapped": moved, "asr": hyp}
     out.write_text(json.dumps(data, indent=1))
-    log(f"Word timings: {len(all_words)} words, {data['match_rate']:.0%} matched exactly")
+    log(f"Word timings: {len(all_words)} words, {data['match_rate']:.0%} matched exactly; "
+        f"{moved} start(s) moved past a pause")
     return data

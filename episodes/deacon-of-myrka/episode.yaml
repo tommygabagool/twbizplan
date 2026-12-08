@@ -1,0 +1,122 @@
+# Episode: The Deacon of Myrká (Djákninn á Myrká), Iceland
+# Render:  python make_video.py episodes/deacon-of-myrka
+# script.md has the sources for each beat.
+
+title: The Deacon of Myrká
+title_lines: ["The Deacon", "of Myrká"]   # big two-line title card
+subtitle: An Icelandic ghost story for Christmas Eve
+caption: "On Christmas Eve, her sweetheart rode up to take her to the feast. He was already dead. A ghost story from north Iceland."
+hashtags: ["#mythology", "#folklore", "#iceland", "#ghoststory", "#christmas"]
+sources:
+  - 'Jón Árnason (coll.), Icelandic Legends, trans. George E. J. Powell and Eiríkr Magnússon (London: Richard Bentley, 1864), "The Deacon of Myrká," pp. 173–177. Scan: https://commons.wikimedia.org/wiki/File:Icelandic_Legends_(IA_Icelandiclegends000197449v1PoweReyk).pdf'
+  - 'Jón Árnason, Íslenzkar þjóðsögur og æfintýri I (Leipzig, 1862), pp. 280–283, "Djákninn á Myrká" (the Icelandic original that the 1864 text translates).'
+  - 'Wikipedia, "Djákninn á Myrká" (why the ghost says "Garún"). https://en.wikipedia.org/wiki/Dj%C3%A1kninn_%C3%A1_Myrk%C3%A1'
+
+voice:
+  provider: auto          # auto = OpenAI (if OPENAI_API_KEY is set) -> edge-tts -> Kokoro (local, free)
+  kokoro: {voice: bm_george, lang: en-gb}   # Kokoro's deep British male voice (the voice from week 1)
+  edge: {voice: en-GB-RyanNeural}
+  unit: beat              # read each beat in one go, so the intonation flows across sentences
+  beat_pause: 0.6         # silence between beats (s)
+  fx: warm                # soft low-end lift, tamed harshness, gentle compression
+  reverb: 0.14            # faint room reverb
+  deess: 12               # de-esser: turns the S's down by up to 12 dB
+  say:                    # pronunciation fixes: spoken text only, captions keep the Icelandic spelling
+    "Guðrún": "Goothrun"
+    "Guð": "Gooth"
+
+timing: {target: 60.0}
+
+ambient:
+  preset: wind            # a winter night
+  volume_db: -27
+  bells: ["rang the bell"]
+
+script:
+  - text: Her Christmas date was dead.
+    source: Hook; summarises the tale below.
+  - text: In old Iceland, a deacon promised to fetch his sweetheart, Guðrún, on Christmas Eve.
+    source: Icelandic Legends (1864) p.173 ("promising to fetch her on Christmas-eve").
+  - text: Riding home, the river ice broke. He was found, the back of his head torn to the skull, and buried a week before Christmas.
+    source: Icelandic Legends (1864) pp.173–174 (sudden thaw; the ice bridge broke; "the bare white skull visible"; buried a week before Christmas).
+  - text: Floods cut her off. Nobody told her.
+    source: Icelandic Legends (1864) p.174 (river too swollen to cross until Christmas Eve; Gudrun "utterly ignorant of the deacon's death").
+  - text: On Christmas Eve, a knock. She threw on her cloak, one arm in, and rode off behind the silent deacon.
+    source: Icelandic Legends (1864) pp.174–175 (the knock; "only one sleeve of her winter cloak"; "Without a word he placed Gudrun on the horse").
+  - text: "At the river, his hat slipped, and his bare skull gleamed. He said: The moon glides, death rides. Do you see the white spot on the back of my head, Garún, Garún?"
+    source: Icelandic Legends (1864) p.175 (his hat fell over his eyes; the skull "gleam white"; "The moon glides, / Death rides, / Seest thou not the white place / In the back of my head, / Garun, Garun?").
+  - text: Guðrún begins with Guð, meaning God. The dead can't say it.
+    source: Wikipedia, "Djákninn á Myrká" (ghosts cannot say "God", so he says Garún for Guðrún).
+  - text: At his church, she saw an open grave and rang the bell. He tore away her cloak, dove in, and the earth closed over him.
+    source: Icelandic Legends (1864) p.176 (open grave; she "tolled the bells"; cloak torn off; he jumped into the grave and the earth closed over him).
+  - text: He came back every night, until a sorcerer forced him under a stone in the floor, where he lies to this day.
+    source: Icelandic Legends (1864) pp.176–177 (every night for a fortnight; a man "skilled in witchcraft" forced him beneath a large stone in the guest-room; "there he lies in peace to this day").
+
+# Shots: 'at' is the narration phrase where the shot starts; cuts land within 4–6 s of each other.
+shots:
+  - image: "File:Djákninn á Myrká.jpg"
+    motion: zoom_out
+    focus: [0.42, 0.62]
+    why: "Hook: the Deacon of Myrká riding with Guðrún under the moon (Meyer-Heine after Worms, plate facing p.174 of Icelandic Legends, 1864)"
+  - image: "File:(Baumg1889) Isländerin in der alltäglichen Volkstracht.jpg"
+    at: his sweetheart
+    motion: zoom_in
+    focus: [0.5, 0.3]
+    why: "An Icelandic woman in everyday dress (Baumgartner, 1889), standing in for Guðrún"
+  - image: "File:Caspar David Friedrich – Das Eismeer.jpg"
+    at: the river ice broke
+    motion: zoom_in
+    focus: [0.55, 0.45]
+    why: "Broken ice heaving up (Friedrich, The Sea of Ice, 1823–24)"
+  - image: "File:Friedrich, Caspar David - Klosterfriedhof im Schnee (Farbe).jpg"
+    at: and buried a week
+    motion: zoom_in
+    focus: [0.5, 0.6]
+    why: "A churchyard in the snow (Friedrich, Monastery Graveyard in the Snow, 1810s)"
+  - image: "File:Frits Thaulow - Winter at the River Simoa - Google Art Project.jpg"
+    at: Nobody told her
+    motion: pan_right
+    focus: [0.5, 0.55]
+    why: "Black open water between snowbanks (Thaulow, Winter at the River Simoa, 1883)"
+  - image: "File:La Ballade de Lénore - H.Vernet (1839).jpg"
+    at: She threw on her cloak
+    motion: zoom_in
+    focus: [0.45, 0.35]
+    why: "A dead rider carrying off his bride by night, from the Lenore ballad, the same tale type (Vernet, 1839)"
+  - image: "File:Djákninn á Myrká.jpg"
+    at: At the river
+    motion: zoom_in
+    focus: [0.56, 0.5]
+    why: "The plate's own moment: the horse leaps the stream and the deacon's head nods forward (1864)"
+  - image: "File:Peder Balke - The North Cape by Moonlight - 2019.167.4 - Metropolitan Museum of Art.jpg"
+    at: The moon glides
+    motion: zoom_in
+    focus: [0.55, 0.25]
+    why: "The moon breaking through cloud (Balke, The North Cape by Moonlight, 1848)"
+  - image: "File:NanteuilLenore.jpg"
+    at: Garún, Garún
+    motion: zoom_in
+    focus: [0.5, 0.4]
+    why: "Death rides with the bride (Nanteuil, La Ballade de Lénore, 1835)"
+  - image: "File:Caspar David Friedrich - The Cemetery - Google Art Project.jpg"
+    at: At his church
+    motion: zoom_in
+    focus: [0.5, 0.65]
+    why: "A churchyard gate at dusk (Friedrich, The Cemetery, 1825)"
+  - image: "File:Lenore-Kirchbach.jpg"
+    at: her cloak, dove in
+    motion: pan_left
+    focus: [0.5, 0.45]
+    why: "The dead rider leaping into the graveyard (Kirchbach, Lenore, 1896)"
+  - image: "File:Beinagrindin í Hólakirkju.jpg"
+    at: He came back every night
+    motion: zoom_in
+    focus: [0.5, 0.55]
+    why: "A ghost in an Icelandic church, from the same 1864 book (Worms, The Skeleton in Hólar Church)"
+  - image: "File:Caspar David Friedrich - Cairn in Snow - Google Art Project.jpg"
+    at: the floor, where
+    motion: zoom_out
+    focus: [0.5, 0.7]
+    why: "A great stone grave in the snow (Friedrich, Cairn in Snow, 1807)"
+
+thumbnail: {shot: 1, focus: [0.42, 0.6], zoom: 1.1}

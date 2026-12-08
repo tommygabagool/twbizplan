@@ -13,6 +13,7 @@ Duration: 59.92s
 - ✅ **title in safe zone** — title 150px spans x 66–1010, y 242–800: below the top tabs (y ≥ 153) and above the button rail (y < 902), clear of the bottom 20%
 - ✅ **captions readable** — font 84–84px Inter Black, 9px black outline, ≤2 lines, 1–3 words each
 - ✅ **captions in sync** — voice offset in the MP4 +0 ms; caption vs heard word over 66 captions: mean 50 ms, 90% within 70 ms, worst 90 ms (captions appear 50 ms early on purpose)
+- ✅ **smooth S's** — loudest S's sit -7.5 dB vs the loud vowels (typical S -13.6 dB); harsh at > -4 dB
 
 Frames: `frame_0s.png`, `frame_15s.png`, `frame_30s.png`, `frame_45s.png`, `frame_final.png`
 (the `_safezone` versions shade TikTok's button rail, caption area and top tabs)

@@ -1,0 +1,100 @@
+The Deacon of Myrká — An Icelandic ghost story for Christmas Eve
+Episode: deacon-of-myrka    Credits generated 2026-12-08 by make_video.py
+
+STORY SOURCES (narration is presented as legend; see script.md for which source backs each beat)
+- Jón Árnason (coll.), Icelandic Legends, trans. George E. J. Powell and Eiríkr Magnússon (London: Richard Bentley, 1864), "The Deacon of Myrká," pp. 173–177. Scan: https://commons.wikimedia.org/wiki/File:Icelandic_Legends_(IA_Icelandiclegends000197449v1PoweReyk).pdf
+- Jón Árnason, Íslenzkar þjóðsögur og æfintýri I (Leipzig, 1862), pp. 280–283, "Djákninn á Myrká" (the Icelandic original that the 1864 text translates).
+- Wikipedia, "Djákninn á Myrká" (why the ghost says "Garún"). https://en.wikipedia.org/wiki/Dj%C3%A1kninn_%C3%A1_Myrk%C3%A1
+
+IMAGES (public domain or CC0 only; verified against Wikimedia Commons license metadata)
+01  00:00.0–00:05.3  Djákninn á Myrká
+    Artist/date: Théodore Meyer-Heine / Jules Worms; published 1864
+    File page:   https://commons.wikimedia.org/wiki/File:Dj%C3%A1kninn_%C3%A1_Myrk%C3%A1.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Dj%C3%A1kninn_%C3%A1_Myrk%C3%A1.jpg&w=693
+    License:     Public domain
+    Used for:    Hook: the Deacon of Myrká riding with Guðrún under the moon (Meyer-Heine after Worms, plate facing p.174 of Icelandic Legends, 1864)
+02  00:05.3–00:10.2  (Baumg1889) Isländerin in der alltäglichen Volkstracht
+    Artist/date: unknown; 1889
+    File page:   https://commons.wikimedia.org/wiki/File:(Baumg1889)_Isl%C3%A4nderin_in_der_allt%C3%A4glichen_Volkstracht.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=%28Baumg1889%29_Isl%C3%A4nderin_in_der_allt%C3%A4glichen_Volkstracht.jpg&w=1082
+    License:     Public domain
+    Used for:    An Icelandic woman in everyday dress (Baumgartner, 1889), standing in for Guðrún
+03  00:10.2–00:14.8  The Sea of Ice (The Wreck of Hope)
+    Artist/date: Caspar David Friedrich; between 1823 and 1824
+    File page:   https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_%E2%80%93_Das_Eismeer.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/c/c4/Caspar_David_Friedrich_%E2%80%93_Das_Eismeer.jpg
+    License:     Public domain
+    Used for:    Broken ice heaving up (Friedrich, The Sea of Ice, 1823–24)
+04  00:14.8–00:18.9  German: Klosterfriedhof im Schnee Monastery cemetery in snow
+    Artist/date: Caspar David Friedrich; 1810s
+    File page:   https://commons.wikimedia.org/wiki/File:Friedrich,_Caspar_David_-_Klosterfriedhof_im_Schnee_(Farbe).jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Friedrich%2C_Caspar_David_-_Klosterfriedhof_im_Schnee_%28Farbe%29.jpg/3840px-Friedrich%2C_Caspar_David_-_Klosterfriedhof_im_Schnee_%28Farbe%29.jpg
+    License:     Public domain
+    Used for:    A churchyard in the snow (Friedrich, Monastery Graveyard in the Snow, 1810s)
+05  00:18.9–00:22.9  Winter at the River Simoa
+    Artist/date: Frits Thaulow; 1883
+    File page:   https://commons.wikimedia.org/wiki/File:Frits_Thaulow_-_Winter_at_the_River_Simoa_-_Google_Art_Project.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Frits_Thaulow_-_Winter_at_the_River_Simoa_-_Google_Art_Project.jpg/3840px-Frits_Thaulow_-_Winter_at_the_River_Simoa_-_Google_Art_Project.jpg
+    License:     Public domain
+    Used for:    Black open water between snowbanks (Thaulow, Winter at the River Simoa, 1883)
+06  00:22.9–00:27.9  French: La Ballade de Lénore The Ballad of Lenora
+    Artist/date: Horace Vernet; 1839
+    File page:   https://commons.wikimedia.org/wiki/File:La_Ballade_de_L%C3%A9nore_-_H.Vernet_(1839).jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=La_Ballade_de_L%C3%A9nore_-_H.Vernet_%281839%29.jpg&w=3414
+    License:     Public domain
+    Used for:    A dead rider carrying off his bride by night, from the Lenore ballad, the same tale type (Vernet, 1839)
+07  00:27.9–00:32.7  Djákninn á Myrká
+    Artist/date: Théodore Meyer-Heine / Jules Worms; published 1864
+    File page:   https://commons.wikimedia.org/wiki/File:Dj%C3%A1kninn_%C3%A1_Myrk%C3%A1.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Dj%C3%A1kninn_%C3%A1_Myrk%C3%A1.jpg&w=693
+    License:     Public domain
+    Used for:    The plate's own moment: the horse leaps the stream and the deacon's head nods forward (1864)
+08  00:32.7–00:37.9  The North Cape by Moonlight
+    Artist/date: Peder Balke; 1848
+    File page:   https://commons.wikimedia.org/wiki/File:Peder_Balke_-_The_North_Cape_by_Moonlight_-_2019.167.4_-_Metropolitan_Museum_of_Art.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Peder_Balke_-_The_North_Cape_by_Moonlight_-_2019.167.4_-_Metropolitan_Museum_of_Art.jpg/3840px-Peder_Balke_-_The_North_Cape_by_Moonlight_-_2019.167.4_-_Metropolitan_Museum_of_Art.jpg
+    License:     Public domain
+    Used for:    The moon breaking through cloud (Balke, The North Cape by Moonlight, 1848)
+09  00:37.9–00:43.6  NanteuilLenore
+    Artist/date: Célestin Nanteuil; 1835
+    File page:   https://commons.wikimedia.org/wiki/File:NanteuilLenore.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=NanteuilLenore.jpg&w=1999
+    License:     Public domain
+    Used for:    Death rides with the bride (Nanteuil, La Ballade de Lénore, 1835)
+10  00:43.6–00:47.9  German: Der Friedhof The Cemetery Entrance
+    Artist/date: Caspar David Friedrich; 1825
+    File page:   https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_The_Cemetery_-_Google_Art_Project.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Caspar_David_Friedrich_-_The_Cemetery_-_Google_Art_Project.jpg/1920px-Caspar_David_Friedrich_-_The_Cemetery_-_Google_Art_Project.jpg
+    License:     Public domain
+    Used for:    A churchyard gate at dusk (Friedrich, The Cemetery, 1825)
+11  00:47.9–00:52.0  Lenore-Kirchbach
+    Artist/date: Frank Kirchbach; Theodore Knesing; 1896
+    File page:   https://commons.wikimedia.org/wiki/File:Lenore-Kirchbach.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Lenore-Kirchbach.jpg&w=1279
+    License:     Public domain
+    Used for:    The dead rider leaping into the graveyard (Kirchbach, Lenore, 1896)
+12  00:52.0–00:56.4  Beinagrindin í Hólakirkju
+    Artist/date: Jules Worms; published 1864
+    File page:   https://commons.wikimedia.org/wiki/File:Beinagrindin_%C3%AD_H%C3%B3lakirkju.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Beinagrindin_%C3%AD_H%C3%B3lakirkju.jpg&w=701
+    License:     Public domain
+    Used for:    A ghost in an Icelandic church, from the same 1864 book (Worms, The Skeleton in Hólar Church)
+13  00:56.4–01:00.4  German: Hünengrab im Schnee Cairn in Snow
+    Artist/date: Caspar David Friedrich; 1807
+    File page:   https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Cairn_in_Snow_-_Google_Art_Project.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Caspar_David_Friedrich_-_Cairn_in_Snow_-_Google_Art_Project.jpg/3840px-Caspar_David_Friedrich_-_Cairn_in_Snow_-_Google_Art_Project.jpg
+    License:     Public domain
+    Used for:    A great stone grave in the snow (Friedrich, Cairn in Snow, 1807)
+
+VOICE
+- Narration: Kokoro-82M (Apache-2.0, runs locally), voice bm_george, speed 1.0.
+
+AUDIO
+- Voice treatment: warm EQ + gentle compression, de-essed (up to 12 dB), faint room reverb (14%).
+- Ambient bed: synthesized 'wind' bed with 1 bowl strike(s). No music or third-party recordings.
+
+FONTS
+- Inter (SIL Open Font License 1.1); Cinzel (SIL Open Font License 1.1).
+
+TOOLS
+- Word timings: faster-whisper (MIT). Video: MoviePy (MIT) + FFmpeg.
