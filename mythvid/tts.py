@@ -1,4 +1,5 @@
-"""Text-to-speech: OpenAI (if OPENAI_API_KEY) -> edge-tts -> Kokoro (local, free).
+"""Text-to-speech: OpenAI (if OPENAI_API_KEY) -> edge-tts -> Kokoro (local, free), or ElevenLabs when an
+episode sets `voice.provider: elevenlabs`.
 
 Each sentence is synthesized separately, trimmed, and joined with controlled
 pauses, so sentence boundaries are known exactly. The speaking speed is then
@@ -156,6 +157,60 @@ class OpenAITTS:
         return decode_to_array(r.content)
 
 
+# ElevenLabs' built-in voices: any API key can use these IDs without adding them to the account.
+ELEVEN_VOICES = {
+    "george": "JBFqnCBsd6RMkjVDRZzb",   # British, middle-aged, warm storyteller
+    "daniel": "onwK4e9ZLuTAKqWW03F9",   # British, middle-aged, deep broadcaster
+    "brian": "nPczCjzI2devNBz1zQrb",    # American, middle-aged, deep and resonant
+    "bill": "pqHfZKP75CmGiARPKkzP",     # American, older, wise and mature
+}
+
+
+class ElevenLabsTTS:
+    """ElevenLabs text-to-speech. `voice` is a voice ID or one of the built-in names in ELEVEN_VOICES.
+
+    The API key comes from ELEVENLABS_API_KEY. In a cloud session whose network proxy injects the key,
+    the variable can be left unset. Each unit is sent with the neighbouring units as context, so the
+    intonation carries across beats. Results are cached per unit, so a re-render costs no characters."""
+
+    name = "elevenlabs"
+    uses_context = True
+
+    def __init__(self, cfg: dict):
+        self.key = os.environ.get("ELEVENLABS_API_KEY", "") or "proxy-injected"
+        v = str(cfg.get("voice", "george"))
+        self.voice_id = ELEVEN_VOICES.get(v.lower(), v)
+        self.voice_name = cfg.get("name") or v
+        self.model = cfg.get("model", "eleven_multilingual_v2")
+        self.settings = {
+            "stability": float(cfg.get("stability", 0.5)),          # lower = more expressive, higher = steadier
+            "similarity_boost": float(cfg.get("similarity_boost", 0.75)),
+            "style": float(cfg.get("style", 0.0)),
+            "use_speaker_boost": bool(cfg.get("speaker_boost", True)),
+        }
+        self.host = cfg.get("host", "https://api.elevenlabs.io").rstrip("/")
+
+    def describe(self) -> str:
+        return f"ElevenLabs {self.model}, voice {self.voice_name} ({self.voice_id})"
+
+    def synth(self, text: str, speed: float, prev: str | None = None, nxt: str | None = None) -> np.ndarray:
+        import requests
+
+        body = {"text": text, "model_id": self.model,
+                "voice_settings": {**self.settings, "speed": float(np.clip(speed, 0.7, 1.2))}}
+        if prev:
+            body["previous_text"] = prev
+        if nxt:
+            body["next_text"] = nxt
+        r = requests.post(f"{self.host}/v1/text-to-speech/{self.voice_id}", params={"output_format": "mp3_44100_128"},
+                          headers={"xi-api-key": self.key, "Content-Type": "application/json"}, json=body, timeout=180)
+        if r.status_code in (401, 403):
+            raise RuntimeError(f"ElevenLabs refused the request (HTTP {r.status_code}): {r.text[:200]}. "
+                               "Set ELEVENLABS_API_KEY to a key with the text_to_speech permission.")
+        r.raise_for_status()
+        return decode_to_array(r.content)
+
+
 def atempo(x: np.ndarray, factor: float) -> np.ndarray:
     """Change speech speed without changing pitch (factor > 1 = faster)."""
     factor = float(np.clip(factor, 0.5, 2.0))
@@ -175,14 +230,17 @@ def _wav_bytes(x: np.ndarray, sr: int) -> bytes:
 
 def pick_provider(vcfg: dict):
     wanted = vcfg.get("provider", "auto")
-    order = {"auto": ["openai", "edge", "kokoro"], "openai": ["openai"], "edge": ["edge"], "kokoro": ["kokoro"]}
+    order = {"auto": ["openai", "edge", "kokoro"], "openai": ["openai"], "edge": ["edge"], "kokoro": ["kokoro"],
+             "elevenlabs": ["elevenlabs"]}
     if wanted not in order:
-        raise ValueError(f"voice.provider must be auto, openai, edge or kokoro (got {wanted!r})")
+        raise ValueError(f"voice.provider must be auto, openai, elevenlabs, edge or kokoro (got {wanted!r})")
     errors = []
     for name in order[wanted]:
         try:
             if name == "openai":
                 p = OpenAITTS(vcfg.get("openai", {}))
+            elif name == "elevenlabs":
+                p = ElevenLabsTTS(vcfg.get("elevenlabs", {}))
             elif name == "edge":
                 p = EdgeTTS(vcfg.get("edge", {}))
                 p.synth("Test.", 1.0)  # probe: edge-tts needs a WebSocket connection to Microsoft
@@ -229,14 +287,19 @@ def synthesize(ep: Episode, force: bool = False) -> dict:
     speed = float(vcfg.get(provider.name, {}).get("speed", 1.0)) if provider.name == "kokoro" else 1.0
     for attempt in range(4):
         clips = []
-        for s in sents:
+        for i, s in enumerate(sents):
             text = spoken(s["text"], vcfg.get("say"))
-            key = hashlib.sha1(f"{provider.describe()}|{speed:.3f}|{text}|trim2".encode()).hexdigest()[:16]
+            ctx = {}
+            if getattr(provider, "uses_context", False):  # neighbouring units help the intonation flow
+                ctx = {"prev": spoken(sents[i - 1]["text"], vcfg.get("say")) if i > 0 else None,
+                       "nxt": spoken(sents[i + 1]["text"], vcfg.get("say")) if i + 1 < len(sents) else None}
+            ctx_tag = f"|{ctx.get('prev')}|{ctx.get('nxt')}" if ctx else ""
+            key = hashlib.sha1(f"{provider.describe()}|{speed:.3f}|{text}|trim2{ctx_tag}".encode()).hexdigest()[:16]
             f = tts_dir / f"{key}.wav"
             if f.exists():
                 x, _ = sf.read(f, dtype="float32")
             else:
-                x = trim_silence(provider.synth(text, speed))
+                x = trim_silence(provider.synth(text, speed, **ctx))
                 sf.write(f, x, SR, subtype="FLOAT")
             clips.append(x)
         pauses = []

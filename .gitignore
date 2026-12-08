@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 episodes/*/cache/
 episodes/*/output/check/*.png
+episodes/*/voice_samples/

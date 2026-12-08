@@ -35,11 +35,16 @@ episodes/<slug>/
    python tools/find_art.py "tsukumogami emaki" "hyakki yagyo" --sheet sheet.jpg
    ```
    Add 10–15 shots with an `at:` cue phrase each. The cue is where the cut should land; cuts are placed every 4–6 s.
-5. Render:
+5. Optional: audition ElevenLabs voices on a few lines of the script (samples go to `episodes/<slug>/voice_samples/`):
+   ```
+   python tools/find_voice.py try episodes/<slug> george daniel brian --beats 1 2 6
+   python tools/find_voice.py similar episodes/<slug>     # library voices that sound like the current narration
+   ```
+6. Render:
    ```
    python make_video.py episodes/<slug>
    ```
-6. Read `output/check/report.md` and look at the frames in `output/check/`. The command exits with code 2 if any check fails.
+7. Read `output/check/report.md` and look at the frames in `output/check/`. The command exits with code 2 if any check fails.
 
 Re-running is cheap because every stage is cached. Force a stage with `--redo voice|words|images|video`, or run `--check` to re-check the existing MP4.
 
@@ -62,7 +67,7 @@ Re-running is cheap because every stage is cached. Force a stage with `--redo vo
 | Stage | What happens |
 |-------|--------------|
 | Images | Downloads each Commons file at the size the shot needs, or extracts a page from a Commons PDF scan. Refuses anything that isn't public domain or CC0. |
-| Voice | Uses OpenAI TTS if `OPENAI_API_KEY` is set, then edge-tts (free, needs internet), then Kokoro-82M (free, runs offline). The default Kokoro voice is `bm_george`, a deep British male voice; `bm_fable` is a softer storyteller. Each beat is read in one go so the intonation flows across sentences. Stray breaths are trimmed, and beats are joined with set pauses. The speed is fitted so the video lands near `timing.target`. |
+| Voice | Uses OpenAI TTS if `OPENAI_API_KEY` is set, then edge-tts (free, needs internet), then Kokoro-82M (free, runs offline). Set `voice.provider: elevenlabs` and `voice.elevenlabs.voice` (a voice ID, or `george`, `daniel`, `brian` or `bill`) to use ElevenLabs instead; each beat is sent with its neighbours as context, and every beat is cached, so re-renders cost no characters. The default Kokoro voice is `bm_george`, a deep British male voice; `bm_fable` is a softer storyteller. Each beat is read in one go so the intonation flows across sentences. Stray breaths are trimmed, and beats are joined with set pauses. The speed is fitted so the video lands near `timing.target`. |
 | Word timings | faster-whisper (`small.en`) transcribes the voice, and the script's own words are matched to it one sentence at a time. |
 | Timeline | Puts cuts on word boundaries near each shot's `at:` phrase, keeping every shot 4–6 s long. Groups captions into chunks of 2–3 words without ending a chunk on words like "the" or "a". |
 | Audio | Warms the voice (soft low-end lift, tamed 3 kHz edge, gentle compression, faint room reverb) and de-esses it: on each S, only the hiss band above about 4 kHz is turned down, by up to `voice.deess` dB (default 12). None of this shifts the timing. Synthesizes an ambient bed (`drone`, `temple` or `wind`) about 24 dB under the voice, with optional singing-bowl strikes, then normalizes to −14 LUFS. |
@@ -96,6 +101,7 @@ They are stored in `~/.cache/huggingface` and `~/.cache/mythvid`.
 Optional environment variables:
 
 - `OPENAI_API_KEY`: use OpenAI's `gpt-4o-mini-tts` voice.
+- `ELEVENLABS_API_KEY`: the ElevenLabs key, when an episode uses `provider: elevenlabs`. It needs the `text_to_speech` permission; `find_voice.py similar` also needs `voices_read`. Leave it unset in a cloud session whose network proxy adds the key.
 - `MYTHVID_CONTACT`: a URL or email added to the User-Agent sent to Wikimedia, as their API etiquette asks.
 - `WIKIMEDIA_TOKEN`: a Wikimedia OAuth 2.0 access token. Anonymous requests are rate-limited hard, so a token speeds up downloads. Downloads are cached either way.
 
