@@ -207,6 +207,12 @@ class ElevenLabsTTS:
         if r.status_code in (401, 403):
             raise RuntimeError(f"ElevenLabs refused the request (HTTP {r.status_code}): {r.text[:200]}. "
                                "Set ELEVENLABS_API_KEY to a key with the text_to_speech permission.")
+        if r.status_code == 402:  # e.g. library voices need a paid plan when used through the API
+            try:
+                msg = r.json()["detail"]["message"]
+            except Exception:
+                msg = r.text[:200]
+            raise RuntimeError(f"ElevenLabs: {msg}")
         r.raise_for_status()
         return decode_to_array(r.content)
 

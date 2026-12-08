@@ -4,7 +4,11 @@
     # library voices that sound like the episode's current narration (needs the voices_read permission)
     python tools/find_voice.py similar episodes/deacon-of-myrka --top 10
 
-    # read the same lines with several voices: built-in names (george, daniel, brian, bill) or voice IDs
+    # listen to the matches' free preview clips (works on any plan)
+    python tools/find_voice.py previews episodes/deacon-of-myrka 1 3 7
+
+    # read the same lines with several voices: built-in names (george, daniel, brian, bill) or voice IDs.
+    # Library voices need a paid ElevenLabs plan when used through the API; built-in voices work on any plan
     python tools/find_voice.py try episodes/deacon-of-myrka george daniel brian --beats 1 2 6
 
 `try` writes one MP3 per voice to episodes/<slug>/voice_samples/, plus the current narration's
@@ -18,6 +22,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -115,26 +120,62 @@ def cmd_try(args) -> int:
         print(f"current ({meta['provider_desc']}) -> {out_dir / 'current.mp3'}")
 
     el_cfg = dict(vcfg.get("elevenlabs", {}))
+    found = out_dir / "similar.json"  # names for voice IDs that `similar` turned up
+    names = {x["voice_id"]: x["name"] for x in json.loads(found.read_text())} if found.exists() else {}
     for v in args.voices:
-        name = v if v.lower() in ELEVEN_VOICES else v[:8]
+        if v.lower() in ELEVEN_VOICES:
+            name = v
+        else:
+            name = re.sub(r"[^a-z0-9]+", "-", names.get(v, v[:8]).split(" - ")[0].lower()).strip("-")
         p = ElevenLabsTTS({**el_cfg, "voice": v, "name": name})
         cache = out_dir / "cache"
         cache.mkdir(exist_ok=True)
         parts = []
-        for i, u in enumerate(picked):
-            text = spoken(u["text"], vcfg.get("say"))
-            tag = hashlib.sha1(json.dumps([p.model, p.settings, text], sort_keys=True).encode()).hexdigest()[:12]
-            f = cache / f"{p.voice_id}_{tag}.wav"
-            if f.exists():
-                x, _ = sf.read(f, dtype="float32")
-            else:
-                x = trim_silence(p.synth(text, 1.0))
-                sf.write(f, x, SR, subtype="FLOAT")
-            parts += [x, gap]
+        try:
+            for i, u in enumerate(picked):
+                text = spoken(u["text"], vcfg.get("say"))
+                tag = hashlib.sha1(json.dumps([p.model, p.settings, text], sort_keys=True).encode()).hexdigest()[:12]
+                f = cache / f"{p.voice_id}_{tag}.wav"
+                if f.exists():
+                    x, _ = sf.read(f, dtype="float32")
+                else:
+                    x = trim_silence(p.synth(text, 1.0))
+                    sf.write(f, x, SR, subtype="FLOAT")
+                parts += [x, gap]
+        except Exception as exc:
+            print(f"{name} ({p.voice_id}): skipped. {exc}")
+            continue
         dest = out_dir / f"{name.lower()}.mp3"
         treated_mp3(np.concatenate(parts), SR, vcfg, dest)
         chars = sum(len(spoken(u["text"], vcfg.get("say"))) for u in picked)
         print(f"{name} ({p.voice_id}) -> {dest}  [{chars} characters]")
+    return 0
+
+
+def cmd_previews(args) -> int:
+    """Download the free preview clips of the voices `similar` found (no characters used, any plan)."""
+    import requests
+
+    ep = load_episode(args.episode)
+    found = ep.dir / "voice_samples" / "similar.json"
+    if not found.exists():
+        print("Run `similar` first.")
+        return 1
+    voices = json.loads(found.read_text())
+    want = set(args.voices or [])
+    out_dir = ep.dir / "voice_samples" / "previews"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for i, v in enumerate(voices, 1):
+        if want and v["voice_id"] not in want and str(i) not in want:
+            continue
+        if not v.get("preview_url"):
+            continue
+        slug = re.sub(r"[^a-z0-9]+", "-", v["name"].split(" - ")[0].lower()).strip("-")
+        raw = requests.get(v["preview_url"], timeout=60).content
+        dest = out_dir / f"{i:02d}-{slug}.mp3"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "pipe:0", "-af", "loudnorm=I=-16:TP=-1.5",
+                        "-ar", "48000", "-b:a", "192k", str(dest)], input=raw, check=True)
+        print(f"{i:2d}. {v['name']} -> {dest}")
     return 0
 
 
@@ -149,8 +190,11 @@ def main() -> int:
     b.add_argument("episode")
     b.add_argument("voices", nargs="+", help="built-in names (" + ", ".join(ELEVEN_VOICES) + ") or voice IDs")
     b.add_argument("--beats", type=int, nargs="+", help="script beats to read, counted from 1 (default 1 2)")
+    c = sub.add_parser("previews", help="download the free preview clips of the voices `similar` found")
+    c.add_argument("episode")
+    c.add_argument("voices", nargs="*", help="list numbers or voice IDs to fetch (default: all)")
     args = ap.parse_args()
-    return cmd_similar(args) if args.cmd == "similar" else cmd_try(args)
+    return {"similar": cmd_similar, "try": cmd_try, "previews": cmd_previews}[args.cmd](args)
 
 
 if __name__ == "__main__":
