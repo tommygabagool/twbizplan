@@ -57,7 +57,10 @@ def _user_agent() -> str:
 
 def strip_html(value: str) -> str:
     text = re.sub(r"<[^>]+>", " ", value or "")
-    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+    text = re.sub(r"\s+", " ", html.unescape(text)).strip()
+    # Wikidata-linked templates leave "title QS:P1476,de:..." / "date QS:P,+1810-..." machine text behind
+    text = re.sub(r"\s*\b(?:title|label|date)?\s*QS:.*$", "", text)
+    return text.strip()
 
 
 def normalize_title(title: str) -> str:
@@ -104,6 +107,10 @@ class CommonsClient:
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.meta_path = self.cache_dir / "file_info.json"
         self.meta: dict[str, dict] = json.loads(self.meta_path.read_text()) if self.meta_path.exists() else {}
+        for m in self.meta.values():  # tidy entries cached by older versions
+            for k in ("artist", "date", "object_name", "credit", "description"):
+                if isinstance(m.get(k), str):
+                    m[k] = strip_html(m[k])
         for m in self.meta.values():  # older caches kept tracking parameters on URLs
             for k in ("page_url", "original_url"):
                 if isinstance(m.get(k), str):

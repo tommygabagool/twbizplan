@@ -1,0 +1,68 @@
+{
+ "ok": true,
+ "checks": [
+  {
+   "check": "format",
+   "ok": true,
+   "detail": "h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz"
+  },
+  {
+   "check": "duration",
+   "ok": true,
+   "detail": "60.50s (allowed 55.0\u201362.0s)"
+  },
+  {
+   "check": "review frames not black",
+   "ok": true,
+   "detail": "mean luma 152, 168, 154, 160, 96"
+  },
+  {
+   "check": "no black frames",
+   "ok": true,
+   "detail": "none detected"
+  },
+  {
+   "check": "hook lands < 2s",
+   "ok": true,
+   "detail": "first sentence spoken by 1.86s (last word 'revenge.' ends)"
+  },
+  {
+   "check": "shot cadence 4\u20136s",
+   "ok": true,
+   "detail": "14 shots, 4.00\u20134.99s each"
+  },
+  {
+   "check": "captions in safe zone",
+   "ok": true,
+   "detail": "all 69 captions + title inside x 43\u2013918, y 153\u20131536 (rightmost edge 896px, lowest edge 1302px)"
+  },
+  {
+   "check": "captions readable",
+   "ok": true,
+   "detail": "font 84\u201384px Inter Black, 9px black outline, \u22642 lines, 1\u20133 words each"
+  },
+  {
+   "check": "captions in sync",
+   "ok": true,
+   "detail": "voice offset in the MP4 +0 ms; caption vs heard word over 69 captions: mean 51 ms, 90% within 70 ms, worst 150 ms (captions appear 50 ms early on purpose)"
+  }
+ ],
+ "sync": {
+  "captions": 69,
+  "skipped": 0,
+  "mean_abs_offset": 0.05137681159420269,
+  "p90_abs_offset": 0.07000000000000028,
+  "max_abs_offset": 0.1499999999999999,
+  "over_0.25s": 0,
+  "audio_lag": 0.0,
+  "asr_words": 157
+ },
+ "duration": 60.5,
+ "frames": [
+  "/home/user/twbizplan/episodes/tsukumogami-ki/output/check/frame_0s.png",
+  "/home/user/twbizplan/episodes/tsukumogami-ki/output/check/frame_15s.png",
+  "/home/user/twbizplan/episodes/tsukumogami-ki/output/check/frame_30s.png",
+  "/home/user/twbizplan/episodes/tsukumogami-ki/output/check/frame_45s.png",
+  "/home/user/twbizplan/episodes/tsukumogami-ki/output/check/frame_final.png"
+ ]
+}
