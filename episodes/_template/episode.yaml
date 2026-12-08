@@ -1,0 +1,47 @@
+# New episode. Fill this in, then run:  python make_video.py episodes/<slug>
+# Put the sources for each beat in script.md. Narration should be 150–160 words.
+
+title: Title On Screen
+subtitle: A short line under the title
+caption: "TikTok caption, under 150 characters."
+hashtags: ["#mythology", "#folklore"]
+sources:
+  - 'Author, "Title," Publication (year), pages. URL'
+
+voice:
+  provider: auto          # auto = OpenAI (if OPENAI_API_KEY is set) -> edge-tts -> Kokoro (local, free)
+  kokoro: {voice: bm_george, lang: en-gb}   # also try af_heart, bf_emma, am_michael
+  edge: {voice: en-GB-RyanNeural}
+  sentence_pause: 0.22
+  beat_pause: 0.38
+  say: {}                 # pronunciation fixes, e.g. {"Myrká": "Meer-kow"}; captions keep the script spelling
+
+timing: {target: 60.5}    # the video lands within 55–62 s
+
+ambient:
+  preset: drone           # drone | temple | wind, or file: path/to/your-own-cc0.wav plus file_credit: "..."
+  volume_db: -27
+  bells: []               # narration phrases that get a soft singing-bowl strike
+
+script:                   # one entry per beat; every beat needs a source note
+  - text: Hook sentence that lands in under two seconds.
+    source: Where this comes from (book, page).
+  - text: "Next: one-line tease for the next myth."
+    source: Tease for next week.
+
+shots:                    # 10–15 shots; 'at' = narration phrase where the shot starts (cuts every 4–6 s)
+  - image: "File:Example.jpg"           # a Wikimedia Commons file (must be public domain or CC0)
+    motion: zoom_in                     # zoom_in | zoom_out | pan_left | pan_right | pan_up | pan_down
+    # speed: 1.5                        # optional: faster camera move
+    focus: [0.5, 0.4]                   # point the camera favours (0–1)
+    why: what this shows
+  - image: "File:Some scroll scan.pdf"  # PDF scans need a page number
+    page: 3
+    crop: [0.1, 0.0, 0.6, 1.0]          # region of the image to use (x0, y0, x1, y1, 0–1)
+    at: one-line tease
+    motion: pan_left
+  # - image: art/my-own-picture.png     # a local file needs license: and credit:
+  #   license: CC0
+  #   credit: "Made by ..."
+
+thumbnail: {shot: 1, zoom: 1.12}

@@ -1,0 +1,13 @@
+# Myth video pipeline (python make_video.py episodes/<slug>). Also needs ffmpeg/ffprobe on PATH.
+moviepy>=2.1,<3
+numpy>=1.26
+pillow>=10
+opencv-python-headless>=4.9
+PyYAML>=6
+requests>=2.31
+pypdf>=4
+soundfile>=0.12
+faster-whisper>=1.1
+# voices (any one is enough; the pipeline tries OpenAI -> edge-tts -> Kokoro)
+edge-tts>=6.1
+kokoro-onnx>=0.4

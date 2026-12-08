@@ -1,0 +1,142 @@
+# Episode: Tsukumogami ki (The Record of Tool Specters)
+# Render:  python make_video.py episodes/tsukumogami-ki
+# script.md has the sources for each beat.
+
+title: Tsukumogami
+subtitle: The tools that became demons
+caption: "In medieval Japan, the junk you threw out at New Year's could come back as a demon. A legend from the Tsukumogami ki scroll."
+hashtags: ["#mythology", "#folklore", "#japanesefolklore", "#yokai", "#tsukumogami"]
+sources:
+  - 'Noriko T. Reider (trans.), "Tsukumogami ki (The Record of Tool Specters)," Japanese Journal of Religious Studies 36/2 (2009), online supplement pp. 1–19. https://nirc.nanzan-u.ac.jp/journal/6/article/1275/pdf/download'
+  - 'Noriko T. Reider, "Animating Objects: Tsukumogami ki and the Medieval Illustration of Shingon Truth," Japanese Journal of Religious Studies 36/2 (2009): 231–257.'
+
+voice:
+  provider: auto          # auto = OpenAI (if OPENAI_API_KEY is set) -> edge-tts -> Kokoro (local, free)
+  kokoro: {voice: bm_george, lang: en-gb}
+  edge: {voice: en-GB-RyanNeural}
+  sentence_pause: 0.22    # silence between sentences (s)
+  beat_pause: 0.38        # silence between beats (s)
+  say:                    # pronunciation fixes: spoken text only, captions keep the script's spelling
+    "965": "nine sixty-five"
+
+timing: {target: 60.5}
+
+ambient:
+  preset: temple          # drone | temple | wind
+  volume_db: -27
+  bells: ["every one became a Buddha"]
+
+script:
+  - text: Your old junk wants revenge.
+    source: Hook; summarises the tale below.
+  - text: A medieval Japanese scroll says tools get souls at a hundred years old. So every New Year, people threw out the old ones, just a year short.
+    source: Reider trans. p.2 (Miscellaneous Records of Yin and Yang; susuharai, "a year short of a hundred").
+  - text: Around 965, the castoffs gathered in Kyoto's alleys, furious. They'd served for years, and now oxen kicked them.
+    source: Reider trans. p.2 (Kōhō era 964–967; "kicked by oxen and horses").
+  - text: A rosary urged mercy. A club beat him nearly to death.
+    source: Reider trans. p.2 (Ichiren Novice; Rough John the club).
+  - text: "On lunar New Year's Eve, they gave themselves to a creation god, and became specters: men, women, demons, wolves."
+    source: Reider trans. pp.3–5 (setsubun; zōkashin; men, women, demons, foxes and wolves).
+  - text: They raided the capital, ate people and animals, and held a parade for their new god.
+    source: Reider trans. pp.5–10 (raids; shrine to the Great Shape-Shifting God; procession on First Avenue).
+  - text: Then the parade met the Regent's carriage. Fire burst from his Buddhist charm, and the demons fled.
+    source: Reider trans. pp.10–11 (Sonshō darani amulet).
+  - text: Flying divine boys hunted them down, then offered mercy, if they'd become Buddhists.
+    source: Reider trans. pp.12–13 (gohō dōji with flaming Dharma wheels).
+  - text: So the demons knocked on the door of the rosary they'd beaten. He shaved their heads, trained them as monks, and every one became a Buddha.
+    source: Reider trans. pp.14–18 (Holy Ichiren; tonsure; Buddhahood).
+  - text: "Next: a dead man's Christmas Eve date."
+    source: Tease for next week (The Deacon of Myrká), see episodes/BACKLOG.md.
+
+
+# Shots: 'at' is the narration phrase where the shot starts; cuts land within 4–6 s of each other.
+# The scroll art is the National Diet Library's scan of the Tsukumogami ki scroll, which is on Commons as
+# "NDL2541764 付喪神記.pdf" (public domain). 'download' fetches one full-resolution region of a frame
+# straight from the library's IIIF server; the license is still read from the Commons file.
+shots:
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000013/pct:14,16,30,55/full/0/default.jpg
+    motion: zoom_out
+    focus: [0.31, 0.62]
+    why: "Hook: a kettle on legs, a bearded specter and an oni (Tsukumogami ki scroll, frame 13)"
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000010/pct:0,16,30,55/full/0/default.jpg
+    at: tools get souls
+    crop: [0.0, 0.35, 1.0, 1.0]
+    motion: zoom_in
+    focus: [0.3, 0.6]
+    why: "Old tools lying under a pine: the castoffs (frame 10)"
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000007/pct:12,16,32,55/full/0/default.jpg
+    at: people threw out
+    motion: pan_right
+    focus: [0.5, 0.5]
+    why: "Year-end house-cleaning (susuharai): servants carry out old things (frame 7)"
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000008/pct:24,16,26,55/full/0/default.jpg
+    at: the castoffs gathered
+    motion: zoom_in
+    focus: [0.45, 0.6]
+    why: "Discarded tools piled under a tree by the roadside (frame 8)"
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000011/pct:36,16,34,55/full/0/default.jpg
+    at: and now oxen kicked them
+    motion: pan_left
+    focus: [0.5, 0.5]
+    why: "The abandoned tools hold their meeting (frame 11)"
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000011/pct:12,16,26,55/full/0/default.jpg
+    at: A club beat him
+    motion: zoom_in
+    focus: [0.5, 0.55]
+    why: "The rosary, Ichiren Novice, among the tools (frame 11)"
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000013/pct:44,16,30,55/full/0/default.jpg
+    at: they gave themselves
+    motion: pan_left
+    focus: [0.5, 0.5]
+    why: "The tools transformed into specters: men, women, demons (frame 13)"
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000016/pct:60,16,28,55/full/0/default.jpg
+    at: They raided the capital
+    motion: zoom_in
+    focus: [0.35, 0.45]
+    why: "An oni with a knife and chopping boards at the specters' feast (frame 16)"
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000023/pct:34,16,38,55/full/0/default.jpg
+    at: held a parade
+    motion: pan_left
+    focus: [0.5, 0.5]
+    why: "The specters' procession carrying a palanquin for their god (frame 23)"
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000029/pct:35,16,26,55/full/0/default.jpg
+    at: the Regent's carriage
+    motion: pan_right
+    focus: [0.5, 0.5]
+    speed: 2.0
+    why: "The Regent's ox carriage, with fire bursting above it (frame 29)"
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000034/pct:6,12.5,30,61/full/0/default.jpg
+    at: Flying divine boys
+    motion: zoom_in
+    focus: [0.5, 0.32]
+    why: "Divine boys (gohō dōji) riding a cloud of flame (frame 34)"
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000042/pct:30,16,32,55/full/0/default.jpg
+    at: So the demons knocked
+    motion: zoom_in
+    focus: [0.6, 0.55]
+    why: "The specters at the door of Ichiren's hermitage (frame 42)"
+  - image: "File:NDL2541764 付喪神記.pdf"
+    download: https://dl.ndl.go.jp/api/iiif/2541764/R0000052/pct:18,16,46,55/full/0/default.jpg
+    at: He shaved their heads
+    motion: zoom_in
+    focus: [0.15, 0.42]
+    why: "Buddhas: the tools attain Buddhahood (frame 52)"
+  - image: "File:Friedrich, Caspar David - Klosterfriedhof im Schnee (Farbe).jpg"
+    at: "Next:"
+    motion: zoom_in
+    focus: [0.5, 0.45]
+    why: "Tease for next week: Caspar David Friedrich, Monastery Graveyard in the Snow (1817–19)"
+
+thumbnail: {shot: 1, focus: [0.3, 0.6], zoom: 1.15}
