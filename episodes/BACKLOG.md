@@ -5,7 +5,7 @@ One episode a week. Start one with `python make_video.py episodes/<slug> --new`.
 | Week | Slug | Status |
 |------|------|--------|
 | 1 | `tsukumogami-ki` | Rendered |
-| 2 | `deacon-of-myrka` | Next. Teased at the end of week 1, so post it by Christmas Eve. |
+| 2 | `deacon-of-myrka` | Next. It's set on Christmas Eve, so post it before then. |
 | 3+ | `ara-the-beautiful`, `shipwrecked-sailor`, `ina-and-the-eel` | Ideas |
 
 ## The Deacon of Myrká (Iceland)

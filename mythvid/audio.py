@@ -87,6 +87,59 @@ def _rms_db(x: np.ndarray) -> float:
     return float(20 * np.log10(np.sqrt(np.mean(x.astype(np.float64) ** 2)) + 1e-12))
 
 
+# EQ + gentle compression for a warmer, softer narrator: lift the chest resonance a touch, tame the
+# 3 kHz "edge" and the top-end fizz, then even out the level so quiet words don't drop away.
+WARM_CHAIN = ("highpass=f=60,lowshelf=f=170:g=2.5,equalizer=f=3200:t=q:w=1.1:g=-2.5,"
+              "equalizer=f=6500:t=q:w=1.5:g=-1.5,highshelf=f=9000:g=-2.5,"
+              "acompressor=threshold=0.1:ratio=2.2:attack=20:release=250:knee=4")
+
+
+def _room_ir(seconds: float = 0.9, predelay: float = 0.018, seed: int = 0) -> np.ndarray:
+    """A small warm room: exponentially decaying, low-passed noise (RT60 ~ `seconds`)."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    ir = rng.standard_normal(n) * np.exp(-6.91 * t / seconds)  # -60 dB at `seconds`
+    ir = _lowpass_fft(ir, 3500.0)
+    ir = np.concatenate([np.zeros(int(predelay * SR)), ir])
+    return (ir / np.sqrt(np.sum(ir ** 2))).astype(np.float32)
+
+
+def _lowpass_fft(x: np.ndarray, cutoff: float) -> np.ndarray:
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    X *= 1 / (1 + (f / cutoff) ** 4)
+    return np.fft.irfft(X, len(x))
+
+
+def _convolve(x: np.ndarray, ir: np.ndarray) -> np.ndarray:
+    n = len(x) + len(ir) - 1
+    size = 1 << int(np.ceil(np.log2(n)))
+    return np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(ir, size), size)[: len(x)].astype(np.float32)
+
+
+def treat_voice(v: np.ndarray, fx: str, reverb: float) -> tuple[np.ndarray, str]:
+    """Mono 48 kHz voice -> stereo (N, 2). Timing is unchanged: the dry signal is never delayed."""
+    desc = []
+    if fx == "warm":
+        n = len(v)
+        v = np.frombuffer(subprocess.run(
+            ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0",
+             "-af", WARM_CHAIN, "-f", "f32le", "-ar", str(SR), "-ac", "1", "pipe:1"],
+            input=v.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32)[:n]
+        v = np.pad(v, (0, n - len(v)))
+        desc.append("warm EQ + gentle compression")
+    out = np.stack([v, v], axis=1)
+    if reverb and reverb > 0:
+        dry_rms = float(np.sqrt(np.mean(v ** 2)) + 1e-9)
+        for ch, seed in ((0, 1), (1, 2)):  # slightly different rooms per side = a little width
+            wet = _convolve(v, _room_ir(seed=seed))
+            wet *= dry_rms / (float(np.sqrt(np.mean(wet ** 2))) + 1e-9)
+            out[:, ch] = v + reverb * wet
+        desc.append(f"faint room reverb ({reverb:.0%})")
+    return out, ", ".join(desc) or "dry"
+
+
 def build_mix(ep: Episode, video_len: float, bell_times: list[float]) -> tuple[Path, dict]:
     """cache/mix.wav: voice + ambient, 48 kHz stereo, -14 LUFS integrated, -1.5 dBTP."""
     acfg = ep.cfg["ambient"]
@@ -97,18 +150,20 @@ def build_mix(ep: Episode, video_len: float, bell_times: list[float]) -> tuple[P
     n = int(round(video_len * SR))
     v = np.zeros(n, np.float32)
     v[: min(n, len(voice48))] = voice48[:n]
-    info = {"ambient": "none"}
-    mix = np.stack([v, v], axis=1)
+    vcfg = ep.cfg["voice"]
+    mix, voice_desc = treat_voice(v, vcfg.get("fx", "warm"), float(vcfg.get("reverb", 0) or 0))
+    v = mix[:, 0]
+    info = {"ambient": "none", "voice_fx": voice_desc}
     preset = acfg.get("preset", "drone")
     if acfg.get("file"):
         bed = np.frombuffer(subprocess.run(
             ["ffmpeg", "-v", "error", "-stream_loop", "-1", "-i", str(ep.dir / acfg["file"]), "-t", f"{video_len:.3f}",
              "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout,
             np.float32).reshape(-1, 2)
-        info = {"ambient": f"file {acfg['file']} ({acfg.get('file_credit') or 'credit missing!'})"}
+        info["ambient"] = f"file {acfg['file']} ({acfg.get('file_credit') or 'credit missing!'})"
     elif preset and preset != "none":
         bed = synth_ambient(preset, video_len, bell_times)
-        info = {"ambient": f"synthesized '{preset}' bed" + (f" with {len(bell_times)} bowl strike(s)" if bell_times else "")}
+        info["ambient"] = f"synthesized '{preset}' bed" + (f" with {len(bell_times)} bowl strike(s)" if bell_times else "")
     else:
         bed = None
     if bed is not None:
@@ -129,5 +184,5 @@ def build_mix(ep: Episode, video_len: float, bell_times: list[float]) -> tuple[P
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pre), "-af", af, "-ar", str(SR), "-ac", "2",
                     "-c:a", "pcm_s16le", str(out)], check=True)
     info["loudness_in"] = m["input_i"]
-    log(f"Audio mix: {info['ambient']}; normalized to -14 LUFS -> {out.relative_to(ep.dir)}")
+    log(f"Audio mix: voice {info['voice_fx']}; {info['ambient']}; normalized to -14 LUFS -> {out.relative_to(ep.dir)}")
     return out, info

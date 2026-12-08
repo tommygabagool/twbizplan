@@ -6,82 +6,77 @@ STORY SOURCES (narration is presented as legend; see script.md for which source 
 - Noriko T. Reider, "Animating Objects: Tsukumogami ki and the Medieval Illustration of Shingon Truth," Japanese Journal of Religious Studies 36/2 (2009): 231–257.
 
 IMAGES (public domain or CC0 only; verified against Wikimedia Commons license metadata)
-01  00:00.0–00:04.3  付喪神記
+01  00:00.0–00:04.7  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000013/pct:14,16,30,55/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    Hook: a kettle on legs, a bearded specter and an oni (Tsukumogami ki scroll, frame 13)
-02  00:04.3–00:08.6  付喪神記
+02  00:04.7–00:08.9  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000010/pct:0,16,30,55/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    Old tools lying under a pine: the castoffs (frame 10)
-03  00:08.6–00:12.9  付喪神記
+03  00:08.9–00:13.5  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000007/pct:12,16,32,55/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    Year-end house-cleaning (susuharai): servants carry out old things (frame 7)
-04  00:12.9–00:17.1  付喪神記
+04  00:13.5–00:17.6  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000008/pct:24,16,26,55/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    Discarded tools piled under a tree by the roadside (frame 8)
-05  00:17.1–00:21.3  付喪神記
+05  00:17.6–00:21.9  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000011/pct:36,16,34,55/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    The abandoned tools hold their meeting (frame 11)
-06  00:21.3–00:25.5  付喪神記
+06  00:21.9–00:25.9  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000011/pct:12,16,26,55/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    The rosary, Ichiren Novice, among the tools (frame 11)
-07  00:25.5–00:30.3  付喪神記
+07  00:25.9–00:31.2  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000013/pct:44,16,30,55/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    The tools transformed into specters: men, women, demons (frame 13)
-08  00:30.3–00:34.3  付喪神記
+08  00:31.2–00:35.3  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000016/pct:60,16,28,55/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    An oni with a knife and chopping boards at the specters' feast (frame 16)
-09  00:34.3–00:38.4  付喪神記
+09  00:35.3–00:39.3  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000023/pct:34,16,38,55/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    The specters' procession carrying a palanquin for their god (frame 23)
-10  00:38.4–00:42.9  付喪神記
+10  00:39.3–00:44.4  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000029/pct:35,16,26,55/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    The Regent's ox carriage, with fire bursting above it (frame 29)
-11  00:42.9–00:47.8  付喪神記
+11  00:44.4–00:49.8  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000034/pct:6,12.5,30,61/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    Divine boys (gohō dōji) riding a cloud of flame (frame 34)
-12  00:47.8–00:52.0  付喪神記
+12  00:49.8–00:53.9  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000042/pct:30,16,32,55/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    The specters at the door of Ichiren's hermitage (frame 42)
-13  00:52.0–00:56.3  付喪神記
+13  00:53.9–00:59.9  付喪神記
     File page:   https://commons.wikimedia.org/wiki/File:NDL2541764_%E4%BB%98%E5%96%AA%E7%A5%9E%E8%A8%98.pdf
     Image URL:   https://dl.ndl.go.jp/api/iiif/2541764/R0000052/pct:18,16,46,55/full/0/default.jpg (same scan as the Commons file above)
     License:     Public domain
     Used for:    Buddhas: the tools attain Buddhahood (frame 52)
-14  00:56.3–01:00.5  German: Klosterfriedhof im Schnee Monastery cemetery in snow
-    Artist/date: Caspar David Friedrich; 1810s
-    File page:   https://commons.wikimedia.org/wiki/File:Friedrich,_Caspar_David_-_Klosterfriedhof_im_Schnee_(Farbe).jpg
-    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Friedrich%2C_Caspar_David_-_Klosterfriedhof_im_Schnee_%28Farbe%29.jpg&w=3840
-    License:     Public domain
-    Used for:    Tease for next week: Caspar David Friedrich, Monastery Graveyard in the Snow (1817–19)
 
 VOICE
-- Narration: Kokoro-82M (Apache-2.0, runs locally), voice bm_george, speed 1.204.
+- Narration: Kokoro-82M (Apache-2.0, runs locally), voice bm_fable, speed 0.869.
 
 AUDIO
+- Voice treatment: warm EQ + gentle compression, faint room reverb (14%).
 - Ambient bed: synthesized 'temple' bed with 1 bowl strike(s). No music or third-party recordings.
 
 FONTS

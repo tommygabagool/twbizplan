@@ -3,6 +3,7 @@
 # script.md has the sources for each beat.
 
 title: Tsukumogami
+title_lines: ["Tsukumo-", "gami"]   # big two-line title card (tsukumo + kami)
 subtitle: The tools that became demons
 caption: "In medieval Japan, the junk you threw out at New Year's could come back as a demon. A legend from the Tsukumogami ki scroll."
 hashtags: ["#mythology", "#folklore", "#japanesefolklore", "#yokai", "#tsukumogami"]
@@ -12,14 +13,16 @@ sources:
 
 voice:
   provider: auto          # auto = OpenAI (if OPENAI_API_KEY is set) -> edge-tts -> Kokoro (local, free)
-  kokoro: {voice: bm_george, lang: en-gb}
+  kokoro: {voice: bm_fable, lang: en-gb}   # Kokoro's British storyteller voice: deep, melodic, unhurried
   edge: {voice: en-GB-RyanNeural}
-  sentence_pause: 0.22    # silence between sentences (s)
-  beat_pause: 0.38        # silence between beats (s)
+  unit: beat              # read each beat in one go, so the intonation flows across sentences
+  beat_pause: 0.6         # silence between beats (s)
+  fx: warm                # soft low-end lift, tamed harshness, gentle compression
+  reverb: 0.14            # faint room reverb
   say:                    # pronunciation fixes: spoken text only, captions keep the script's spelling
     "965": "nine sixty-five"
 
-timing: {target: 60.5}
+timing: {target: 60.0}
 
 ambient:
   preset: temple          # drone | temple | wind
@@ -45,9 +48,6 @@ script:
     source: Reider trans. pp.12–13 (gohō dōji with flaming Dharma wheels).
   - text: So the demons knocked on the door of the rosary they'd beaten. He shaved their heads, trained them as monks, and every one became a Buddha.
     source: Reider trans. pp.14–18 (Holy Ichiren; tonsure; Buddhahood).
-  - text: "Next: a dead man's Christmas Eve date."
-    source: Tease for next week (The Deacon of Myrká), see episodes/BACKLOG.md.
-
 
 # Shots: 'at' is the narration phrase where the shot starts; cuts land within 4–6 s of each other.
 # The scroll art is the National Diet Library's scan of the Tsukumogami ki scroll, which is on Commons as
@@ -133,10 +133,5 @@ shots:
     motion: zoom_in
     focus: [0.15, 0.42]
     why: "Buddhas: the tools attain Buddhahood (frame 52)"
-  - image: "File:Friedrich, Caspar David - Klosterfriedhof im Schnee (Farbe).jpg"
-    at: "Next:"
-    motion: zoom_in
-    focus: [0.5, 0.45]
-    why: "Tease for next week: Caspar David Friedrich, Monastery Graveyard in the Snow (1817–19)"
 
 thumbnail: {shot: 1, focus: [0.3, 0.6], zoom: 1.15}

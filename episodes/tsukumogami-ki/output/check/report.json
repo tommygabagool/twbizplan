@@ -9,12 +9,12 @@
   {
    "check": "duration",
    "ok": true,
-   "detail": "60.50s (allowed 55.0\u201362.0s)"
+   "detail": "59.92s (allowed 55.0\u201362.0s)"
   },
   {
    "check": "review frames not black",
    "ok": true,
-   "detail": "mean luma 152, 168, 154, 160, 96"
+   "detail": "mean luma 147, 168, 155, 161, 179"
   },
   {
    "check": "no black frames",
@@ -24,17 +24,22 @@
   {
    "check": "hook lands < 2s",
    "ok": true,
-   "detail": "first sentence spoken by 1.86s (last word 'revenge.' ends)"
+   "detail": "first sentence spoken by 1.76s (last word 'revenge.' ends)"
   },
   {
    "check": "shot cadence 4\u20136s",
    "ok": true,
-   "detail": "14 shots, 4.00\u20134.99s each"
+   "detail": "13 shots, 4.02\u20136.00s each"
   },
   {
    "check": "captions in safe zone",
    "ok": true,
-   "detail": "all 69 captions + title inside x 43\u2013918, y 153\u20131536 (rightmost edge 896px, lowest edge 1302px)"
+   "detail": "all 66 captions inside x 43\u2013918, y 153\u20131536 (rightmost edge 896px, lowest edge 1302px)"
+  },
+  {
+   "check": "title in safe zone",
+   "ok": true,
+   "detail": "title 150px spans x 66\u20131010, y 242\u2013800: below the top tabs (y \u2265 153) and above the button rail (y < 902), clear of the bottom 20%"
   },
   {
    "check": "captions readable",
@@ -44,20 +49,20 @@
   {
    "check": "captions in sync",
    "ok": true,
-   "detail": "voice offset in the MP4 +0 ms; caption vs heard word over 69 captions: mean 51 ms, 90% within 70 ms, worst 150 ms (captions appear 50 ms early on purpose)"
+   "detail": "voice offset in the MP4 +0 ms; caption vs heard word over 66 captions: mean 50 ms, 90% within 70 ms, worst 90 ms (captions appear 50 ms early on purpose)"
   }
  ],
  "sync": {
-  "captions": 69,
+  "captions": 66,
   "skipped": 0,
-  "mean_abs_offset": 0.05137681159420269,
+  "mean_abs_offset": 0.049696969696970066,
   "p90_abs_offset": 0.07000000000000028,
-  "max_abs_offset": 0.1499999999999999,
+  "max_abs_offset": 0.0899999999999963,
   "over_0.25s": 0,
   "audio_lag": 0.0,
-  "asr_words": 157
+  "asr_words": 151
  },
- "duration": 60.5,
+ "duration": 59.92,
  "frames": [
   "/home/user/twbizplan/episodes/tsukumogami-ki/output/check/frame_0s.png",
   "/home/user/twbizplan/episodes/tsukumogami-ki/output/check/frame_15s.png",

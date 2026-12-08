@@ -1,6 +1,6 @@
 # Tsukumogami: the tools that became demons
 
-**Status:** v1. Rendered with the free local Kokoro voice. Edit `episode.yaml`, then run `python make_video.py episodes/tsukumogami-ki` to re-render.
+**Status:** v2. No teaser, bigger title, and a softer storyteller voice (Kokoro `bm_fable`, local and free). Edit `episode.yaml`, then run `python make_video.py episodes/tsukumogami-ki` to re-render.
 
 **Story:** *Tsukumogami ki* (The Record of Tool Specters), a Japanese illustrated tale from the Muromachi period (1336–1573). It is told here as legend, not history.
 
@@ -11,7 +11,7 @@
 
 Page numbers below refer to [T].
 
-## Narration (159 words, about 60 s)
+## Narration (152 words, about 60 s)
 
 | # | Narration | Source for this beat |
 |---|-----------|----------------------|
@@ -24,13 +24,12 @@ Page numbers below refer to [T].
 | 7 | Then the parade met the Regent's carriage. Fire burst from his Buddhist charm, and the demons fled. | [T] pp. 10–11: the procession meets the Regent's carriage. Flames burst from his amulet (the *Sonshō darani*), and the specters flee. |
 | 8 | Flying divine boys hunted them down, then offered mercy, if they'd become Buddhists. | [T] pp. 12–13: armed divine boys (*gohō dōji*) fly in on flaming Dharma wheels, overpower the specters, and spare them on condition that they become Buddhists. |
 | 9 | So the demons knocked on the door of the rosary they'd beaten. He shaved their heads, trained them as monks, and every one became a Buddha. | [T] pp. 14–18: they go to Ichiren Novice, who shaves their heads. After Shingon training every one of them attains Buddhahood. |
-| 10 | Next: a dead man's Christmas Eve date. | Tease for next week: *The Deacon of Myrká* (Iceland). See `episodes/BACKLOG.md`. |
 
 Words and phrases changed for spoken English: "Aratarō" becomes "a club", "Ichiren Novice" becomes "a rosary", and "Great Shape-Shifting God" becomes "a creation god" (the source uses both). "Kyoto" is the modern name of the capital, Heian-kyō. Kōhō spans 964–967, so the narration says "around 965".
 
 ## On-screen title
 
-**TSUKUMOGAMI**, subtitle *The tools that became demons*, shown for the first 3 seconds.
+**TSUKUMO- / GAMI** (two big lines: *tsukumo* + *kami*), subtitle *The tools that became demons*, shown for the first 3 seconds.
 
 ## TikTok caption (124 characters)
 

@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from . import log
 from .align import align_words, transcribe
-from .captions import SAFE_BOTTOM, SAFE_LEFT, SAFE_RIGHT, SAFE_TOP
+from .captions import RAIL_TOP, SAFE_BOTTOM, SAFE_LEFT, SAFE_RIGHT, SAFE_TOP
 from .config import FPS, H, W, Episode
 from .textutil import words as split_words
 
@@ -39,7 +39,8 @@ def annotate(src: Path, dest: Path, label: str) -> Image.Image:
     ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
     d.rectangle([0, SAFE_BOTTOM, W, H], fill=(255, 0, 0, 70))
-    d.rectangle([SAFE_RIGHT, 0, W, SAFE_BOTTOM], fill=(255, 0, 0, 70))
+    d.rectangle([SAFE_RIGHT, RAIL_TOP, W, SAFE_BOTTOM], fill=(255, 0, 0, 70))  # button rail
+    d.rectangle([SAFE_RIGHT, SAFE_TOP, W, RAIL_TOP], fill=(255, 0, 0, 22))  # rail column: captions stay out
     d.rectangle([0, 0, SAFE_RIGHT, SAFE_TOP], fill=(255, 160, 0, 45))
     out = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
     ImageDraw.Draw(out).text((20, H - 60), label, fill=(255, 255, 255), font=ImageFont.load_default(size=40))
@@ -71,14 +72,14 @@ def sync_report(ep: Episode, layout: dict) -> dict:
     """Re-transcribe the final MP4 and compare each caption's start with when its words are heard.
 
     Only words whisper recognised exactly are used (a guessed time is not a measurement), and heard
-    times are kept inside the sentence's known audio span (whisper sometimes stamps a word in the
+    times are kept inside the voice unit's known audio span (whisper sometimes stamps a word in the
     silence before it). A cross-correlation with the voice track checks the overall audio offset.
     """
     hyp = transcribe(ep.mp4, ep.cfg["whisper"]["model"])
     voice = json.loads((ep.cache / "voice.json").read_text())
     script_words = json.loads((ep.cache / "words.json").read_text())["words"]
     heard: list[tuple[float, bool]] = []
-    for s in voice["sentences"]:
+    for s in voice["units"]:
         h = [w for w in hyp if s["start"] - 0.4 <= (w["start"] + w["end"]) / 2 <= s["end"] + 0.4]
         timed, _, _ = align_words(split_words(s["text"]), h, (s["start"], s["end"]))
         heard += [(st, ok) for st, _, ok in timed]
@@ -143,7 +144,7 @@ def run_checks(ep: Episode, layout: dict | None = None, review_dir: Path | None 
     add("no black frames", not blacks, "none detected" if not blacks else f"black at {blacks}")
 
     voice = json.loads((ep.cache / "voice.json").read_text())
-    hook_end, how = voice["sentences"][0]["end"], "end of its audio"
+    hook_end, how = voice["units"][0]["end"], "end of its audio"
     wpath = ep.cache / "words.json"
     if wpath.exists():
         first = [w for w in json.loads(wpath.read_text())["words"] if w["sentence"] == 0]
@@ -156,11 +157,17 @@ def run_checks(ep: Episode, layout: dict | None = None, review_dir: Path | None 
         f"{len(lens)} shots, {min(lens):.2f}–{max(lens):.2f}s each")
 
     caps = layout["captions"]
-    unsafe = [c["text"] for c in caps if not c["safe"]] + ["(title)" for ti in layout["titles"] if not ti["safe"]]
+    unsafe = [c["text"] for c in caps if not c["safe"]]
     worst = (max(c["box"][2] for c in caps), max(c["box"][3] for c in caps)) if caps else (0, 0)
     add("captions in safe zone", not unsafe,
-        f"all {len(caps)} captions + title inside x {SAFE_LEFT}–{SAFE_RIGHT}, y {SAFE_TOP}–{SAFE_BOTTOM} "
+        f"all {len(caps)} captions inside x {SAFE_LEFT}–{SAFE_RIGHT}, y {SAFE_TOP}–{SAFE_BOTTOM} "
         f"(rightmost edge {worst[0]}px, lowest edge {worst[1]}px)" if not unsafe else f"outside: {unsafe[:5]}")
+    tboxes = [t["box"] for t in layout["titles"]]
+    if tboxes:
+        tb = (min(b[0] for b in tboxes), min(b[1] for b in tboxes), max(b[2] for b in tboxes), max(b[3] for b in tboxes))
+        add("title in safe zone", all(t["safe"] for t in layout["titles"]),
+            f"title {layout['titles'][0]['font_px']}px spans x {tb[0]}–{tb[2]}, y {tb[1]}–{tb[3]}: below the top tabs "
+            f"(y ≥ {SAFE_TOP}) and above the button rail (y < {RAIL_TOP}), clear of the bottom 20%")
     small = [c for c in caps if c["font_px"] < 64 or c["stroke_px"] < 6 or c["lines"] > 2]
     words_per = [len(c["text"].split()) for c in caps]
     add("captions readable", not small and max(words_per) <= 3,

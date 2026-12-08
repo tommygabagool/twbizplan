@@ -1,8 +1,9 @@
 """Word-level timings: faster-whisper timestamps mapped onto the script's own words.
 
 Captions show the script's spelling and punctuation, timed by what whisper heard.
-Matching is done one sentence at a time inside the sentence's known audio span,
+Matching is done one voice unit at a time inside that unit's known audio span,
 so a misheard word can never drag the rest of the captions out of sync.
+A unit is whatever the voice read in one go: a whole beat (default) or one sentence.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ import numpy as np
 
 from . import log
 from .config import Episode
-from .textutil import norm, norm_tokens, words
+from .textutil import is_sentence_end, norm, norm_tokens, words
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # plain HTTPS downloads work behind strict proxies
 
@@ -137,16 +138,20 @@ def word_timings(ep: Episode, voice_meta: dict, force: bool = False) -> dict:
             log(f"Word timings up to date ({data['match_rate']:.0%} of words matched exactly)")
             return data
     hyp = transcribe(ep.cache / "voice.wav", ep.cfg["whisper"]["model"])
-    all_words, matched, total = [], 0, 0
-    for si, s in enumerate(voice_meta["sentences"]):
+    all_words, matched, total, sentence = [], 0, 0, 0
+    for ui, s in enumerate(voice_meta["units"]):
         s0, s1 = s["start"], s["end"]
         h = [w for w in hyp if s0 - 0.25 <= (w["start"] + w["end"]) / 2 <= s1 + 0.25]
         ref = words(s["text"])
         timed, m, n = align_words(ref, h, (s0, s1))
         matched, total = matched + m, total + n
         for w, (st, en, ok) in zip(ref, timed):
-            all_words.append({"text": w, "start": round(st, 3), "end": round(en, 3), "sentence": si,
-                              "beat": s["beat"], "exact": ok})
+            all_words.append({"text": w, "start": round(st, 3), "end": round(en, 3), "sentence": sentence,
+                              "unit": ui, "beat": s["beat"], "exact": ok})
+            if is_sentence_end(w):
+                sentence += 1
+        if all_words and not is_sentence_end(all_words[-1]["text"]):
+            sentence += 1  # a unit always ends a sentence
     data = {"voice_signature": voice_meta["signature"], "match_rate": matched / max(1, total), "words": all_words,
             "asr": hyp}
     out.write_text(json.dumps(data, indent=1))

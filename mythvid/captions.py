@@ -22,6 +22,10 @@ SAFE_TOP = int(H * 0.08)  # 153
 SAFE_LEFT = int(W * 0.04)  # 43
 CENTER_X = W // 2
 MAX_TEXT_W = 2 * (SAFE_RIGHT - 24 - CENTER_X)  # 708: centred text never reaches the right rail
+# The button rail only covers the lower part of the right edge (avatar/like/comment/share start around
+# 47% of the height), so the title band at the top may use the full width.
+RAIL_TOP = int(H * 0.47)  # 902
+TITLE_MARGIN = 64  # some phones crop the sides of 9:16 video slightly
 
 
 @dataclass
@@ -70,16 +74,23 @@ def _wrap(text: str, font: ImageFont.FreeTypeFont, stroke: int, max_w: int, max_
 def render_text(text: str, font_path: Path, size: int, stroke: int, center: tuple[int, int],
                 max_w: int = MAX_TEXT_W, max_lines: int = 2, weight: int | None = None,
                 fill=(255, 255, 255), shadow: bool = True, line_gap: float = 1.06,
-                anchor: str = "center") -> TextImage:
-    """Render text centred at `center` (or with its top at center[1] if anchor='top')."""
+                anchor: str = "center", fixed_lines: list[str] | None = None) -> TextImage:
+    """Render text centred at `center` (or with its top at center[1] if anchor='top').
+
+    With `fixed_lines`, those exact lines are used and the size shrinks until every line fits."""
     while True:
         font = _font(font_path, size, weight)
-        lines = _wrap(text, font, stroke, max_w, max_lines)
+        if fixed_lines:
+            fits = all(font.getbbox(ln, stroke_width=stroke)[2] - font.getbbox(ln, stroke_width=stroke)[0] <= max_w
+                       for ln in fixed_lines)
+            lines = list(fixed_lines) if fits else None
+        else:
+            lines = _wrap(text, font, stroke, max_w, max_lines)
         if lines is not None or size <= 40:
             break
         size -= 4
-        stroke = max(5, round(stroke * 0.95))
-    lines = lines or [text]
+        stroke = max(5, round(stroke * 0.97))
+    lines = lines or list(fixed_lines or [text])
     asc, desc = font.getmetrics()
     lh = int((asc + desc) * line_gap)
     pad = stroke + 24
@@ -110,15 +121,23 @@ def caption_image(text: str, cfg: dict) -> TextImage:
     return render_text(t, CAPTION_FONT, int(cfg["font_size"]), int(cfg["stroke"]), (CENTER_X, int(cfg["center_y"])))
 
 
-def title_images(title: str, subtitle: str) -> list[TextImage]:
+def title_images(title: str, subtitle: str, style: dict | None = None,
+                 lines: list[str] | None = None) -> list[TextImage]:
+    """Big title card for the top band: as large as fits the full width (minus margins)."""
+    st = {"size": 230, "subtitle_size": 76, "top": 225, **(style or {})}
+    max_w = W - 2 * TITLE_MARGIN
     out = []
+    top = int(st["top"])
     if title:
-        out.append(render_text(title.upper(), TITLE_FONT, 116, 8, (CENTER_X, 300), weight=900, max_lines=2,
-                               anchor="top", line_gap=1.0))
+        size = int(st["size"])
+        ups = [ln.upper() for ln in (lines or [title])]
+        out.append(render_text(" ".join(ups), TITLE_FONT, size, max(8, round(size * 0.055)), (CENTER_X, top),
+                               max_w=max_w, weight=900, anchor="top", line_gap=0.92, fixed_lines=ups))
     if subtitle:
-        top = (out[-1].box[3] + 22) if out else 300
-        out.append(render_text(subtitle, TITLE_FONT, 50, 6, (CENTER_X, top), weight=700, max_lines=2,
-                               anchor="top", line_gap=1.05))
+        size = int(st["subtitle_size"])
+        top = (out[-1].box[3] + max(18, size // 3)) if out else top
+        out.append(render_text(subtitle, TITLE_FONT, size, max(6, round(size * 0.09)), (CENTER_X, top),
+                               max_w=max_w - 60, weight=800, max_lines=2, anchor="top", line_gap=1.0))
     return out
 
 
@@ -140,3 +159,11 @@ def composite(frame: np.ndarray, ti: TextImage, alpha: float = 1.0) -> None:
 def in_safe_zone(box: tuple[int, int, int, int]) -> bool:
     x0, y0, x1, y1 = box
     return x0 >= SAFE_LEFT and x1 <= SAFE_RIGHT and y0 >= SAFE_TOP and y1 <= SAFE_BOTTOM
+
+
+def title_in_safe_zone(box: tuple[int, int, int, int]) -> bool:
+    """Title band: full width (minus margins) below the top tabs; only below RAIL_TOP must it avoid the rail."""
+    x0, y0, x1, y1 = box
+    if x0 < TITLE_MARGIN - 8 or x1 > W - TITLE_MARGIN + 8 or y0 < SAFE_TOP or y1 > SAFE_BOTTOM:
+        return False
+    return y1 <= RAIL_TOP or x1 <= SAFE_RIGHT

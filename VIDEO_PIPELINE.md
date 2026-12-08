@@ -29,7 +29,7 @@ episodes/<slug>/
    - a hook that lands in under 2 s
    - one arc: setup, twist, strange ending
    - told as legend, with a source on every beat
-   - a one-line tease for the next myth at the end
+   - optionally, a one-line tease for the next myth at the end
 4. Find art. This tool searches Commons and keeps only public-domain and CC0 files:
    ```
    python tools/find_art.py "tsukumogami emaki" "hyakki yagyo" --sheet sheet.jpg
@@ -62,17 +62,19 @@ Re-running is cheap because every stage is cached. Force a stage with `--redo vo
 | Stage | What happens |
 |-------|--------------|
 | Images | Downloads each Commons file at the size the shot needs, or extracts a page from a Commons PDF scan. Refuses anything that isn't public domain or CC0. |
-| Voice | Uses OpenAI TTS if `OPENAI_API_KEY` is set, then edge-tts (free, needs internet), then Kokoro-82M (free, runs offline). Each sentence is synthesized separately with set pauses. The speed is fitted so the video lands near `timing.target`. |
+| Voice | Uses OpenAI TTS if `OPENAI_API_KEY` is set, then edge-tts (free, needs internet), then Kokoro-82M (free, runs offline). The default Kokoro voice is `bm_fable`, a deep, melodic British storyteller. Each beat is read in one go so the intonation flows across sentences. Stray breaths are trimmed, and beats are joined with set pauses. The speed is fitted so the video lands near `timing.target`. |
 | Word timings | faster-whisper (`small.en`) transcribes the voice, and the script's own words are matched to it one sentence at a time. |
 | Timeline | Puts cuts on word boundaries near each shot's `at:` phrase, keeping every shot 4–6 s long. Groups captions into chunks of 2–3 words without ending a chunk on words like "the" or "a". |
-| Audio | Synthesizes an ambient bed (`drone`, `temple` or `wind`), about 24 dB under the voice, with optional singing-bowl strikes, then normalizes to −14 LUFS. |
-| Render | Ken Burns zoom or pan with sub-pixel motion, 0.5 s crossfades, a vignette, a title card for the first 3 s, and captions. MoviePy sends the frames to FFmpeg (libx264, CRF 18, AAC 192k, faststart). |
+| Audio | Warms the voice (soft low-end lift, tamed 3 kHz edge, gentle compression, faint room reverb) without shifting its timing. Synthesizes an ambient bed (`drone`, `temple` or `wind`) about 24 dB under the voice, with optional singing-bowl strikes, then normalizes to −14 LUFS. |
+| Render | Ken Burns zoom or pan with sub-pixel motion, 0.5 s crossfades, a vignette, a big title card for the first 3 s (as wide as the screen allows; `title_lines` splits a long title), and captions. MoviePy sends the frames to FFmpeg (libx264, CRF 18, AAC 192k, faststart). |
 | Checks | Format and length; frames at 0, 15, 30 and 45 s and the final second, saved with the safe zone shaded; black-frame detection; hook timing; shot cadence; caption safe zone and size; caption sync. Sync is measured by re-transcribing the final MP4 and cross-correlating it with the voice track. |
 
 **Caption safe zone.** Captions and title stay out of:
 - the bottom 20% of the frame (y > 1536), where the caption and music bar sit
 - the right 15% (x > 918), where the like and share buttons sit
 - the top 8% (y < 153), where the For You/Following tabs sit
+
+The title card sits in the top band, from y = 153 down to y = 902, where the button rail begins. It may use the full width, minus 64 px margins in case a phone crops the sides.
 
 Captions are Inter Black at 84 px, white, with a 9 px black outline and a soft shadow, centred at y = 1180.
 

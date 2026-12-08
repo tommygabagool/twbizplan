@@ -2,6 +2,7 @@
 # Put the sources for each beat in script.md. Narration should be 150–160 words.
 
 title: Title On Screen
+# title_lines: ["Long-", "title"]   # optional: break a long title into big lines
 subtitle: A short line under the title
 caption: "TikTok caption, under 150 characters."
 hashtags: ["#mythology", "#folklore"]
@@ -10,13 +11,15 @@ sources:
 
 voice:
   provider: auto          # auto = OpenAI (if OPENAI_API_KEY is set) -> edge-tts -> Kokoro (local, free)
-  kokoro: {voice: bm_george, lang: en-gb}   # also try af_heart, bf_emma, am_michael
+  kokoro: {voice: bm_fable, lang: en-gb}    # storyteller voice; also try bm_george, af_heart, am_michael
   edge: {voice: en-GB-RyanNeural}
-  sentence_pause: 0.22
-  beat_pause: 0.38
+  unit: beat              # read each beat in one go (smooth intonation); "sentence" for tighter control
+  beat_pause: 0.6         # silence between beats (s)
+  fx: warm                # warm EQ + gentle compression; none = dry
+  reverb: 0.14            # faint room reverb (0 = off)
   say: {}                 # pronunciation fixes, e.g. {"Myrká": "Meer-kow"}; captions keep the script spelling
 
-timing: {target: 60.5}    # the video lands within 55–62 s
+timing: {target: 60.0}    # the video lands within 55–62 s
 
 ambient:
   preset: drone           # drone | temple | wind, or file: path/to/your-own-cc0.wav plus file_credit: "..."
@@ -26,8 +29,9 @@ ambient:
 script:                   # one entry per beat; every beat needs a source note
   - text: Hook sentence that lands in under two seconds.
     source: Where this comes from (book, page).
-  - text: "Next: one-line tease for the next myth."
-    source: Tease for next week.
+  - text: The strange ending, in one line.
+    source: Where this comes from (book, page).
+  # optional last beat: "Next: a one-line tease for the next myth."
 
 shots:                    # 10–15 shots; 'at' = narration phrase where the shot starts (cuts every 4–6 s)
   - image: "File:Example.jpg"           # a Wikimedia Commons file (must be public domain or CC0)
@@ -38,7 +42,7 @@ shots:                    # 10–15 shots; 'at' = narration phrase where the sho
   - image: "File:Some scroll scan.pdf"  # PDF scans need a page number
     page: 3
     crop: [0.1, 0.0, 0.6, 1.0]          # region of the image to use (x0, y0, x1, y1, 0–1)
-    at: one-line tease
+    at: The strange ending
     motion: pan_left
   # - image: art/my-own-picture.png     # a local file needs license: and credit:
   #   license: CC0

@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 from . import log
-from .captions import TextImage, caption_image, composite, in_safe_zone, title_images
+from .captions import TextImage, caption_image, composite, in_safe_zone, title_images, title_in_safe_zone
 from .config import FPS, H, W, Episode
 from .visuals import ShotRenderer, vignette
 
@@ -30,7 +30,7 @@ def build_layers(ep: Episode, images: list[dict], shots: list[dict], chunks: lis
         if r.upscale > 2.2:
             log(f"  note: shot {s['index']} is upscaled {r.upscale:.1f}x — a higher-resolution image would look sharper")
     caps = [(c["start"], c["end"], caption_image(c["text"], ep.cfg["captions"])) for c in chunks]
-    titles = title_images(ep.cfg["title"], ep.cfg["subtitle"])
+    titles = title_images(ep.cfg["title"], ep.cfg["subtitle"], ep.cfg.get("title_style"), ep.cfg.get("title_lines"))
     return renderers, caps, titles
 
 
@@ -94,7 +94,7 @@ def render_video(ep: Episode, images, shots, chunks, T: float, mix_wav: Path) ->
         "captions": [{"text": c["text"], "start": c["start"], "end": c["end"], "box": ci.box,
                       "font_px": ci.font_px, "stroke_px": ci.stroke_px, "lines": ci.lines,
                       "safe": in_safe_zone(ci.box)} for c, (_, _, ci) in zip(chunks, caps)],
-        "titles": [{"box": ti.box, "font_px": ti.font_px, "safe": in_safe_zone(ti.box)} for ti in titles],
+        "titles": [{"box": ti.box, "font_px": ti.font_px, "safe": title_in_safe_zone(ti.box)} for ti in titles],
         "title_seconds": float(ep.cfg["timing"]["title_seconds"]),
         "upscale": [round(r.upscale, 2) for _, _, r in renderers],
     }
@@ -115,9 +115,9 @@ def make_thumbnail(ep: Episode, images: list[dict]) -> Path:
     frame = r.frame(1.0)
     frame = (frame.astype(np.uint16) * vignette(0.45) // 255).astype(np.uint8)
     # darken the upper part a little so the title pops
-    grad = np.clip(1.0 - 0.45 * np.exp(-((np.arange(H) - 520) / 420.0) ** 2), 0, 1).astype(np.float32)
+    grad = np.clip(1.0 - 0.5 * np.exp(-((np.arange(H) - 560) / 480.0) ** 2), 0, 1).astype(np.float32)
     frame = (frame.astype(np.float32) * grad[:, None, None]).astype(np.uint8)
-    for ti in title_images(ep.cfg["title"], ep.cfg["subtitle"]):
+    for ti in title_images(ep.cfg["title"], ep.cfg["subtitle"], ep.cfg.get("title_style"), ep.cfg.get("title_lines")):
         composite(frame, ti)
     out = ep.out / "thumbnail.jpg"
     Image.fromarray(frame).save(out, quality=92)

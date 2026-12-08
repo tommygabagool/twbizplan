@@ -43,18 +43,26 @@ def decode_to_array(data_or_path, sr: int = SR) -> np.ndarray:
     return np.frombuffer(proc.stdout, np.float32).copy()
 
 
-def trim_silence(x: np.ndarray, sr: int = SR, thresh_db: float = -42.0, pre: float = 0.03, post: float = 0.09) -> np.ndarray:
+def trim_silence(x: np.ndarray, sr: int = SR, thresh_db: float = -42.0, pre: float = 0.03, post: float = 0.09,
+                 speech_db: float = -30.0) -> np.ndarray:
+    """Cut leading/trailing silence, plus stray breaths or clicks the model leaves after the last word:
+    keep from the onset of the first speech-level frame to where the last one has decayed."""
     hop = int(sr * 0.01)
     if len(x) < hop * 3:
         return x
     frames = len(x) // hop
     rms = np.sqrt(np.mean(x[: frames * hop].reshape(frames, hop) ** 2, axis=1) + 1e-12)
     db = 20 * np.log10(rms / (np.max(np.abs(x)) + 1e-9))
-    loud = np.where(db > thresh_db)[0]
-    if len(loud) == 0:
+    speech = np.where(db > speech_db)[0]
+    if len(speech) == 0:
         return x
-    a = max(0, loud[0] * hop - int(pre * sr))
-    b = min(len(x), (loud[-1] + 1) * hop + int(post * sr))
+    first, last = int(speech[0]), int(speech[-1])
+    while first > 0 and db[first - 1] > thresh_db:  # walk back to the soft onset
+        first -= 1
+    while last < frames - 1 and db[last + 1] > thresh_db:  # and forward through the natural decay
+        last += 1
+    a = max(0, first * hop - int(pre * sr))
+    b = min(len(x), (last + 1) * hop + int(post * sr))
     out = x[a:b].copy()
     fade = min(len(out) // 4, int(0.012 * sr))
     if fade > 0:
@@ -77,7 +85,7 @@ class Kokoro:
                 log(f"Downloading Kokoro voice model file {fname} (one time)…")
                 subprocess.run(["curl", "-sSfL", "-o", str(d / fname), url], check=True)
         self.k = _K(str(d / "kokoro-v1.0.onnx"), str(d / "voices-v1.0.bin"))
-        self.voice = cfg.get("voice", "bm_george")
+        self.voice = cfg.get("voice", "bm_fable")
         self.lang = cfg.get("lang") or ("en-gb" if self.voice.startswith("b") else "en-us")
 
     def describe(self) -> str:
@@ -201,7 +209,8 @@ def synthesize(ep: Episode, force: bool = False) -> dict:
     """Create cache/voice.wav (lead-in included) + cache/voice.json. Returns the manifest."""
     vcfg, tcfg = ep.cfg["voice"], ep.cfg["timing"]
     out_wav, out_json = ep.cache / "voice.wav", ep.cache / "voice.json"
-    sig = hashlib.sha1(json.dumps([vcfg, tcfg, ep.sentences()], sort_keys=True).encode()).hexdigest()[:12]
+    synth_cfg = {k: v for k, v in vcfg.items() if k not in ("fx", "reverb")}  # fx are applied at the mix
+    sig = hashlib.sha1(json.dumps([synth_cfg, tcfg, ep.voice_units()], sort_keys=True).encode()).hexdigest()[:12]
     if not force and out_wav.exists() and out_json.exists():
         meta = json.loads(out_json.read_text())
         if meta.get("signature") == sig:
@@ -210,7 +219,7 @@ def synthesize(ep: Episode, force: bool = False) -> dict:
 
     provider = pick_provider(vcfg)
     log(f"Voice: {provider.describe()}")
-    sents = ep.sentences()
+    sents = ep.voice_units()
     tts_dir = ep.cache / "tts"
     tts_dir.mkdir(exist_ok=True)
     tail_lo, tail_hi = tcfg["tail"]
@@ -222,7 +231,7 @@ def synthesize(ep: Episode, force: bool = False) -> dict:
         clips = []
         for s in sents:
             text = spoken(s["text"], vcfg.get("say"))
-            key = hashlib.sha1(f"{provider.describe()}|{speed:.3f}|{text}".encode()).hexdigest()[:16]
+            key = hashlib.sha1(f"{provider.describe()}|{speed:.3f}|{text}|trim2".encode()).hexdigest()[:16]
             f = tts_dir / f"{key}.wav"
             if f.exists():
                 x, _ = sf.read(f, dtype="float32")
@@ -254,7 +263,7 @@ def synthesize(ep: Episode, force: bool = False) -> dict:
         log(f"Speed limits reached; time-stretching speech by {factor:.3f} with ffmpeg atempo")
         clips = [atempo(c, factor) for c in clips]
 
-    # assemble with lead-in and pauses, recording sentence spans
+    # assemble with lead-in and pauses, recording each unit's span
     parts = [np.zeros(int(lead * SR), np.float32)]
     t = lead
     spans = []
@@ -277,7 +286,8 @@ def synthesize(ep: Episode, force: bool = False) -> dict:
         "speed": round(speed, 3),
         "lead_in": lead,
         "duration": round(len(audio) / SR, 3),
-        "sentences": spans,
+        "unit": vcfg.get("unit", "beat"),
+        "units": spans,
     }
     out_json.write_text(json.dumps(meta, indent=1))
     log(f"Voiceover: {meta['duration']:.2f}s at speed {speed:.2f} -> {out_wav.relative_to(ep.dir)}")

@@ -114,6 +114,7 @@ def write_credits(ep: Episode, images: list[dict], shots: list[dict], voice: dic
         f"- Narration: {voice['provider_desc']}, speed {voice['speed']}.",
         "",
         "AUDIO",
+        f"- Voice treatment: {audio_info.get('voice_fx', 'dry')}.",
         f"- Ambient bed: {audio_info.get('ambient')}. No music or third-party recordings.",
         "",
         "FONTS",
