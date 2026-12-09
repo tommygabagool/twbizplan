@@ -1,0 +1,94 @@
+The Shipwrecked Sailor — An Egyptian tale nearly 4,000 years old
+Episode: shipwrecked-sailor    Credits generated 2026-12-09 by make_video.py
+
+STORY SOURCES (narration is presented as legend; see script.md for which source backs each beat)
+- E. A. Wallis Budge, The Literature of the Ancient Egyptians (London: J. M. Dent, 1914), "The Story of the Shipwrecked Traveller", pp. 207–213. Scan: https://commons.wikimedia.org/wiki/File:The_literature_of_the_ancient_Egyptians.djvu
+- Miriam Lichtheim, Ancient Egyptian Literature I: The Old and Middle Kingdoms (University of California Press, 1973), "The Tale of the Shipwrecked Sailor" (the standard modern translation).
+- Wikipedia, "Tale of the Shipwrecked Sailor" (date, papyrus, the 74 kin and a daughter). https://en.wikipedia.org/wiki/Tale_of_the_Shipwrecked_Sailor
+
+IMAGES (public domain or CC0 only; verified against Wikimedia Commons license metadata)
+01  00:00.0–00:05.6  The shipwreck
+    Artist/date: J. M. W. Turner; 1805
+    File page:   https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_-_The_Shipwreck_-_Google_Art_Project.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Joseph_Mallord_William_Turner_-_The_Shipwreck_-_Google_Art_Project.jpg&w=2315
+    License:     Public domain
+    Used for:    Hook: the crew goes down. J. M. W. Turner, The Shipwreck (1805)
+02  00:05.6–00:10.6  The Viceroy's Boat, Tomb of Huy
+    Artist/date: Charles K. Wilkinson; circa 1353
+    File page:   https://commons.wikimedia.org/wiki/File:The_Viceroy%27s_Boat,_Tomb_of_Huy_MET_DT10873.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=The_Viceroy%27s_Boat%2C_Tomb_of_Huy_MET_DT10873.jpg&w=3668
+    License:     CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+    Used for:    An Egyptian ship: The Viceroy's Boat, Charles K. Wilkinson's facsimile of a painting in the tomb of Amenhotep Huy (TT 40), about 1353 BC (the Met, CC0)
+03  00:10.6–00:15.1  Breaking Wave
+    Artist/date: Ivan Aivazovsky; 1895
+    File page:   https://commons.wikimedia.org/wiki/File:Breaking_Wave_(by_Ivan_Aivazovsky).jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Breaking_Wave_%28by_Ivan_Aivazovsky%29.jpg&w=2047
+    License:     Public domain
+    Used for:    The storm: Ivan Aivazovsky, Breaking Wave (1895)
+04  00:15.1–00:21.1  Девятый вал
+    Artist/date: Ivan Aivazovsky; 1850
+    File page:   https://commons.wikimedia.org/wiki/File:The_Ninth_Wave,_Ivan_Aivazovsky,_1850.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/The_Ninth_Wave%2C_Ivan_Aivazovsky%2C_1850.jpg/3840px-The_Ninth_Wave%2C_Ivan_Aivazovsky%2C_1850.jpg
+    License:     Public domain
+    Used for:    Clinging to the wreckage: Ivan Aivazovsky, The Ninth Wave (1850)
+05  00:21.1–00:25.7  122.The Destruction of Leviathan
+    Artist/date: Gustave Doré; 1866
+    File page:   https://commons.wikimedia.org/wiki/File:122.The_Destruction_of_Leviathan.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=122.The_Destruction_of_Leviathan.jpg&w=2309
+    License:     Public domain
+    Used for:    The serpent appears: Gustave Doré, The Destruction of Leviathan (1865), cropped to the serpent
+06  00:25.7–00:30.0  Uraeus
+    Artist/date: unknown; 945–712 BC Period: Third Intermediate Period Dynasty: Dynasty 22
+    File page:   https://commons.wikimedia.org/wiki/File:Uraeus_MET_LC-50_198_3_EGDP026982.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Uraeus_MET_LC-50_198_3_EGDP026982.jpg/1920px-Uraeus_MET_LC-50_198_3_EGDP026982.jpg
+    License:     CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+    Used for:    Scales of gold: uraeus headdress attachment, Dynasty 22 (the Met, CC0)
+07  00:30.0–00:34.6  26.10 Apep
+    Artist/date: N.N.; 0000-12-31
+    File page:   https://commons.wikimedia.org/wiki/File:26.10_Apep.png
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=26.10_Apep.png&w=1029
+    License:     Public domain
+    Used for:    It coiled before him: the coiled serpent Apep, Book of Gates, tomb of Ramesses I, Thebes (after 1307 BC)
+08  00:34.6–00:38.9  Cobras (Louvre, E 4851, E 3855) 2
+    Artist/date: Tangopaso; 2024-06-17
+    File page:   https://commons.wikimedia.org/wiki/File:Cobras_(Louvre,_E_4851,_E_3855)_2.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Cobras_%28Louvre%2C_E_4851%2C_E_3855%29_2.jpg/1920px-Cobras_%28Louvre%2C_E_4851%2C_E_3855%29_2.jpg
+    License:     Public domain
+    Used for:    The serpent threatens: bronze cobra, Late Period Egypt (Louvre E 4851; photo released to the public domain)
+09  00:38.9–00:43.8  Deceased Being Towed in a Boat, Tomb of Rekhmire
+    Artist/date: Nina M. Davies; circa 1504
+    File page:   https://commons.wikimedia.org/wiki/File:Deceased_Being_Towed_in_a_Boat,_Tomb_of_Rekhmire_MET_DT244060.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Deceased_Being_Towed_in_a_Boat%2C_Tomb_of_Rekhmire_MET_DT244060.jpg&w=3810
+    License:     CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+    Used for:    The island of plenty: garden pool and trees, facsimile from the tomb of Rekhmire (the Met, CC0)
+10  00:43.8–00:48.2  Bracelet with two uraei
+    Artist/date: unknown; 304 B.C.–A.D. 364 Period: Ptolemaic or Roman Period
+    File page:   https://commons.wikimedia.org/wiki/File:Bracelet_with_two_uraei_MET_26.7.1467_EGDP010554.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Bracelet_with_two_uraei_MET_26.7.1467_EGDP010554.jpg&w=1999
+    License:     CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+    Used for:    A family of serpents: bracelet with two uraeus cobras, Egypt (the Met, CC0)
+11  00:48.2–00:53.7  Leonid Meteor Storm 1833
+    Artist/date: Edmund Weiß; published 1888
+    File page:   https://commons.wikimedia.org/wiki/File:Leonid_Meteor_Storm_1833.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Leonid_Meteor_Storm_1833.jpg&w=1397
+    License:     Public domain
+    Used for:    A star fell: the Leonid meteor storm of 1833, from Edmund Weiss, Bilderatlas der Sternenwelt (1888)
+12  00:53.7–00:59.7  Among the Waves
+    Artist/date: Ivan Aivazovsky; 1898
+    File page:   https://commons.wikimedia.org/wiki/File:Ivan_Konstantinovich_Aivazovsky_-_Among_the_Waves,_1898.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Ivan_Konstantinovich_Aivazovsky_-_Among_the_Waves%2C_1898.jpg&w=1979
+    License:     Public domain
+    Used for:    Gone beneath the waves: Ivan Aivazovsky, Among the Waves (1898)
+
+VOICE
+- Narration: ElevenLabs eleven_multilingual_v2, voice george (JBFqnCBsd6RMkjVDRZzb), speed 1.0.
+
+AUDIO
+- Voice treatment: warm EQ + gentle compression, de-essed (up to 12 dB), faint room reverb (14%).
+- Ambient bed: synthesized 'wind' bed with 1 bowl strike(s). No music or third-party recordings.
+
+FONTS
+- Inter (SIL Open Font License 1.1); Cinzel (SIL Open Font License 1.1).
+
+TOOLS
+- Word timings: faster-whisper (MIT). Video: MoviePy (MIT) + FFmpeg.

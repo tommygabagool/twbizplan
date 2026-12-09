@@ -1,0 +1,117 @@
+# Episode: The Shipwrecked Sailor (P. Hermitage 1115), Middle Kingdom Egypt
+# Render:  python make_video.py episodes/shipwrecked-sailor
+# script.md has the sources for each beat.
+
+title: The Shipwrecked Sailor
+title_lines: ["The Shipwrecked", "Sailor"]   # big two-line title card
+subtitle: An Egyptian tale nearly 4,000 years old
+caption: "His whole crew drowned. He washed up on an island ruled by a 45-foot golden serpent. An Egyptian tale nearly 4,000 years old."
+hashtags: ["#mythology", "#ancientegypt", "#folklore", "#egypt", "#history"]
+sources:
+  - 'E. A. Wallis Budge, The Literature of the Ancient Egyptians (London: J. M. Dent, 1914), "The Story of the Shipwrecked Traveller", pp. 207–213. Scan: https://commons.wikimedia.org/wiki/File:The_literature_of_the_ancient_Egyptians.djvu'
+  - 'Miriam Lichtheim, Ancient Egyptian Literature I: The Old and Middle Kingdoms (University of California Press, 1973), "The Tale of the Shipwrecked Sailor" (the standard modern translation).'
+  - 'Wikipedia, "Tale of the Shipwrecked Sailor" (date, papyrus, the 74 kin and a daughter). https://en.wikipedia.org/wiki/Tale_of_the_Shipwrecked_Sailor'
+
+voice:
+  provider: elevenlabs
+  elevenlabs: {voice: george}   # ElevenLabs' built-in George (free plan)
+  kokoro: {voice: bm_george, lang: en-gb}   # fallback if ElevenLabs is unavailable: set provider: kokoro
+  unit: beat              # read each beat in one go, so the intonation flows across sentences
+  beat_pause: 0.6         # silence between beats (s)
+  fx: warm                # soft low-end lift, tamed harshness, gentle compression
+  reverb: 0.14            # faint room reverb
+  deess: 12               # de-esser: turns the S's down by up to 12 dB
+  say: {}                 # pronunciation fixes: spoken text only, captions keep the spelling
+
+timing: {target: 60.0}
+
+ambient:
+  preset: wind            # wind off the sea
+  volume_db: -27
+  bells: ["a star fell"]
+
+script:
+  - text: His whole crew drowned. He washed up alone on an island, and the island had an owner.
+    source: Hook; summarises the tale below. Budge (1914) p.212 calls the serpent "the lord of this island".
+  - text: Nearly four thousand years ago, an Egyptian ship sailed for the king's mines.
+    source: Wikipedia (a Middle Kingdom tale on P. Hermitage 1115). Budge (1914) p.208 ("I was journeying to the copper mines of the king").
+  - text: A storm hit. A twelve-foot wave. The ship sank, and only he survived, clinging to a plank.
+    source: Budge (1914) p.208 ("a wave that was eight cubits (12 feet) [high]. A plank was driven towards me by it, and I seized it; and as for the ship, those who were therein perished, and not one of them escaped").
+  - text: Three days alone. Then the trees shook, the earth trembled, and he heard thunder.
+    source: Budge (1914) pp.208–209 ("I passed three days there by myself"; "I heard a sound [as of] thunder ... and the trees rocked and the earth quaked").
+  - text: It was a serpent, forty-five feet long, with a beard, scales of gold, and eyebrows of lapis lazuli.
+    source: Budge (1914) p.209 ("thirty cubits (45 feet) in length, and its beard was more than two cubits in length, and its body was covered with [scales of] gold, and the two ridges over its eyes were of pure lapis-lazuli").
+  - text: "It coiled before him and spoke: Who brought you here? Tell me now, or I'll burn you to nothing."
+    source: Budge (1914) p.209 ("it coiled its whole length up before me"; "If thou dost not immediately declare unto me who hath brought thee to this island, I will make thee to know what it is to be burnt with fire, and thou wilt become a thing that is invisible").
+  - text: Then it picked him up in its jaws, carried him to its lair, and set him down, unharmed.
+    source: Budge (1914) p.209 ("the serpent took me in its mouth, and carried me off to the place where it was wont to rest, and it set me down there, having done me no harm whatsoever").
+  - text: "Don't be afraid, little one, it said. Its family once lived here, seventy-five serpents. Then a star fell, and they burned."
+    source: Budge (1914) pp.210–211 ("Have no fear, have no fear, O little one"; "my children and my brethren together numbered seventy-five"; "a star fell [from heaven], and these came into the fire which fell with it").
+  - text: "A ship will come for you. But once you leave, you'll never see this island again. It will vanish beneath the waves."
+    source: Budge (1914) pp.210, 211–212 ("a ship shall come, and there shall be therein sailors who are acquaintances of thine"; "when thou hast once departed from this place, thou shalt never more see this island, for it shall disappear into the waves").
+
+# Shots: 'at' is the narration phrase where the shot starts; cuts land within 4–6 s of each other.
+shots:
+  - image: "File:Joseph Mallord William Turner - The Shipwreck - Google Art Project.jpg"
+    motion: zoom_in
+    focus: [0.55, 0.62]
+    why: "Hook: the crew goes down. J. M. W. Turner, The Shipwreck (1805)"
+  - image: "File:The Viceroy's Boat, Tomb of Huy MET DT10873.jpg"
+    at: Nearly four thousand years ago
+    crop: [0.0, 0.02, 1.0, 0.56]
+    motion: pan_left
+    focus: [0.5, 0.5]
+    why: "An Egyptian ship: The Viceroy's Boat, Charles K. Wilkinson's facsimile of a painting in the tomb of Amenhotep Huy (TT 40), about 1353 BC (the Met, CC0)"
+  - image: "File:Breaking Wave (by Ivan Aivazovsky).jpg"
+    at: A storm hit
+    motion: zoom_in
+    focus: [0.66, 0.48]
+    why: "The storm: Ivan Aivazovsky, Breaking Wave (1895)"
+  - image: "File:The Ninth Wave, Ivan Aivazovsky, 1850.jpg"
+    at: clinging to a plank
+    motion: zoom_in
+    focus: [0.4, 0.82]
+    why: "Clinging to the wreckage: Ivan Aivazovsky, The Ninth Wave (1850)"
+  - image: "File:122.The Destruction of Leviathan.jpg"
+    at: he heard thunder
+    crop: [0.0, 0.3, 1.0, 0.93]
+    motion: zoom_out
+    focus: [0.33, 0.55]
+    why: "The serpent appears: Gustave Doré, The Destruction of Leviathan (1865), cropped to the serpent"
+  - image: "File:Uraeus MET LC-50 198 3 EGDP026982.jpg"
+    at: with a beard
+    motion: zoom_in
+    focus: [0.5, 0.45]
+    why: "Scales of gold: uraeus headdress attachment, Dynasty 22 (the Met, CC0)"
+  - image: "File:26.10 Apep.png"
+    at: It coiled before him
+    motion: zoom_in
+    focus: [0.32, 0.8]
+    why: "It coiled before him: the coiled serpent Apep, Book of Gates, tomb of Ramesses I, Thebes (after 1307 BC)"
+  - image: "File:Cobras (Louvre, E 4851, E 3855) 2.jpg"
+    at: or I'll burn you
+    motion: zoom_in
+    focus: [0.4, 0.38]
+    why: "The serpent threatens: bronze cobra, Late Period Egypt (Louvre E 4851; photo released to the public domain)"
+  - image: "File:Deceased Being Towed in a Boat, Tomb of Rekhmire MET DT244060.jpg"
+    at: carried him to its lair
+    motion: zoom_in
+    focus: [0.5, 0.45]
+    why: "The island of plenty: garden pool and trees, facsimile from the tomb of Rekhmire (the Met, CC0)"
+  - image: "File:Bracelet with two uraei MET 26.7.1467 EGDP010554.jpg"
+    at: little one
+    motion: zoom_in
+    focus: [0.45, 0.48]
+    why: "A family of serpents: bracelet with two uraeus cobras, Egypt (the Met, CC0)"
+  - image: "File:Leonid Meteor Storm 1833.jpg"
+    at: Then a star fell
+    motion: pan_down
+    focus: [0.5, 0.4]
+    why: "A star fell: the Leonid meteor storm of 1833, from Edmund Weiss, Bilderatlas der Sternenwelt (1888)"
+  - image: "File:Ivan Konstantinovich Aivazovsky - Among the Waves, 1898.jpg"
+    at: you'll never see this island
+    motion: zoom_out
+    focus: [0.5, 0.5]
+    why: "Gone beneath the waves: Ivan Aivazovsky, Among the Waves (1898)"
+
+thumbnail: {shot: 5, zoom: 1.1}

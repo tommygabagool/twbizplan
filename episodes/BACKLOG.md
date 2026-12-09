@@ -7,7 +7,8 @@ One episode a week. Start one with `python make_video.py episodes/<slug> --new`.
 | 1 | `tsukumogami-ki` | Rendered |
 | 2 | `deacon-of-myrka` | Rendered. It's set on Christmas Eve, so post it before then. |
 | 3 | `ara-the-beautiful` | Rendered. Voice: ElevenLabs George. |
-| 4+ | `shipwrecked-sailor`, `ina-and-the-eel` | Ideas |
+| 4 | `shipwrecked-sailor` | Rendered. Voice: ElevenLabs George. |
+| 5+ | `ina-and-the-eel` | Ideas |
 
 ## The Deacon of Myrká (Iceland)
 - **Hook:** "On Christmas Eve, her boyfriend rode up to take her to the celebration. She didn't know he was already dead."
@@ -29,12 +30,13 @@ One episode a week. Start one with `python make_video.py episodes/<slug> --new`.
 - **Visuals:** Vardges Sureniants' painting *Shamiram at the Body of Ara* (1899) and Boyajian's 1916 plate of Ara on his bier. Around them: Semiramis paintings and CC0 prints (Saccaggi, Guercino, the Met, the Rijksmuseum, Lairesse), Layard's 1853 Assyrian palaces and Nimrud relief drawings, Aivazovsky's Ararat, Rivière's *Requiescat* for the Aralez, and a 1916 photo of Van.
 
 ## The Shipwrecked Sailor (Middle Kingdom Egypt)
-- **Hook:** "A castaway washes up on an island ruled by a 15-metre golden serpent, the last survivor of a falling star."
+- **Hook:** "His whole crew drowned. He washed up alone on an island, and the island had an owner."
 - **Culture and era:** Middle Kingdom Egypt, about 4,000 years ago. It survives on a single papyrus, P. Hermitage 1115.
 - **Sources:**
+  - E. A. Wallis Budge, *The Literature of the Ancient Egyptians* (London, 1914), pp. 207–213, read from the public-domain scan on Commons.
   - Miriam Lichtheim, *Ancient Egyptian Literature* I (University of California Press, 1973).
   - James P. Allen, *Middle Egyptian Literature* (Cambridge University Press, 2015).
-- **Visuals:** Egyptian tomb paintings of boats, Nile scenes and serpents from the Met's Open Access collection, which is CC0 and mirrored on Commons.
+- **Visuals:** 12 shots. Turner's *The Shipwreck*, three Aivazovsky seascapes, Doré's *Destruction of Leviathan* (cropped to the serpent), Met CC0 facsimiles (the tomb of Huy's ship, Rekhmire's garden) and a gold uraeus, a Book of Gates serpent, a Louvre bronze cobra, a Met bracelet of two cobras, and the 1833 Leonid meteor storm.
 
 ## Ina and the Eel (Mangaia, Cook Islands)
 - **Hook:** "Every coconut has a face. In Mangaian legend, it's the face of the eel Ina loved."
