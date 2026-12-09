@@ -10,7 +10,7 @@ Each video uses about 850 ElevenLabs characters (the free plan covers about 11 a
 | 3 | `ara-the-beautiful` | | Posted. Voice: ElevenLabs George. |
 | 4 | `shipwrecked-sailor` | | Posted. Voice: ElevenLabs George. |
 | 5 | `nisse` | Household Spirits | Rendered. Voice: ElevenLabs George. Post before Christmas. |
-| 6 | `bona-dea` | Gods Scrubbed From History | Idea. Her secret rite and the 62 BCE scandal happened in December. |
+| 6 | `bona-dea` | Gods Scrubbed From History | Rendered. Voice: ElevenLabs George. Her rite and the 62 BCE scandal happened in December, so post this month. |
 | 7 | `domovoi` | Household Spirits | Idea |
 | 8 | `boggart` | Household Spirits | Idea |
 | 9 | `cernunnos` | Gods Scrubbed From History | Idea |
@@ -69,10 +69,10 @@ Every image must still be public domain or CC0 on Commons. Many museum photos th
 
 ## Bona Dea (Ancient Rome)
 - **Hook:** "Ancient Rome worshipped a goddess so secret that men weren't even allowed to know her real name."
-- **Angle:** She was known only as Bona Dea, "the Good Goddess". Her winter rite was women-only, and even paintings of male animals in the room were covered. In December 62 BCE, Publius Clodius sneaked into the rite, held at Julius Caesar's house, disguised as a female musician. The scandal led Caesar to divorce his wife ("Caesar's wife must be above suspicion"). Nobody today knows the goddess's real name.
+- **Angle:** She was known only as Bona Dea, "the Good Goddess". Her winter rite was women-only, and even paintings of men were veiled. In December 62 BCE, Publius Clodius sneaked into the rite, held at Julius Caesar's house, disguised as a female musician. The scandal led Caesar to divorce his wife ("Caesar's wife must be above suspicion"). Nobody today knows the goddess's real name.
 - **Culture and era:** Roman Republic; the scandal was in 62 BCE.
 - **Sources to read:** Plutarch, *Life of Caesar* 9–10; Cicero, *Letters to Atticus* 1.12–13 (written weeks after the scandal); Juvenal, *Satire* 6 (pictures of males veiled); Macrobius, *Saturnalia* 1.12 (her names). Public-domain translations exist for all four.
-- **Check before scripting:** the secrecy was a religious taboo, not a law, so don't say "legally". The ancient writers guessed at her name (Fauna, Ops, Maia and others), so "nobody knows her real name" holds up.
+- **Done:** scripted from Plutarch, Cicero's letters, Juvenal and Lactantius; see `episodes/bona-dea/script.md` for the quotes and page numbers.
 - **Visuals:** Pompeii frescoes and Roman marble statues (CC0 museum photos), and 19th-century paintings of Roman women's rites and Roman houses (Alma-Tadema, Siemiradzki).
 
 ## The Domovoi (Russia and the Slavic lands)

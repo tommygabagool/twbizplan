@@ -1,0 +1,1183 @@
+{
+ "duration": 59.181,
+ "shots": [
+  {
+   "index": 1,
+   "start": 0.0,
+   "end": 5.11,
+   "desired": 0.0,
+   "image": "File:Wall painting from Room H of the Villa of P. Fannius Synistor at Boscoreale MET DP118093.jpg",
+   "punch_t": 4.14
+  },
+  {
+   "index": 2,
+   "start": 5.11,
+   "end": 9.48,
+   "desired": 5.23,
+   "image": "File:Head of Julius Caesar from Tusculum MAntTorino 2089 n01.jpg"
+  },
+  {
+   "index": 3,
+   "start": 9.48,
+   "end": 14.84,
+   "desired": 9.6,
+   "image": "File:Pompeii Ruins Scenes of a Dionysiac Mystery Cult, Villa of the Mysteries Fresco, c. 50 BC (48445612742).jpg"
+  },
+  {
+   "index": 4,
+   "start": 14.84,
+   "end": 19.44,
+   "desired": 14.96,
+   "image": "File:Romans of the Decadence, by Thomas Couture, detail, 1847, oil on canvas - Fogg Art Museum, Harvard University - DSC01487.jpg",
+   "punch_t": 18.26
+  },
+  {
+   "index": 5,
+   "start": 19.44,
+   "end": 24.82,
+   "desired": 19.56,
+   "image": "File:Roman fresco depicting a man in a theater mask and a woman wearing a garland while playing a lyre, from Pompeii, 1st C. AD (48452359492).jpg"
+  },
+  {
+   "index": 6,
+   "start": 24.82,
+   "end": 29.84,
+   "desired": 24.94,
+   "image": "File:Une gardienne du feu sacre de vests by Louis Hector Leroux.jpg"
+  },
+  {
+   "index": 7,
+   "start": 29.84,
+   "end": 33.94,
+   "desired": 29.96,
+   "image": "File:Villa dei Misteri V - 1.jpg",
+   "punch_t": 32.56
+  },
+  {
+   "index": 8,
+   "start": 33.94,
+   "end": 38.99,
+   "desired": 34.06,
+   "image": "File:Louis Hector Leroux--Vestal under lamp guarding flame--Drouot.png"
+  },
+  {
+   "index": 9,
+   "start": 38.99,
+   "end": 43.74,
+   "desired": 39.11,
+   "image": "File:Sir Lawrence Alma-Tadema - The Women of Amphissa - 1978.12 - Clark Art InstituteFXD.jpg"
+  },
+  {
+   "index": 10,
+   "start": 43.74,
+   "end": 48.22,
+   "desired": 43.86,
+   "image": "File:Bust of Julius Caesar.jpg",
+   "punch_t": 45.42
+  },
+  {
+   "index": 11,
+   "start": 48.22,
+   "end": 53.181,
+   "desired": 48.34,
+   "image": "File:Silver denarius of Julius Caesar MET DP143309.jpg",
+   "punch_t": 50.42
+  },
+  {
+   "index": 12,
+   "start": 53.181,
+   "end": 59.181,
+   "desired": 53.301,
+   "image": "File:Louis-H\u00e9ctor Leroux - Invocation to the Goddess Hygieia - 1972.51 - Yale University Art Gallery.jpg"
+  }
+ ],
+ "captions": [
+  {
+   "text": "A maid grabbed",
+   "start": 0.01,
+   "end": 0.65,
+   "box": [
+    323,
+    1084,
+    758,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "the singing girl.",
+   "start": 0.65,
+   "end": 1.73,
+   "box": [
+    252,
+    1084,
+    827,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "\"Who are you?\"",
+   "start": 1.73,
+   "end": 2.56,
+   "box": [
+    302,
+    1084,
+    783,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "The voice",
+   "start": 3.04,
+   "end": 3.35,
+   "box": [
+    299,
+    1139,
+    779,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "that answered was",
+   "start": 3.35,
+   "end": 4.09,
+   "box": [
+    186,
+    1088,
+    895,
+    1281
+   ],
+   "font_px": 80,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "a man's.",
+   "start": 4.09,
+   "end": 5.18,
+   "box": [
+    321,
+    1139,
+    753,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "This was Julius",
+   "start": 5.18,
+   "end": 5.91,
+   "box": [
+    316,
+    1084,
+    763,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Caesar's house,",
+   "start": 5.91,
+   "end": 6.51,
+   "box": [
+    307,
+    1084,
+    773,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "on the one",
+   "start": 6.51,
+   "end": 7.19,
+   "box": [
+    270,
+    1139,
+    810,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "night no man",
+   "start": 7.19,
+   "end": 7.87,
+   "box": [
+    204,
+    1139,
+    875,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "could enter.",
+   "start": 7.87,
+   "end": 8.68,
+   "box": [
+    215,
+    1139,
+    860,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Rome, 62 BC.",
+   "start": 9.55,
+   "end": 11.12,
+   "box": [
+    241,
+    1139,
+    834,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "The secret rite",
+   "start": 11.57,
+   "end": 12.23,
+   "box": [
+    265,
+    1084,
+    816,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "of the",
+   "start": 12.23,
+   "end": 12.53,
+   "box": [
+    376,
+    1139,
+    703,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Good Goddess.",
+   "start": 12.53,
+   "end": 13.67,
+   "box": [
+    306,
+    1084,
+    769,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Men were banished.",
+   "start": 13.67,
+   "end": 14.91,
+   "box": [
+    293,
+    1084,
+    783,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Even paintings",
+   "start": 14.91,
+   "end": 15.53,
+   "box": [
+    293,
+    1084,
+    787,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "of men",
+   "start": 15.53,
+   "end": 15.95,
+   "box": [
+    364,
+    1139,
+    715,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "were veiled.",
+   "start": 15.95,
+   "end": 16.64,
+   "box": [
+    230,
+    1139,
+    845,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "The intruder:",
+   "start": 17.039,
+   "end": 17.82,
+   "box": [
+    201,
+    1139,
+    873,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Publius Clodius.",
+   "start": 18.21,
+   "end": 19.51,
+   "box": [
+    325,
+    1084,
+    750,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Rich, reckless,",
+   "start": 19.51,
+   "end": 20.63,
+   "box": [
+    290,
+    1084,
+    785,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "in love",
+   "start": 20.63,
+   "end": 20.93,
+   "box": [
+    363,
+    1139,
+    717,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "with Caesar's wife.",
+   "start": 20.85,
+   "end": 21.94,
+   "box": [
+    197,
+    1088,
+    883,
+    1281
+   ],
+   "font_px": 80,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Beardless, he came",
+   "start": 22.51,
+   "end": 23.31,
+   "box": [
+    261,
+    1084,
+    813,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "as a",
+   "start": 23.31,
+   "end": 23.61,
+   "box": [
+    426,
+    1139,
+    654,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "singing girl.",
+   "start": 23.59,
+   "end": 24.36,
+   "box": [
+    228,
+    1139,
+    847,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "A slave",
+   "start": 24.89,
+   "end": 25.27,
+   "box": [
+    346,
+    1139,
+    734,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "let him",
+   "start": 25.27,
+   "end": 25.65,
+   "box": [
+    357,
+    1139,
+    722,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "in and left",
+   "start": 25.65,
+   "end": 26.23,
+   "box": [
+    268,
+    1139,
+    814,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "him waiting.",
+   "start": 26.23,
+   "end": 27.23,
+   "box": [
+    228,
+    1139,
+    848,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "He crept through",
+   "start": 27.23,
+   "end": 27.89,
+   "box": [
+    313,
+    1084,
+    767,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "the house,",
+   "start": 27.89,
+   "end": 28.56,
+   "box": [
+    269,
+    1139,
+    805,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "dodging the lamps.",
+   "start": 28.56,
+   "end": 29.48,
+   "box": [
+    264,
+    1084,
+    810,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "That's when",
+   "start": 29.91,
+   "end": 30.35,
+   "box": [
+    221,
+    1139,
+    857,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "the maid",
+   "start": 30.35,
+   "end": 30.67,
+   "box": [
+    316,
+    1139,
+    762,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "found him.",
+   "start": 30.67,
+   "end": 31.749,
+   "box": [
+    270,
+    1139,
+    805,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "She screamed:",
+   "start": 31.749,
+   "end": 32.51,
+   "box": [
+    270,
+    1084,
+    806,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "a man!",
+   "start": 32.51,
+   "end": 33.12,
+   "box": [
+    364,
+    1139,
+    711,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Caesar's mother locked",
+   "start": 34.01,
+   "end": 34.63,
+   "box": [
+    195,
+    1093,
+    886,
+    1278
+   ],
+   "font_px": 76,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "the doors",
+   "start": 34.63,
+   "end": 35.01,
+   "box": [
+    281,
+    1139,
+    798,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and hunted him",
+   "start": 35.01,
+   "end": 35.63,
+   "box": [
+    257,
+    1084,
+    823,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "with torches.",
+   "start": 35.63,
+   "end": 36.38,
+   "box": [
+    307,
+    1084,
+    767,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "They found",
+   "start": 36.839,
+   "end": 37.17,
+   "box": [
+    250,
+    1139,
+    829,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "him hiding",
+   "start": 37.17,
+   "end": 37.63,
+   "box": [
+    285,
+    1139,
+    795,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "in his",
+   "start": 37.63,
+   "end": 37.99,
+   "box": [
+    403,
+    1139,
+    676,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "accomplice's room,",
+   "start": 37.99,
+   "end": 39.06,
+   "box": [
+    197,
+    1084,
+    883,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "and threw",
+   "start": 39.06,
+   "end": 39.39,
+   "box": [
+    264,
+    1139,
+    816,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "him out.",
+   "start": 39.39,
+   "end": 40.389,
+   "box": [
+    330,
+    1139,
+    745,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "By morning,",
+   "start": 40.389,
+   "end": 41.13,
+   "box": [
+    234,
+    1139,
+    841,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "all Rome knew.",
+   "start": 41.13,
+   "end": 42.21,
+   "box": [
+    312,
+    1084,
+    767,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Caesar divorced",
+   "start": 42.21,
+   "end": 42.85,
+   "box": [
+    306,
+    1084,
+    775,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "his wife.",
+   "start": 42.85,
+   "end": 43.81,
+   "box": [
+    324,
+    1139,
+    750,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Caesar's wife,",
+   "start": 43.81,
+   "end": 44.53,
+   "box": [
+    307,
+    1084,
+    773,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "he said,",
+   "start": 44.53,
+   "end": 45.03,
+   "box": [
+    346,
+    1139,
+    729,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "must be",
+   "start": 45.03,
+   "end": 45.37,
+   "box": [
+    339,
+    1139,
+    741,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "above suspicion.",
+   "start": 45.37,
+   "end": 46.24,
+   "box": [
+    278,
+    1084,
+    797,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Clodius walked free.",
+   "start": 46.91,
+   "end": 48.29,
+   "box": [
+    213,
+    1084,
+    862,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "The jury",
+   "start": 48.29,
+   "end": 48.63,
+   "box": [
+    318,
+    1139,
+    761,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "was bribed,",
+   "start": 48.63,
+   "end": 49.41,
+   "box": [
+    251,
+    1139,
+    823,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Cicero wrote,",
+   "start": 49.41,
+   "end": 50.01,
+   "box": [
+    183,
+    1139,
+    891,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "with cash",
+   "start": 50.01,
+   "end": 50.61,
+   "box": [
+    280,
+    1139,
+    800,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and favours",
+   "start": 50.61,
+   "end": 51.11,
+   "box": [
+    223,
+    1139,
+    858,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "from certain ladies.",
+   "start": 51.11,
+   "end": 52.26,
+   "box": [
+    206,
+    1084,
+    873,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "And the goddess's",
+   "start": 53.251,
+   "end": 53.95,
+   "box": [
+    278,
+    1084,
+    803,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "true name?",
+   "start": 53.95,
+   "end": 54.68,
+   "box": [
+    249,
+    1139,
+    829,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Two thousand",
+   "start": 55.07,
+   "end": 55.43,
+   "box": [
+    281,
+    1084,
+    798,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "years later,",
+   "start": 55.43,
+   "end": 56.28,
+   "box": [
+    220,
+    1139,
+    854,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "it's still",
+   "start": 56.28,
+   "end": 56.63,
+   "box": [
+    318,
+    1139,
+    762,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "a secret.",
+   "start": 56.63,
+   "end": 57.58,
+   "box": [
+    304,
+    1139,
+    770,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  }
+ ],
+ "titles": [
+  {
+   "box": [
+    77,
+    318,
+    1013,
+    473
+   ],
+   "font_px": 158,
+   "safe": true
+  },
+  {
+   "box": [
+    183,
+    511,
+    896,
+    696
+   ],
+   "font_px": 76,
+   "safe": true
+  }
+ ],
+ "title_seconds": 3.2,
+ "upscale": [
+  0.77,
+  0.76,
+  0.81,
+  0.81,
+  0.66,
+  1.07,
+  0.81,
+  1.37,
+  0.81,
+  0.48,
+  0.84,
+  1.21
+ ]
+}

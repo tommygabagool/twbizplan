@@ -1,0 +1,87 @@
+{
+ "ok": true,
+ "checks": [
+  {
+   "check": "format",
+   "ok": true,
+   "detail": "h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz"
+  },
+  {
+   "check": "duration",
+   "ok": true,
+   "detail": "59.18s (allowed 55.0\u201362.0s)"
+  },
+  {
+   "check": "file size",
+   "ok": true,
+   "detail": "45.9 MB (kept under 50 MB; TikTok's app upload limit is 72 MB on Android)"
+  },
+  {
+   "check": "review frames not black",
+   "ok": true,
+   "detail": "mean luma 99, 107, 90, 130, 86"
+  },
+  {
+   "check": "no black frames",
+   "ok": true,
+   "detail": "none detected"
+  },
+  {
+   "check": "hook lands < 2s",
+   "ok": true,
+   "detail": "first sentence spoken by 1.44s (last word 'girl.' ends)"
+  },
+  {
+   "check": "shot cadence 4\u20136s",
+   "ok": true,
+   "detail": "12 shots, 4.10\u20136.00s each"
+  },
+  {
+   "check": "captions in safe zone",
+   "ok": true,
+   "detail": "all 70 captions inside x 43\u2013918, y 153\u20131536 (rightmost edge 895px, lowest edge 1302px)"
+  },
+  {
+   "check": "title in safe zone",
+   "ok": true,
+   "detail": "title 158px spans x 77\u20131013, y 318\u2013696: whole in the profile grid's 3:4 crop (y \u2265 280), so below the top tabs too, and above the button rail (y < 902), clear of the bottom 20%"
+  },
+  {
+   "check": "captions readable",
+   "ok": true,
+   "detail": "font 76\u201384px Inter Black, 9px black outline, \u22642 lines, 2\u20133 words each"
+  },
+  {
+   "check": "captions in sync",
+   "ok": true,
+   "detail": "voice offset in the MP4 +0 ms; caption vs heard word over 70 captions: mean 50 ms, 90% within 70 ms, worst 170 ms (captions appear 50 ms early on purpose)"
+  },
+  {
+   "check": "smooth S's",
+   "ok": true,
+   "detail": "loudest S's sit -8.9 dB vs the loud vowels (typical S -14.1 dB); harsh at > -4 dB"
+  }
+ ],
+ "sync": {
+  "captions": 70,
+  "skipped": 0,
+  "mean_abs_offset": 0.05011428571428559,
+  "p90_abs_offset": 0.07000000000000028,
+  "max_abs_offset": 0.16999999999999993,
+  "over_0.25s": 0,
+  "audio_lag": 0.0,
+  "asr_words": 161
+ },
+ "sibilance": {
+  "s_peak_vs_vowels_db": -8.927056715165222,
+  "s_median_vs_vowels_db": -14.050117835533214
+ },
+ "duration": 59.18,
+ "frames": [
+  "/home/user/twbizplan/episodes/bona-dea/output/check/frame_0s.png",
+  "/home/user/twbizplan/episodes/bona-dea/output/check/frame_15s.png",
+  "/home/user/twbizplan/episodes/bona-dea/output/check/frame_30s.png",
+  "/home/user/twbizplan/episodes/bona-dea/output/check/frame_45s.png",
+  "/home/user/twbizplan/episodes/bona-dea/output/check/frame_final.png"
+ ]
+}

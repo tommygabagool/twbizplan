@@ -79,12 +79,12 @@ shots:
     why: "A women's mystery rite in a Roman house: the frieze of the Villa of the Mysteries, Pompeii, about 50 BC"
   - image: "File:Romans of the Decadence, by Thomas Couture, detail, 1847, oil on canvas - Fogg Art Museum, Harvard University - DSC01487.jpg"
     at: Even paintings
-    crop: [0.5, 0.16, 0.84, 0.98]
+    crop: [0.4, 0.12, 0.68, 0.87]
     motion: zoom_in
-    focus: [0.55, 0.3]
+    focus: [0.54, 0.22]
     speed: 1.3
     punch: Publius Clodius
-    why: "Rich and reckless: a young reveller with his wine cup. Thomas Couture, Romans of the Decadence (1847), detail, Harvard Art Museums"
+    why: "Rich and reckless: a reveller in a wreath raises his cup, his arm around a woman in white. Thomas Couture, Romans of the Decadence (1847), detail, Harvard Art Museums"
   - image: "File:Roman fresco depicting a man in a theater mask and a woman wearing a garland while playing a lyre, from Pompeii, 1st C. AD (48452359492).jpg"
     at: Rich, reckless
     crop: [0.26, 0.12, 0.8, 0.9]
@@ -144,4 +144,4 @@ shots:
     flicker: true
     why: "Women pray to a goddess holding a bowl, a serpent coiled around her: the same figure the Good Goddess's statues show. Louis Hector Leroux, Invocation to the Goddess Hygieia, Yale University Art Gallery"
 
-thumbnail: {shot: 7, focus: [0.6, 0.3], zoom: 1.1}
+thumbnail: {shot: 8, focus: [0.5, 0.45], zoom: 1.05}

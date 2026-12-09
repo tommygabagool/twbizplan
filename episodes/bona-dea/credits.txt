@@ -1,0 +1,95 @@
+Bona Dea — The goddess no man could name
+Episode: bona-dea    Credits generated 2026-12-09 by make_video.py
+
+STORY SOURCES (narration is presented as legend; see script.md for which source backs each beat)
+- Plutarch, Life of Caesar 9–10, in Plutarch's Lives, the translation called Dryden's, revised by A. H. Clough, vol. IV (Boston: Little, Brown, 1865), pp. 264–266. Scan: https://commons.wikimedia.org/wiki/File:Plutarch%27s_Lives_(Clough,_v.4,_1865).djvu
+- Cicero, Letters to Atticus 1.12, 1.13 and 1.16, in The Letters of Cicero, trans. E. S. Shuckburgh, vol. I (London: George Bell, 1899), pp. 27, 31, 37–40. Scan: https://commons.wikimedia.org/wiki/File:The_letters_of_Cicero_-_the_whole_extant_correspondence_in_chronological_order_(IA_lettersofcicero01ciceiala).pdf
+- Juvenal, Satire 6.335–341, in Juvenal and Persius, trans. G. G. Ramsay (London: Heinemann, 1918), p. 109. Scan: https://commons.wikimedia.org/wiki/File:Juvenal_and_Persius_by_G._G._Ramsay.djvu
+- Lactantius, Divine Institutes I.22, in The Ante-Nicene Fathers, vol. VII, trans. W. Fletcher (1886), p. 38. Scan: https://commons.wikimedia.org/wiki/File:The_Ante-Nicene_Fathers_-_translations_of_the_writings_of_the_Fathers_down_to_A.D._325_(IA_antenicenefather07robeuoft).pdf
+
+IMAGES (public domain or CC0 only; verified against Wikimedia Commons license metadata)
+01  00:00.0–00:05.1  Wall painting from Room H of the Villa of P. Fannius Synistor at Boscoreale
+    Artist/date: anonymous; ca. 50–40 B.C.
+    File page:   https://commons.wikimedia.org/wiki/File:Wall_painting_from_Room_H_of_the_Villa_of_P._Fannius_Synistor_at_Boscoreale_MET_DP118093.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Wall_painting_from_Room_H_of_the_Villa_of_P._Fannius_Synistor_at_Boscoreale_MET_DP118093.jpg/3840px-Wall_painting_from_Room_H_of_the_Villa_of_P._Fannius_Synistor_at_Boscoreale_MET_DP118093.jpg
+    License:     CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+    Used for:    Hook: a woman with a kithara, a girl peering over her chair. Wall painting from the Villa of P. Fannius Synistor at Boscoreale, about 50–40 BC, Metropolitan Museum of Art (CC0)
+02  00:05.1–00:09.5  Head of Julius Caesar from Tusculum MAntTorino 2089 n01
+    Artist/date: Marie-Lan Taÿ Pamart; n.d.
+    File page:   https://commons.wikimedia.org/wiki/File:Head_of_Julius_Caesar_from_Tusculum_MAntTorino_2089_n01.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Head_of_Julius_Caesar_from_Tusculum_MAntTorino_2089_n01.jpg/1920px-Head_of_Julius_Caesar_from_Tusculum_MAntTorino_2089_n01.jpg
+    License:     Public domain
+    Used for:    Julius Caesar: the Tusculum portrait, carved about 45–44 BC, in his lifetime. Museo di Antichità, Turin
+03  00:09.5–00:14.8  Pompeii Ruins Scenes of a Dionysiac Mystery Cult, Villa of the Mysteries Fresco, c. 50 BC (48445612742)
+    Artist/date: Gary Todd from Xinzheng, China; 2019-08-02 20:22
+    File page:   https://commons.wikimedia.org/wiki/File:Pompeii_Ruins_Scenes_of_a_Dionysiac_Mystery_Cult,_Villa_of_the_Mysteries_Fresco,_c._50_BC_(48445612742).jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Pompeii_Ruins_Scenes_of_a_Dionysiac_Mystery_Cult%2C_Villa_of_the_Mysteries_Fresco%2C_c._50_BC_%2848445612742%29.jpg/3840px-Pompeii_Ruins_Scenes_of_a_Dionysiac_Mystery_Cult%2C_Villa_of_the_Mysteries_Fresco%2C_c._50_BC_%2848445612742%29.jpg
+    License:     Public domain
+    Used for:    A women's mystery rite in a Roman house: the frieze of the Villa of the Mysteries, Pompeii, about 50 BC
+04  00:14.8–00:19.4  Romans of the Decadence, by Thomas Couture, detail, 1847, oil on canvas - Fogg Art Museum, Harvard University - DSC01487
+    Artist/date: Daderot; 2015-04-11 12:43:02
+    File page:   https://commons.wikimedia.org/wiki/File:Romans_of_the_Decadence,_by_Thomas_Couture,_detail,_1847,_oil_on_canvas_-_Fogg_Art_Museum,_Harvard_University_-_DSC01487.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Romans_of_the_Decadence%2C_by_Thomas_Couture%2C_detail%2C_1847%2C_oil_on_canvas_-_Fogg_Art_Museum%2C_Harvard_University_-_DSC01487.jpg&w=5471
+    License:     Public domain
+    Used for:    Rich and reckless: a reveller in a wreath raises his cup, his arm around a woman in white. Thomas Couture, Romans of the Decadence (1847), detail, Harvard Art Museums
+05  00:19.4–00:24.8  Roman fresco depicting a man in a theater mask and a woman wearing a garland while playing a lyre, from Pompeii, 1st C. AD (48452359492)
+    Artist/date: Gary Todd from Xinzheng, China; 2019-08-02 03:30
+    File page:   https://commons.wikimedia.org/wiki/File:Roman_fresco_depicting_a_man_in_a_theater_mask_and_a_woman_wearing_a_garland_while_playing_a_lyre,_from_Pompeii,_1st_C._AD_(48452359492).jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Roman_fresco_depicting_a_man_in_a_theater_mask_and_a_woman_wearing_a_garland_while_playing_a_lyre%2C_from_Pompeii%2C_1st_C._AD_%2848452359492%29.jpg&w=5999
+    License:     Public domain
+    Used for:    Disguise and the lyre: an actor with his mask pushed up beside a woman with a lyre. Fresco from Pompeii, 1st century AD, Naples Archaeological Museum
+06  00:24.8–00:29.8  Une gardienne du feu sacre de vests by Louis Hector Leroux
+    Artist/date: unknown; 2019-03-28 12:22:39
+    File page:   https://commons.wikimedia.org/wiki/File:Une_gardienne_du_feu_sacre_de_vests_by_Louis_Hector_Leroux.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Une_gardienne_du_feu_sacre_de_vests_by_Louis_Hector_Leroux.jpg&w=2937
+    License:     Public domain
+    Used for:    A dark house asleep by the fire: Louis Hector Leroux, A Guardian of the Sacred Fire of Vesta
+07  00:29.8–00:33.9  Villa dei Misteri V - 1
+    Artist/date: WolfgangRieger; 2009-02-08
+    File page:   https://commons.wikimedia.org/wiki/File:Villa_dei_Misteri_V_-_1.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Villa_dei_Misteri_V_-_1.jpg/1920px-Villa_dei_Misteri_V_-_1.jpg
+    License:     Public domain
+    Used for:    The scream: the terrified woman of the Villa of the Mysteries frieze, Pompeii, about 50 BC
+08  00:33.9–00:39.0  Louis Hector Leroux--Vestal under lamp guarding flame--Drouot
+    Artist/date: Louis Hector Leroux; by 1900
+    File page:   https://commons.wikimedia.org/wiki/File:Louis_Hector_Leroux--Vestal_under_lamp_guarding_flame--Drouot.png
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Louis_Hector_Leroux--Vestal_under_lamp_guarding_flame--Drouot.png&w=1069
+    License:     Public domain
+    Used for:    Lamplight and the accomplice's room: Louis Hector Leroux, Vestal under a lamp, guarding the sacred fire
+09  00:39.0–00:43.7  The Women of Amphissa
+    Artist/date: Lawrence Alma-Tadema; 1887
+    File page:   https://commons.wikimedia.org/wiki/File:Sir_Lawrence_Alma-Tadema_-_The_Women_of_Amphissa_-_1978.12_-_Clark_Art_InstituteFXD.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Sir_Lawrence_Alma-Tadema_-_The_Women_of_Amphissa_-_1978.12_-_Clark_Art_InstituteFXD.jpg/3840px-Sir_Lawrence_Alma-Tadema_-_The_Women_of_Amphissa_-_1978.12_-_Clark_Art_InstituteFXD.jpg
+    License:     Public domain
+    Used for:    Morning, and everyone knows: Lawrence Alma-Tadema, The Women of Amphissa (1887), Clark Art Institute
+10  00:43.7–00:48.2  Bust of Julius Caesar
+    Artist/date: Wilfredo Rodríguez (Wilfredor); 2024-02-10 07:19:32
+    File page:   https://commons.wikimedia.org/wiki/File:Bust_of_Julius_Caesar.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Bust_of_Julius_Caesar.jpg/3840px-Bust_of_Julius_Caesar.jpg
+    License:     CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+    Used for:    Caesar's verdict on his wife: marble bust of Julius Caesar, Greek Cross Hall, Vatican Museums
+11  00:48.2–00:53.2  Silver denarius of Julius Caesar
+    Artist/date: unknown; 47–46 B.C.
+    File page:   https://commons.wikimedia.org/wiki/File:Silver_denarius_of_Julius_Caesar_MET_DP143309.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Silver_denarius_of_Julius_Caesar_MET_DP143309.jpg&w=2739
+    License:     CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+    Used for:    Roman silver: a denarius struck for Julius Caesar about 47–46 BC, Metropolitan Museum of Art (CC0)
+12  00:53.2–00:59.2  Invocation to the Goddess Hygieia
+    Artist/date: Louis Hector Leroux; 1862
+    File page:   https://commons.wikimedia.org/wiki/File:Louis-H%C3%A9ctor_Leroux_-_Invocation_to_the_Goddess_Hygieia_-_1972.51_-_Yale_University_Art_Gallery.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Louis-H%C3%A9ctor_Leroux_-_Invocation_to_the_Goddess_Hygieia_-_1972.51_-_Yale_University_Art_Gallery.jpg&w=1279
+    License:     Public domain
+    Used for:    Women pray to a goddess holding a bowl, a serpent coiled around her: the same figure the Good Goddess's statues show. Louis Hector Leroux, Invocation to the Goddess Hygieia, Yale University Art Gallery
+
+VOICE
+- Narration: ElevenLabs eleven_multilingual_v2, voice george (JBFqnCBsd6RMkjVDRZzb), speed 1.112.
+
+AUDIO
+- Voice treatment: warm EQ + gentle compression, de-essed (up to 12 dB), faint room reverb (14%).
+- Ambient bed: synthesized 'temple' bed with 1 bowl strike(s). No music or third-party recordings.
+
+FONTS
+- Inter (SIL Open Font License 1.1); Cinzel (SIL Open Font License 1.1).
+
+TOOLS
+- Word timings: faster-whisper (MIT). Video: MoviePy (MIT) + FFmpeg.
