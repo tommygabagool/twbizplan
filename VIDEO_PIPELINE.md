@@ -39,7 +39,9 @@ episodes/<slug>/
    ```
    python tools/find_voice.py try episodes/<slug> george daniel brian --beats 1 2 6
    python tools/find_voice.py similar episodes/<slug>     # library voices that sound like the current narration
+   python tools/find_voice.py previews episodes/<slug> 1 3 bill roger   # free preview clips: list numbers or built-in names
    ```
+   Built-in voices (the names in `ELEVEN_VOICES` in `mythvid/tts.py`) work on ElevenLabs' free plan. Library voices need a paid plan when used through the API.
 6. Render:
    ```
    python make_video.py episodes/<slug>
@@ -67,7 +69,7 @@ Re-running is cheap because every stage is cached. Force a stage with `--redo vo
 | Stage | What happens |
 |-------|--------------|
 | Images | Downloads each Commons file at the size the shot needs, or extracts a page from a Commons PDF scan. Refuses anything that isn't public domain or CC0. |
-| Voice | Uses OpenAI TTS if `OPENAI_API_KEY` is set, then edge-tts (free, needs internet), then Kokoro-82M (free, runs offline). Set `voice.provider: elevenlabs` and `voice.elevenlabs.voice` (a voice ID, or `george`, `daniel`, `brian` or `bill`) to use ElevenLabs instead; each beat is sent with its neighbours as context, and every beat is cached, so re-renders cost no characters. The default Kokoro voice is `bm_george`, a deep British male voice; `bm_fable` is a softer storyteller. Each beat is read in one go so the intonation flows across sentences. Stray breaths are trimmed, and beats are joined with set pauses. The speed is fitted so the video lands near `timing.target`. |
+| Voice | Uses OpenAI TTS if `OPENAI_API_KEY` is set, then edge-tts (free, needs internet), then Kokoro-82M (free, runs offline). Set `voice.provider: elevenlabs` and `voice.elevenlabs.voice` (a voice ID, or a built-in name such as `george`, `daniel`, `brian`, `bill` or `eric`; see `ELEVEN_VOICES` in `mythvid/tts.py`) to use ElevenLabs instead; each beat is sent with its neighbours as context, and every beat is cached, so re-renders cost no characters. The default Kokoro voice is `bm_george`, a deep British male voice; `bm_fable` is a softer storyteller. Each beat is read in one go so the intonation flows across sentences. Stray breaths are trimmed, and beats are joined with set pauses. The speed is fitted so the video lands near `timing.target`. |
 | Word timings | faster-whisper (`small.en`) transcribes the voice, and the script's own words are matched to it one sentence at a time. |
 | Timeline | Puts cuts on word boundaries near each shot's `at:` phrase, keeping every shot 4–6 s long. Groups captions into chunks of 2–3 words without ending a chunk on words like "the" or "a". |
 | Audio | Warms the voice (soft low-end lift, tamed 3 kHz edge, gentle compression, faint room reverb) and de-esses it: on each S, only the hiss band above about 4 kHz is turned down, by up to `voice.deess` dB (default 12). None of this shifts the timing. Synthesizes an ambient bed (`drone`, `temple` or `wind`) about 24 dB under the voice, with optional singing-bowl strikes, then normalizes to −14 LUFS. |

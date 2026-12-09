@@ -13,7 +13,7 @@ voice:
   provider: auto          # auto = OpenAI (if OPENAI_API_KEY is set) -> edge-tts -> Kokoro (local, free)
   kokoro: {voice: bm_george, lang: en-gb}   # deep British male; also try bm_fable (storyteller), af_heart, am_michael
   edge: {voice: en-GB-RyanNeural}
-  elevenlabs: {voice: george}   # with provider: elevenlabs; a voice ID or george, daniel, brian, bill
+  elevenlabs: {voice: george}   # with provider: elevenlabs; a voice ID or a built-in name (george, daniel, brian, bill, eric, ...)
   unit: beat              # read each beat in one go (smooth intonation); "sentence" for tighter control
   beat_pause: 0.6         # silence between beats (s)
   fx: warm                # warm EQ + gentle compression; none = dry

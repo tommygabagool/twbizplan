@@ -4,10 +4,11 @@
     # library voices that sound like the episode's current narration (needs the voices_read permission)
     python tools/find_voice.py similar episodes/deacon-of-myrka --top 10
 
-    # listen to the matches' free preview clips (works on any plan)
+    # listen to voices' free preview clips (works on any plan): list numbers from `similar`, or built-in names
     python tools/find_voice.py previews episodes/deacon-of-myrka 1 3 7
+    python tools/find_voice.py previews episodes/deacon-of-myrka bill roger eric
 
-    # read the same lines with several voices: built-in names (george, daniel, brian, bill) or voice IDs.
+    # read the same lines with several voices: built-in names (george, bill, ... see ELEVEN_VOICES) or voice IDs.
     # Library voices need a paid ElevenLabs plan when used through the API; built-in voices work on any plan
     python tools/find_voice.py try episodes/deacon-of-myrka george daniel brian --beats 1 2 6
 
@@ -153,29 +154,48 @@ def cmd_try(args) -> int:
 
 
 def cmd_previews(args) -> int:
-    """Download the free preview clips of the voices `similar` found (no characters used, any plan)."""
+    """Download voices' free preview clips (no characters used, any plan).
+
+    Each argument is a built-in voice name (george, bill, ...), a list number from `similar`, or a voice ID
+    `similar` found. With no arguments, every voice `similar` found."""
     import requests
 
     ep = load_episode(args.episode)
     found = ep.dir / "voice_samples" / "similar.json"
-    if not found.exists():
-        print("Run `similar` first.")
+    voices = json.loads(found.read_text()) if found.exists() else []
+    picks = []  # (file prefix, name, preview URL)
+    for i, v in enumerate(voices, 1):
+        if not args.voices or v["voice_id"] in args.voices or str(i) in args.voices:
+            picks.append((f"{i:02d}", v["name"], v.get("preview_url")))
+    for a in args.voices or []:
+        if a.lower() in ELEVEN_VOICES:
+            r = requests.get(f"{API}/v1/voices/{ELEVEN_VOICES[a.lower()]}", headers=key_header(), timeout=30)
+            r.raise_for_status()
+            v = r.json()
+            picks.append(("free", v["name"], v.get("preview_url")))
+    if not picks:
+        print("Nothing to fetch: name built-in voices, or run `similar` first.")
         return 1
-    voices = json.loads(found.read_text())
-    want = set(args.voices or [])
     out_dir = ep.dir / "voice_samples" / "previews"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for i, v in enumerate(voices, 1):
-        if want and v["voice_id"] not in want and str(i) not in want:
+    for prefix, name, url in picks:
+        if not url:
+            print(f"{name}: no preview clip")
             continue
-        if not v.get("preview_url"):
+        slug = re.sub(r"[^a-z0-9]+", "-", name.split(" - ")[0].lower()).strip("-")
+        try:
+            r = requests.get(url, timeout=60)
+            r.raise_for_status()
+        except requests.RequestException as exc:
+            host = re.sub(r"^https?://([^/]+).*", r"\1", url)
+            print(f"{name}: preview not downloaded ({host} unreachable: {type(exc).__name__}). "
+                  "If the network blocks that host, allow it or listen on the ElevenLabs website.")
             continue
-        slug = re.sub(r"[^a-z0-9]+", "-", v["name"].split(" - ")[0].lower()).strip("-")
-        raw = requests.get(v["preview_url"], timeout=60).content
-        dest = out_dir / f"{i:02d}-{slug}.mp3"
+        raw = r.content
+        dest = out_dir / f"{prefix}-{slug}.mp3"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "pipe:0", "-af", "loudnorm=I=-16:TP=-1.5",
                         "-ar", "48000", "-b:a", "192k", str(dest)], input=raw, check=True)
-        print(f"{i:2d}. {v['name']} -> {dest}")
+        print(f"{name} -> {dest}")
     return 0
 
 
@@ -190,9 +210,9 @@ def main() -> int:
     b.add_argument("episode")
     b.add_argument("voices", nargs="+", help="built-in names (" + ", ".join(ELEVEN_VOICES) + ") or voice IDs")
     b.add_argument("--beats", type=int, nargs="+", help="script beats to read, counted from 1 (default 1 2)")
-    c = sub.add_parser("previews", help="download the free preview clips of the voices `similar` found")
+    c = sub.add_parser("previews", help="download voices' free preview clips")
     c.add_argument("episode")
-    c.add_argument("voices", nargs="*", help="list numbers or voice IDs to fetch (default: all)")
+    c.add_argument("voices", nargs="*", help="built-in names, list numbers or voice IDs from `similar` (default: all `similar` found)")
     args = ap.parse_args()
     return {"similar": cmd_similar, "try": cmd_try, "previews": cmd_previews}[args.cmd](args)
 

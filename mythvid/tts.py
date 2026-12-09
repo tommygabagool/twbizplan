@@ -159,10 +159,28 @@ class OpenAITTS:
 
 # ElevenLabs' built-in voices: any API key can use these IDs without adding them to the account.
 ELEVEN_VOICES = {
+    # ElevenLabs' built-in ("premade") voices: free on every plan, including through the API
     "george": "JBFqnCBsd6RMkjVDRZzb",   # British, middle-aged, warm storyteller
-    "daniel": "onwK4e9ZLuTAKqWW03F9",   # British, middle-aged, deep broadcaster
+    "daniel": "onwK4e9ZLuTAKqWW03F9",   # British, middle-aged, steady broadcaster
     "brian": "nPczCjzI2devNBz1zQrb",    # American, middle-aged, deep and resonant
-    "bill": "pqHfZKP75CmGiARPKkzP",     # American, older, wise and mature
+    "bill": "pqHfZKP75CvOlQylNhV4",     # American, older, wise and mature
+    "roger": "CwhRBWXzGAHq8TQ4Fs17",    # American, middle-aged, laid-back, resonant
+    "eric": "cjVigY5qzO86Huf0OWal",     # American, middle-aged, smooth
+    "chris": "iP95p4xoKVk53GoZ742B",    # American, middle-aged, down-to-earth
+    "adam": "pNInz6obpgDQGcFmaJgB",     # American, middle-aged, firm
+    "callum": "N2lVS1w4EtoT3dr4eOWO",   # American, middle-aged, husky character voice
+    "charlie": "IKne3meq5aSn9XLyUdCD",  # Australian, young, energetic
+    "harry": "SOYHLrjzK2X1ezoPC6cr",    # American, young, rough character voice
+    "liam": "TX3LPaxmHKxFdv7VOQHJ",     # American, young, social-media energy
+    "will": "bIHbv24MWmeRgasZH58o",     # American, young, relaxed
+    "river": "SAz9YHcvj6GT2YYXdXww",    # American, gender-neutral, calm
+    "alice": "Xb7hH8MSUJpSbSDYk0k2",    # British, middle-aged, clear educator
+    "lily": "pFZP5JQG7iQjIQuC4Bku",     # British, middle-aged, velvety
+    "sarah": "EXAVITQu4vr4xnSDxMaL",    # American, young, reassuring
+    "matilda": "XrExE9yKIg1WjnnlVkGX",  # American, middle-aged, professional
+    "bella": "hpp4J3VqNfWAUOO0d1Us",    # American, middle-aged, bright, warm
+    "jessica": "cgSgspJ2msm6clMCkdW9",  # American, young, playful
+    "laura": "FGY2WhTYpPnrIDTdsKH5",    # American, young, quirky
 }
 
 
