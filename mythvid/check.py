@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from . import log
 from .align import align_words, load16k, snap_onsets, transcribe
-from .captions import RAIL_TOP, SAFE_BOTTOM, SAFE_LEFT, SAFE_RIGHT, SAFE_TOP
+from .captions import GRID_SAFE_TOP, RAIL_TOP, SAFE_BOTTOM, SAFE_LEFT, SAFE_RIGHT, SAFE_TOP
 from .config import FPS, H, W, Episode
 from .textutil import words as split_words
 
@@ -205,8 +205,9 @@ def run_checks(ep: Episode, layout: dict | None = None, review_dir: Path | None 
     if tboxes:
         tb = (min(b[0] for b in tboxes), min(b[1] for b in tboxes), max(b[2] for b in tboxes), max(b[3] for b in tboxes))
         add("title in safe zone", all(t["safe"] for t in layout["titles"]),
-            f"title {layout['titles'][0]['font_px']}px spans x {tb[0]}–{tb[2]}, y {tb[1]}–{tb[3]}: below the top tabs "
-            f"(y ≥ {SAFE_TOP}) and above the button rail (y < {RAIL_TOP}), clear of the bottom 20%")
+            f"title {layout['titles'][0]['font_px']}px spans x {tb[0]}–{tb[2]}, y {tb[1]}–{tb[3]}: whole in the profile "
+            f"grid's 3:4 crop (y ≥ {GRID_SAFE_TOP}), so below the top tabs too, and above the button rail "
+            f"(y < {RAIL_TOP}), clear of the bottom 20%")
     small = [c for c in caps if c["font_px"] < 64 or c["stroke_px"] < 6 or c["lines"] > 2]
     words_per = [len(c["text"].split()) for c in caps]
     add("captions readable", not small and max(words_per) <= 3,

@@ -26,6 +26,10 @@ MAX_TEXT_W = 2 * (SAFE_RIGHT - 24 - CENTER_X)  # 708: centred text never reaches
 # 47% of the height), so the title band at the top may use the full width.
 RAIL_TOP = int(H * 0.47)  # 902
 TITLE_MARGIN = 64  # some phones crop the sides of 9:16 video slightly
+# The profile grid shows each cover cropped to 3:4 around the centre (1080x1440 of 1080x1920), so a title
+# above y=240 gets its top sliced off there. Keep the title's ink a little below that line.
+GRID_TOP = (H - W * 4 // 3) // 2  # 240
+GRID_SAFE_TOP = GRID_TOP + 40  # 280
 
 
 @dataclass
@@ -124,7 +128,7 @@ def caption_image(text: str, cfg: dict) -> TextImage:
 def title_images(title: str, subtitle: str, style: dict | None = None,
                  lines: list[str] | None = None) -> list[TextImage]:
     """Big title card for the top band: as large as fits the full width (minus margins)."""
-    st = {"size": 230, "subtitle_size": 76, "top": 225, **(style or {})}
+    st = {"size": 230, "subtitle_size": 76, "top": 300, **(style or {})}
     max_w = W - 2 * TITLE_MARGIN
     out = []
     top = int(st["top"])
@@ -162,8 +166,9 @@ def in_safe_zone(box: tuple[int, int, int, int]) -> bool:
 
 
 def title_in_safe_zone(box: tuple[int, int, int, int]) -> bool:
-    """Title band: full width (minus margins) below the top tabs; only below RAIL_TOP must it avoid the rail."""
+    """Title band: full width (minus margins), inside the profile-grid crop (which also clears the top tabs);
+    only below RAIL_TOP must it avoid the rail."""
     x0, y0, x1, y1 = box
-    if x0 < TITLE_MARGIN - 8 or x1 > W - TITLE_MARGIN + 8 or y0 < SAFE_TOP or y1 > SAFE_BOTTOM:
+    if x0 < TITLE_MARGIN - 8 or x1 > W - TITLE_MARGIN + 8 or y0 < max(SAFE_TOP, GRID_SAFE_TOP) or y1 > SAFE_BOTTOM:
         return False
     return y1 <= RAIL_TOP or x1 <= SAFE_RIGHT

@@ -81,7 +81,7 @@ Re-running is cheap because every stage is cached. Force a stage with `--redo vo
 - the right 15% (x > 918), where the like and share buttons sit
 - the top 8% (y < 153), where the For You/Following tabs sit
 
-The title card sits in the top band, from y = 153 down to y = 902, where the button rail begins. It may use the full width, minus 64 px margins in case a phone crops the sides.
+The title card sits in the top band, from y = 280 down to y = 902, where the button rail begins. It may use the full width, minus 64 px margins in case a phone crops the sides. The top limit is set by the profile grid rather than the tabs: the grid shows each cover cropped to 3:4 around the centre (y = 240 to 1680), so a title starting higher loses its top there. Titles start at y = 300 by default.
 
 Captions are Inter Black at 84 px, white, with a 9 px black outline and a soft shadow, centred at y = 1180.
 

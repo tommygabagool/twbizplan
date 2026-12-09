@@ -36,7 +36,7 @@ DEFAULTS: dict = {
         "deess": 12,  # de-esser: most dB the S/hiss band is turned down on an S (0 = off)
     },
     "title_lines": None,  # e.g. ["Tsukumo-", "gami"] to break a long title into big lines
-    "title_style": {"size": 230, "subtitle_size": 76, "top": 225},
+    "title_style": {"size": 230, "subtitle_size": 76, "top": 300},  # top >= 280 keeps it whole in the profile grid
     "timing": {
         "min": 55.0,
         "max": 62.0,
