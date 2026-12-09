@@ -71,28 +71,29 @@ shots:
     flicker: true
     why: "Julius Caesar: the Tusculum portrait, carved about 45–44 BC, in his lifetime. Museo di Antichità, Turin"
   - image: "File:Pompeii Ruins Scenes of a Dionysiac Mystery Cult, Villa of the Mysteries Fresco, c. 50 BC (48445612742).jpg"
-    at: The secret rite
+    at: Rome
     motion: pan_right
     focus: [0.5, 0.45]
     speed: 1.2
     flicker: true
     why: "A women's mystery rite in a Roman house: the frieze of the Villa of the Mysteries, Pompeii, about 50 BC"
   - image: "File:Romans of the Decadence, by Thomas Couture, detail, 1847, oil on canvas - Fogg Art Museum, Harvard University - DSC01487.jpg"
-    at: "The intruder"
+    at: Even paintings
     crop: [0.5, 0.16, 0.84, 0.98]
     motion: zoom_in
     focus: [0.55, 0.3]
     speed: 1.3
+    punch: Publius Clodius
     why: "Rich and reckless: a young reveller with his wine cup. Thomas Couture, Romans of the Decadence (1847), detail, Harvard Art Museums"
   - image: "File:Roman fresco depicting a man in a theater mask and a woman wearing a garland while playing a lyre, from Pompeii, 1st C. AD (48452359492).jpg"
-    at: Beardless
+    at: Rich, reckless
     crop: [0.26, 0.12, 0.8, 0.9]
     motion: pan_right
     focus: [0.5, 0.4]
     speed: 1.2
     why: "Disguise and the lyre: an actor with his mask pushed up beside a woman with a lyre. Fresco from Pompeii, 1st century AD, Naples Archaeological Museum"
   - image: "File:Une gardienne du feu sacre de vests by Louis Hector Leroux.jpg"
-    at: He crept through the house
+    at: A slave let him in
     motion: zoom_in
     focus: [0.3, 0.62]
     speed: 1.3
@@ -106,23 +107,16 @@ shots:
     speed: 1.2
     punch: a man
     why: "The scream: the terrified woman of the Villa of the Mysteries frieze, Pompeii, about 50 BC"
-  - image: "File:Leroux - Keeper of the Flame.png"
+  - image: "File:Louis Hector Leroux--Vestal under lamp guarding flame--Drouot.png"
     at: Caesar's mother locked the doors
     motion: zoom_in
-    focus: [0.5, 0.35]
-    speed: 1.3
-    flicker: true
-    embers: true
-    why: "Fire in the night: Louis Hector Leroux, Keeper of the Flame (a Vestal; the Vestals led the Good Goddess's rites)"
-  - image: "File:Louis Hector Leroux--Vestal under lamp guarding flame--Drouot.png"
-    at: They found him hiding
-    motion: zoom_out
-    focus: [0.5, 0.45]
+    focus: [0.5, 0.4]
     speed: 1.2
     flicker: true
-    why: "The accomplice's room: Louis Hector Leroux, a young woman under a hanging lamp"
+    embers: true
+    why: "Lamplight and the accomplice's room: Louis Hector Leroux, Vestal under a lamp, guarding the sacred fire"
   - image: "File:Sir Lawrence Alma-Tadema - The Women of Amphissa - 1978.12 - Clark Art InstituteFXD.jpg"
-    at: By morning
+    at: and threw him out
     crop: [0.12, 0.0, 0.62, 1.0]
     motion: pan_left
     focus: [0.5, 0.4]
@@ -140,7 +134,7 @@ shots:
     motion: zoom_in
     focus: [0.5, 0.5]
     speed: 1.2
-    punch: with cash
+    punch: cash
     why: "Roman silver: a denarius struck for Julius Caesar about 47–46 BC, Metropolitan Museum of Art (CC0)"
   - image: "File:Louis-Héctor Leroux - Invocation to the Goddess Hygieia - 1972.51 - Yale University Art Gallery.jpg"
     at: And the goddess's true name
