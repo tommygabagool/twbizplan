@@ -90,7 +90,9 @@ def render_video(ep: Episode, images, shots, chunks, T: float, mix_wav: Path) ->
     renderers, caps, titles = build_layers(ep, images, shots, chunks, T)
     frame_at = make_frame_fn(ep, renderers, caps, titles, shots, T)
     clip = VideoClip(frame_function=frame_at, duration=T).with_fps(FPS)
-    audio = AudioFileClip(str(mix_wav)).subclipped(0, T)
+    audio = AudioFileClip(str(mix_wav))
+    if audio.duration > T + 1e-3:  # the mix is normally exactly T long; MoviePy rejects an end time equal to it
+        audio = audio.subclipped(0, T)
     clip = clip.with_audio(audio)
     tmp = ep.cache / f"{ep.slug}.render.mp4"
     log(f"Rendering {T:.2f}s at {W}x{H}, {FPS} fps (MoviePy -> FFmpeg libx264/aac)…")
