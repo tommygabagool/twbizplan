@@ -9,7 +9,7 @@ Each video uses about 850 ElevenLabs characters (the free plan covers about 11 a
 | 2 | `deacon-of-myrka` | | Posted. Set on Christmas Eve. |
 | 3 | `ara-the-beautiful` | | Posted. Voice: ElevenLabs George. |
 | 4 | `shipwrecked-sailor` | | Posted. Voice: ElevenLabs George. |
-| 5 | `nisse` | Household Spirits | Idea. A Yule tale, so post it before Christmas. |
+| 5 | `nisse` | Household Spirits | Rendered. Voice: ElevenLabs George. Post before Christmas. |
 | 6 | `bona-dea` | Gods Scrubbed From History | Idea. Her secret rite and the 62 BCE scandal happened in December. |
 | 7 | `domovoi` | Household Spirits | Idea |
 | 8 | `boggart` | Household Spirits | Idea |
@@ -61,10 +61,10 @@ Every image must still be public domain or CC0 on Commons. Many museum photos th
 
 ## The Nisse (Norway and Denmark)
 - **Hook:** "Forget the butter in this Nordic spirit's Christmas porridge, and you'll wake up to a dead cow."
-- **Angle:** Before the cosy gnome, the farmstead nisse (Swedish *tomte*) was fiercely temperamental. He worked the barn unseen all year for one bowl of Yule porridge with a pat of butter in it. The best-known tale has a twist: the butter was hidden at the bottom of the bowl. The nisse, thinking he'd been cheated, killed the cow. Then he found the butter, and that night he swapped the dead cow for the neighbour's.
+- **Angle:** Before the cosy gnome, the farmstead nisse (Swedish *tomte*) was fiercely temperamental. He worked the barn unseen all year for one bowl of porridge with a pat of butter in it. The best-known tale has a twist: the butter was hidden at the bottom of the bowl. The nisse, thinking he'd been cheated, killed the best cow. Then he found the butter, and before dawn he left a chest of money beside the dead cow (Keightley, p. 141).
 - **Culture and era:** Norwegian and Danish farm lore, written down in the 19th century.
 - **Sources to read:** Benjamin Thorpe, *Northern Mythology* II (London, 1851–52), the Danish and Norwegian nis traditions; Thomas Keightley, *The Fairy Mythology* (London, 1850), "Nis". Both are public domain.
-- **Check before scripting:** there are two versions. In one, a farm girl eats the butter herself. In the other, the butter is hidden at the bottom, which is the twist we want. Use whichever version the source we cite actually tells.
+- **Done:** scripted from the Jutland tale in Keightley and Thorpe; see `episodes/nisse/script.md` for the quotes and page numbers.
 - **Visuals:** Theodor Kittelsen's nisse drawings (he died in 1914), Gudmund Stenersen, Jenny Nyström; 19th-century Nordic winter farm and barn paintings.
 
 ## Bona Dea (Ancient Rome)

@@ -1,0 +1,1091 @@
+{
+ "duration": 60.08,
+ "shots": [
+  {
+   "index": 1,
+   "start": 0.0,
+   "end": 4.32,
+   "desired": 0.0,
+   "image": "File:Hans Christian Ley - To nisser kigger ind ad vinduet til en ung pige, der d\u00e6kker bord.png"
+  },
+  {
+   "index": 2,
+   "start": 4.32,
+   "end": 9.56,
+   "desired": 4.32,
+   "image": "File:Hans Christian Ley - M\u00e5neskinslandskab med dansende nisser.png"
+  },
+  {
+   "index": 3,
+   "start": 9.56,
+   "end": 15.05,
+   "desired": 9.45,
+   "image": "File:Julemotiv tegnet av Jenny Nystr\u00f8m (24207693358).jpg"
+  },
+  {
+   "index": 4,
+   "start": 15.05,
+   "end": 19.54,
+   "desired": 15.17,
+   "image": "File:John Bauer-D\u00e5 och d\u00e5 tog tomten tag i tyglarna.jpg"
+  },
+  {
+   "index": 5,
+   "start": 19.54,
+   "end": 25.33,
+   "desired": 19.66,
+   "image": "File:Jenny Nystr\u00f6m - Gr\u00f6tstunden.jpg"
+  },
+  {
+   "index": 6,
+   "start": 25.33,
+   "end": 30.82,
+   "desired": 25.45,
+   "image": "File:Nye Eventyr og Historier II s 249 - Nissen og Madamen.png",
+   "punch_t": 29.6
+  },
+  {
+   "index": 7,
+   "start": 30.82,
+   "end": 35.17,
+   "desired": 30.94,
+   "image": "File:Niels Skovgaard, Italiensk kostald, 1909, KMS3001, Statens Museum for Kunst.jpg",
+   "punch_t": 32.82
+  },
+  {
+   "index": 8,
+   "start": 35.17,
+   "end": 40.61,
+   "desired": 35.29,
+   "image": "File:Vilhelm Pedersen, Nissen 2, ubt.jpeg"
+  },
+  {
+   "index": 9,
+   "start": 40.61,
+   "end": 44.9,
+   "desired": 40.73,
+   "image": "File:Floris van Schooten - Een Hollands ontbijt (KMSKA).jpg"
+  },
+  {
+   "index": 10,
+   "start": 44.9,
+   "end": 50.82,
+   "desired": 45.02,
+   "image": "File:Money chest LMST LG5.jpg",
+   "punch_t": 48.18
+  },
+  {
+   "index": 11,
+   "start": 50.82,
+   "end": 56.08,
+   "desired": 50.94,
+   "image": "File:L.A. Ring, Road in the Village of Baldersbr\u00f8nde (Winter Day), 1912, NG6658, National Gallery.png"
+  },
+  {
+   "index": 12,
+   "start": 56.08,
+   "end": 60.08,
+   "desired": 55.98,
+   "image": "File:Hans Christian Ley - To nisser kigger ind ad vinduet til en ung pige, der d\u00e6kker bord.png"
+  }
+ ],
+ "captions": [
+  {
+   "text": "She mocked him.",
+   "start": 0.01,
+   "end": 1.09,
+   "box": [
+    242,
+    1084,
+    838,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "By Christmas morning,",
+   "start": 1.09,
+   "end": 2.15,
+   "box": [
+    199,
+    1084,
+    882,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "she lay dead",
+   "start": 2.15,
+   "end": 2.79,
+   "box": [
+    220,
+    1139,
+    860,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "in the barn.",
+   "start": 2.79,
+   "end": 3.56,
+   "box": [
+    243,
+    1139,
+    831,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "He had danced",
+   "start": 3.95,
+   "end": 4.59,
+   "box": [
+    346,
+    1084,
+    733,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "her to death.",
+   "start": 4.59,
+   "end": 5.48,
+   "box": [
+    204,
+    1139,
+    870,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "He was",
+   "start": 5.92,
+   "end": 6.23,
+   "box": [
+    360,
+    1139,
+    719,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "the nisse.",
+   "start": 6.23,
+   "end": 7.35,
+   "box": [
+    291,
+    1139,
+    783,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Child-sized, dressed",
+   "start": 7.35,
+   "end": 8.55,
+   "box": [
+    240,
+    1084,
+    836,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "in grey,",
+   "start": 8.55,
+   "end": 9.4,
+   "box": [
+    345,
+    1139,
+    729,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "with a red",
+   "start": 9.4,
+   "end": 9.87,
+   "box": [
+    276,
+    1139,
+    805,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "pointed cap.",
+   "start": 9.87,
+   "end": 10.94,
+   "box": [
+    225,
+    1139,
+    850,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Every farm",
+   "start": 11.57,
+   "end": 12.21,
+   "box": [
+    253,
+    1139,
+    826,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "in Norway",
+   "start": 12.21,
+   "end": 12.73,
+   "box": [
+    278,
+    1139,
+    802,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and Denmark",
+   "start": 12.73,
+   "end": 13.61,
+   "box": [
+    202,
+    1139,
+    878,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "wanted one.",
+   "start": 13.61,
+   "end": 14.68,
+   "box": [
+    221,
+    1139,
+    854,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "All night,",
+   "start": 15.12,
+   "end": 15.99,
+   "box": [
+    288,
+    1139,
+    787,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "he groomed",
+   "start": 15.99,
+   "end": 16.57,
+   "box": [
+    241,
+    1139,
+    839,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "the horses",
+   "start": 16.57,
+   "end": 17.01,
+   "box": [
+    259,
+    1139,
+    821,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and stole hay",
+   "start": 17.01,
+   "end": 18.05,
+   "box": [
+    184,
+    1139,
+    896,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "from the neighbours.",
+   "start": 18.05,
+   "end": 18.98,
+   "box": [
+    232,
+    1084,
+    843,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "His only price:",
+   "start": 19.61,
+   "end": 20.87,
+   "box": [
+    183,
+    1139,
+    891,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "a bowl",
+   "start": 20.87,
+   "end": 21.23,
+   "box": [
+    358,
+    1139,
+    722,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "of porridge,",
+   "start": 21.23,
+   "end": 22.01,
+   "box": [
+    231,
+    1139,
+    844,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "with butter.",
+   "start": 22.01,
+   "end": 22.8,
+   "box": [
+    216,
+    1139,
+    858,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Cross him,",
+   "start": 23.25,
+   "end": 23.75,
+   "box": [
+    272,
+    1139,
+    802,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and he paid",
+   "start": 23.75,
+   "end": 24.27,
+   "box": [
+    258,
+    1139,
+    822,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "you back.",
+   "start": 24.27,
+   "end": 25.4,
+   "box": [
+    288,
+    1139,
+    787,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "One night",
+   "start": 25.4,
+   "end": 25.81,
+   "box": [
+    292,
+    1139,
+    788,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "in Jutland,",
+   "start": 25.81,
+   "end": 26.69,
+   "box": [
+    257,
+    1139,
+    817,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "he sat down",
+   "start": 26.69,
+   "end": 27.35,
+   "box": [
+    230,
+    1139,
+    849,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "to his bowl,",
+   "start": 27.35,
+   "end": 28.24,
+   "box": [
+    235,
+    1139,
+    839,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and froze.",
+   "start": 28.24,
+   "end": 28.98,
+   "box": [
+    268,
+    1139,
+    807,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "No butter.",
+   "start": 29.55,
+   "end": 30.42,
+   "box": [
+    269,
+    1139,
+    805,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "He stormed",
+   "start": 30.89,
+   "end": 31.41,
+   "box": [
+    250,
+    1139,
+    830,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "into the cowshed",
+   "start": 31.41,
+   "end": 32.39,
+   "box": [
+    305,
+    1084,
+    775,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "and twisted",
+   "start": 32.39,
+   "end": 33.05,
+   "box": [
+    224,
+    1139,
+    856,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "the neck",
+   "start": 33.05,
+   "end": 33.57,
+   "box": [
+    311,
+    1139,
+    767,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "of the",
+   "start": 33.57,
+   "end": 33.87,
+   "box": [
+    376,
+    1139,
+    703,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "best cow.",
+   "start": 33.87,
+   "end": 34.78,
+   "box": [
+    290,
+    1139,
+    785,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Still hungry,",
+   "start": 35.24,
+   "end": 36.43,
+   "box": [
+    206,
+    1139,
+    868,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "he crept back",
+   "start": 36.43,
+   "end": 37.09,
+   "box": [
+    190,
+    1139,
+    890,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "for another spoonful.",
+   "start": 37.09,
+   "end": 38.48,
+   "box": [
+    223,
+    1084,
+    857,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "And there",
+   "start": 38.97,
+   "end": 39.39,
+   "box": [
+    284,
+    1139,
+    796,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "it was.",
+   "start": 39.39,
+   "end": 40.12,
+   "box": [
+    361,
+    1139,
+    714,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "The butter,",
+   "start": 40.68,
+   "end": 41.54,
+   "box": [
+    247,
+    1139,
+    827,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "sunk to",
+   "start": 41.54,
+   "end": 42.09,
+   "box": [
+    337,
+    1139,
+    743,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "the bottom.",
+   "start": 42.09,
+   "end": 42.76,
+   "box": [
+    229,
+    1139,
+    845,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "The maid",
+   "start": 43.24,
+   "end": 43.67,
+   "box": [
+    316,
+    1139,
+    762,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "hadn't forgotten.",
+   "start": 43.67,
+   "end": 44.97,
+   "box": [
+    249,
+    1084,
+    826,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "He'd killed",
+   "start": 44.97,
+   "end": 45.49,
+   "box": [
+    269,
+    1139,
+    812,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "for nothing.",
+   "start": 45.49,
+   "end": 46.34,
+   "box": [
+    219,
+    1139,
+    856,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Before dawn,",
+   "start": 46.81,
+   "end": 47.51,
+   "box": [
+    203,
+    1139,
+    871,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "he left",
+   "start": 47.51,
+   "end": 47.93,
+   "box": [
+    360,
+    1139,
+    722,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "a chest full",
+   "start": 47.93,
+   "end": 48.71,
+   "box": [
+    230,
+    1139,
+    850,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "of money beside",
+   "start": 48.71,
+   "end": 49.53,
+   "box": [
+    299,
+    1084,
+    781,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "the dead cow.",
+   "start": 49.53,
+   "end": 50.89,
+   "box": [
+    185,
+    1139,
+    888,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "The family woke",
+   "start": 50.89,
+   "end": 51.63,
+   "box": [
+    275,
+    1084,
+    803,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "up rich.",
+   "start": 51.63,
+   "end": 52.54,
+   "box": [
+    343,
+    1139,
+    732,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "So this Christmas,",
+   "start": 52.99,
+   "end": 54.21,
+   "box": [
+    252,
+    1084,
+    823,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "if something lives",
+   "start": 54.21,
+   "end": 54.81,
+   "box": [
+    220,
+    1084,
+    861,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "in your barn,",
+   "start": 54.81,
+   "end": 55.93,
+   "box": [
+    208,
+    1139,
+    867,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "put the butter",
+   "start": 55.93,
+   "end": 56.43,
+   "box": [
+    347,
+    1084,
+    733,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "on top.",
+   "start": 56.43,
+   "end": 57.58,
+   "box": [
+    353,
+    1139,
+    722,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  }
+ ],
+ "titles": [
+  {
+   "box": [
+    69,
+    319,
+    1010,
+    473
+   ],
+   "font_px": 158,
+   "safe": true
+  },
+  {
+   "box": [
+    109,
+    511,
+    971,
+    696
+   ],
+   "font_px": 76,
+   "safe": true
+  }
+ ],
+ "title_seconds": 3.2,
+ "upscale": [
+  0.82,
+  2.66,
+  0.92,
+  0.98,
+  0.78,
+  1.56,
+  0.92,
+  2.31,
+  0.9,
+  0.58,
+  0.9,
+  0.83
+ ]
+}

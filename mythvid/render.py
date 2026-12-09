@@ -12,7 +12,7 @@ from PIL import Image
 from . import log
 from .captions import TextImage, caption_image, composite, in_safe_zone, title_images, title_in_safe_zone
 from .config import FPS, H, W, Episode
-from .visuals import ShotRenderer, vignette
+from .visuals import ShotRenderer, Snow, brighten, flicker_gain, punch_flash, punch_zoom, vignette
 
 
 def _smooth(x: float) -> float:
@@ -39,20 +39,32 @@ def make_frame_fn(ep: Episode, renderers, caps, titles, shots, T: float):
     vig = vignette()
     title_end = float(ep.cfg["timing"]["title_seconds"])
     cuts = [s["start"] for s in shots[1:]]
+    specs = ep.shots
+    snow = Snow() if any(sp.snow for sp in specs) else None
+
+    def shot_frame(i: int, v0: float, v1: float, r: ShotRenderer, t: float) -> np.ndarray:
+        pt = shots[i].get("punch_t")
+        img = r.frame((t - v0) / max(1e-6, v1 - v0), punch_zoom(t, pt))
+        gain = punch_flash(t, pt) * (flicker_gain(t) if specs[i].flicker else 1.0)
+        return brighten(img, gain)
 
     def frame_at(t: float) -> np.ndarray:
         t = min(max(t, 0.0), T - 1e-3)
         active = [(i, v0, v1, r) for i, (v0, v1, r) in enumerate(renderers) if v0 <= t < v1 or (i == len(renderers) - 1 and t >= v0)]
         if len(active) == 1:
             i, v0, v1, r = active[0]
-            img = r.frame((t - v0) / max(1e-6, v1 - v0))
+            img = shot_frame(i, v0, v1, r, t)
+            snowy = float(specs[i].snow)
         else:
             (i, a0, a1, ra), (j, b0, b1, rb) = active[0], active[-1]
             cut = cuts[i]
             alpha = _smooth((t - (cut - xf / 2)) / xf)
-            fa = ra.frame((t - a0) / max(1e-6, a1 - a0)).astype(np.float32)
-            fb = rb.frame((t - b0) / max(1e-6, b1 - b0)).astype(np.float32)
+            fa = shot_frame(i, a0, a1, ra, t).astype(np.float32)
+            fb = shot_frame(j, b0, b1, rb, t).astype(np.float32)
             img = (fa * (1 - alpha) + fb * alpha).astype(np.uint8)
+            snowy = float(specs[i].snow) * (1 - alpha) + float(specs[j].snow) * alpha
+        if snow is not None:
+            img = snow.apply(img, t, snowy)
         img = (img.astype(np.uint16) * vig // 255).astype(np.uint8)
         if t < title_end:
             a = 1.0 if t < title_end - 0.45 else (title_end - t) / 0.45

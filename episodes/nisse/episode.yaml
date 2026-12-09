@@ -1,0 +1,140 @@
+# Episode: The Nisse (Danish and Norwegian farm lore)
+# Render:  python make_video.py episodes/nisse
+# script.md has the sources for each beat.
+
+title: The Nisse
+subtitle: Never forget his Christmas porridge
+caption: "She mocked him on Christmas Eve. By morning she was dead in the barn. Meet the nisse, the farm spirit you never cross."
+hashtags: ["#folklore", "#christmas", "#mythology", "#norway", "#denmark"]
+sources:
+  - 'Benjamin Thorpe, Northern Mythology II: Scandinavian Popular Traditions and Superstitions (London: Edward Lumley, 1851), "The Nisse or Niss", Norwegian traditions pp. 16–17 and Danish traditions pp. 158–160. Scan: https://commons.wikimedia.org/wiki/File:Northern_mythology,_comprising_the_principal_popular_traditions_and_superstitions_of_Scandinavia,_north_Germany,_and_the_Netherlands_(IA_bub_gb_BGIAAAAAMAAJ).pdf'
+  - 'Thomas Keightley, The Fairy Mythology (new ed., London: George Bell, 1892), "Nisses", pp. 139–141. Scan: https://commons.wikimedia.org/wiki/File:The_Fairy_Mythology_(new_ed.,_Bell,_1892)_(IA_fairymythologyil00keigiala).pdf'
+
+voice:
+  provider: elevenlabs
+  elevenlabs: {voice: george}   # ElevenLabs' built-in George (free plan)
+  kokoro: {voice: bm_george, lang: en-gb}   # fallback if ElevenLabs is unavailable: set provider: kokoro
+  unit: beat              # read each beat in one go, so the intonation flows across sentences
+  beat_pause: 0.5         # silence between beats (s): short, to keep the pace up
+  fx: warm                # soft low-end lift, tamed harshness, gentle compression
+  reverb: 0.14            # faint room reverb
+  deess: 12               # de-esser: turns the S's down by up to 12 dB
+  say: {nisse: nissa}     # pronunciation fixes: spoken text only, captions keep the spelling
+
+timing: {target: 60.0}
+
+ambient:
+  preset: wind            # a winter night outside the barn
+  volume_db: -27
+  bells: ["The butter, sunk"]
+
+script:
+  - text: She mocked him. By Christmas morning, she lay dead in the barn. He had danced her to death.
+    source: Thorpe II (1851) p.17 ("a girl also, who one Christmas eve brought him food accompanied with mockery, he danced such a dance, that she was found, on the following morning, lying dead in the barn").
+  - text: He was the nisse. Child-sized, dressed in grey, with a red pointed cap. Every farm in Norway and Denmark wanted one.
+    source: Thorpe II (1851) p.16 ("not larger than small children, are clothed in grey, and a red, pointed cap"). Keightley (1892) p.140 ("No farm-house goes on well unless there is a Nis in it").
+  - text: "All night, he groomed the horses and stole hay from the neighbours. His only price: a bowl of porridge, with butter."
+    source: Keightley (1892) p.140 (the men find "the horses in the stable well cleaned and curried, and perhaps a supply of corn cribbed for them from the neighbours' barns"). Thorpe II (1851) p.17 (he takes hay from the neighbours for his master; on Christmas eve "they set sweet porridge, cakes, beer, etc. for the Nisse ... provided they are to his taste"). Keightley (1892) p.141 (his groute in a wooden bowl, with butter in it).
+  - text: Cross him, and he paid you back.
+    source: Thorpe II (1851) p.17 ("spiteful and vindictive when any one slights or makes game of them") and p.159 ("the Nisse is, at the same time, sure to have revenge for any injury done him").
+  - text: One night in Jutland, he sat down to his bowl, and froze. No butter.
+    source: Keightley (1892) p.141 (a Nis in a house in Jutland "drew over the bowl to him, and was just beginning ... when he found that the maid had forgotten to put any butter into it for him"). Also Thorpe II (1851) p.158.
+  - text: He stormed into the cowshed and twisted the neck of the best cow.
+    source: Keightley (1892) p.141 ("he fell into a furious rage ... went out into the cow-house, and twisted the neck of the best cow that was in it"). Thorpe II (1851) p.158 ("wrung the neck of the best cow").
+  - text: Still hungry, he crept back for another spoonful. And there it was. The butter, sunk to the bottom.
+    source: Keightley (1892) p.141 ("as he felt himself still very hungry, he stole back again to the kitchen ... he perceived that there was butter in it, but that it had sunk to the bottom under the groute").
+  - text: The maid hadn't forgotten. He'd killed for nothing.
+    source: Keightley (1892) p.141 ("He was now so vexed at his injustice toward the maid").
+  - text: Before dawn, he left a chest full of money beside the dead cow. The family woke up rich.
+    source: Keightley (1892) p.141 ("he went back to the cow-house and set a chest full of money by the side of the dead cow, where the family found it next morning, and by means of it got into flourishing circumstances").
+  - text: So this Christmas, if something lives in your barn, put the butter on top.
+    source: Closing line, drawn from the tale above and the Christmas eve porridge custom in Thorpe II (1851) p.17.
+
+# Shots: 'at' is the narration phrase where the shot starts; cuts land within 4–6 s of each other.
+shots:
+  - image: "File:Hans Christian Ley - To nisser kigger ind ad vinduet til en ung pige, der dækker bord.png"
+    motion: zoom_in
+    focus: [0.6, 0.4]
+    speed: 1.3
+    snow: true
+    why: "Hook: two nisser watch a girl through the window. Hans Christian Ley (Danish, 1828–1875)"
+  - image: "File:Hans Christian Ley - Måneskinslandskab med dansende nisser.png"
+    at: danced her to death
+    motion: pan_right
+    focus: [0.55, 0.5]
+    speed: 1.3
+    why: "Danced to death: Hans Christian Ley, Moonlit Landscape with Dancing Nisser"
+  - image: "File:Julemotiv tegnet av Jenny Nystrøm (24207693358).jpg"
+    at: with a red pointed cap
+    crop: [0.04, 0.03, 0.96, 0.9]
+    motion: zoom_out
+    focus: [0.5, 0.38]
+    speed: 1.3
+    flicker: true
+    why: "Grey coats, red caps: nisser at work in the barn by lantern light. Jenny Nyström, Christmas card (about 1899)"
+  - image: "File:John Bauer-Då och då tog tomten tag i tyglarna.jpg"
+    at: All night
+    motion: zoom_in
+    focus: [0.42, 0.62]
+    speed: 1.3
+    snow: true
+    why: "He tended the horses: John Bauer, 'Now and then the tomte took hold of the reins'"
+  - image: "File:Jenny Nyström - Grötstunden.jpg"
+    at: His only price
+    motion: zoom_in
+    focus: [0.5, 0.45]
+    speed: 1.4
+    flicker: true
+    why: "His price, a bowl of porridge: Jenny Nyström, Grötstunden (Porridge Time)"
+  - image: "File:Nye Eventyr og Historier II s 249 - Nissen og Madamen.png"
+    at: One night in Jutland
+    motion: zoom_in
+    focus: [0.64, 0.62]
+    speed: 1.2
+    flicker: true
+    punch: No butter
+    why: "The nisse at the pot by the fire: Lorenz Frølich's illustration to H. C. Andersen's 'The Pixy and the Gardener's Wife' (1871)"
+  - image: "File:Niels Skovgaard, Italiensk kostald, 1909, KMS3001, Statens Museum for Kunst.jpg"
+    at: He stormed into the cowshed
+    motion: zoom_in
+    focus: [0.55, 0.5]
+    speed: 1.4
+    flicker: true
+    punch: twisted the neck
+    why: "The cowshed at night: Niels Skovgaard, Italian Cowshed (1909), Statens Museum for Kunst"
+  - image: "File:Vilhelm Pedersen, Nissen 2, ubt.jpeg"
+    at: Still hungry
+    motion: zoom_in
+    focus: [0.48, 0.42]
+    speed: 1.3
+    why: "He crept back: Vilhelm Pedersen's nisse, illustration to H. C. Andersen"
+  - image: "File:Floris van Schooten - Een Hollands ontbijt (KMSKA).jpg"
+    at: The butter, sunk
+    crop: [0.35, 0.4, 0.8, 1.0]
+    motion: zoom_in
+    focus: [0.47, 0.6]
+    speed: 1.5
+    why: "The butter: Floris van Schooten, A Dutch Breakfast (17th century), KMSKA Antwerp"
+  - image: "File:Money chest LMST LG5.jpg"
+    at: He'd killed for nothing
+    motion: zoom_in
+    focus: [0.5, 0.5]
+    speed: 1.2
+    punch: chest full of money
+    why: "A chest full of money: an old iron-mounted money chest (museum photo by Marie-Lan Taÿ Pamart, released to the public domain)"
+  - image: "File:L.A. Ring, Road in the Village of Baldersbrønde (Winter Day), 1912, NG6658, National Gallery.png"
+    at: The family woke up rich
+    motion: zoom_out
+    focus: [0.4, 0.6]
+    speed: 1.2
+    snow: true
+    why: "Morning in a Danish village: L. A. Ring, Road in the Village of Baldersbrønde (Winter Day), 1912, National Gallery"
+  - image: "File:Hans Christian Ley - To nisser kigger ind ad vinduet til en ung pige, der dækker bord.png"
+    at: put the butter on top
+    motion: zoom_in
+    focus: [0.72, 0.38]
+    speed: 1.6
+    snow: true
+    why: "Back to the window: Hans Christian Ley, Two Nisser Look in at a Young Girl Setting the Table"
+
+thumbnail: {shot: 1, focus: [0.6, 0.4], zoom: 1.1}

@@ -84,6 +84,9 @@ class Shot:
     credit: str | None = None
     speed: float = 1.0  # camera-move speed multiplier (zoom rate and pan speed)
     download: str | None = None  # optional: the same scan from the holding library (license still read from Commons)
+    punch: str | None = None  # narration phrase where the camera punches in (a quick zoom for emphasis)
+    snow: bool = False  # falling snow over this shot
+    flicker: bool = False  # firelight flicker on this shot (lamp- or fire-lit scenes)
 
 
 @dataclass
@@ -178,6 +181,9 @@ def load_episode(path: str | Path) -> Episode:
                 credit=s.get("credit"),
                 download=s.get("download"),
                 speed=float(s.get("speed", 1.0)),
+                punch=s.get("punch"),
+                snow=bool(s.get("snow", False)),
+                flicker=bool(s.get("flicker", False)),
             )
         )
     if not ep.shots:

@@ -129,7 +129,7 @@ def align_words(ref_words: list[str], hyp: list[dict], span: tuple[float, float]
     return out, sum(exact), len(ref_tok)
 
 
-ALIGN_VERSION = 2  # bump when the timing logic changes, so cached words.json files are rebuilt
+ALIGN_VERSION = 4  # bump when the timing logic changes, so cached words.json files are rebuilt
 
 
 def snap_onsets(words_: list[dict], audio: np.ndarray, sr: int = 16000, min_gap: float = 0.11,
@@ -148,12 +148,25 @@ def snap_onsets(words_: list[dict], audio: np.ndarray, sr: int = 16000, min_gap:
     frames = audio[: n * hop].reshape(n, hop).astype(np.float64)
     level = 10 * np.log10(np.mean(frames ** 2, axis=1) + 1e-12)
     speech = level > np.percentile(level, 95) - below_db
+    # blips of 20 ms or less (a click, a stop's release) inside a pause are not the voice coming back
+    edges = np.diff(np.concatenate(([0], speech.astype(np.int8), [0])))
+    for a, b in zip(np.flatnonzero(edges == 1), np.flatnonzero(edges == -1)):
+        if b - a <= 2:
+            speech[a:b] = False
     moved = 0
     for k, w in enumerate(words_):
         i0 = int(round(w["start"] / 0.01))
         i_end = min(n, int((w["end"] - 0.02) / 0.01))
         if i0 >= i_end:
             continue
+        # whisper sometimes squeezes a short word after a pause into the pause itself, so the whole stamped
+        # word is silence; then the voice comes back only after its stamped end. Let the search run on to
+        # the next word's start in that case.
+        # Only when the stamp starts in silence or in the unbroken tail of the previous word: a word that
+        # starts after its own pause (a short "No" before a dramatic pause) must not jump to the next word.
+        nxt = min(n, int(words_[k + 1]["start"] / 0.01)) if k + 1 < len(words_) else n
+        in_prev_tail = i0 >= 10 and bool(speech[i0 - 10 : i0 + 1].all())
+        i_far = max(i_end, nxt) if (in_prev_tail or not speech[i0]) else i_end
         after_pause = k > 0 and words_[k - 1]["text"].rstrip("\"'”’)")[-1:] in ",;:.!?—…"
         if not after_pause and speech[i0]:
             continue
@@ -164,14 +177,15 @@ def snap_onsets(words_: list[dict], audio: np.ndarray, sr: int = 16000, min_gap:
                 j += 1
                 continue
             g = j
-            while g < i_end and not speech[g]:
+            while g < i_far and not speech[g]:
                 g += 1
-            if (g - j) * 0.01 >= min_gap and g < i_end:
+            if (g - j) * 0.01 >= min_gap and g < i_far:
                 onset = g
                 break
             j = max(g, j + 1)
         if onset is not None:
             w["start"] = round(max(w["start"], onset * 0.01 - margin), 3)
+            w["end"] = round(max(w["end"], min(w["start"] + 0.12, nxt * 0.01)), 3)
             moved += 1
     return moved
 

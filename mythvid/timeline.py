@@ -43,10 +43,11 @@ def plan_shots(ep: Episode, words: list[dict], voice_end: float) -> tuple[list[d
         raise ValueError(f"{n} shots can't each last {smin}–{smax}s in a {T_lo:.1f}–{T_hi:.1f}s video; "
                          f"use {math.ceil(T_lo / smax)}–{math.floor(T_hi / smin)} shots")
 
-    desired, idx = [], 0
+    desired, idx, at_idx = [], 0, [0]
     for s in ep.shots[1:]:
         idx = find_phrase(words, s.at, idx)
         desired.append(words[idx]["start"])
+        at_idx.append(idx)
 
     sent_starts = {i for i, w in enumerate(words) if i == 0 or words[i - 1]["sentence"] != w["sentence"]}
     cands = []  # (time, penalty)
@@ -104,8 +105,15 @@ def plan_shots(ep: Episode, words: list[dict], voice_end: float) -> tuple[list[d
     bounds = [0.0] + cuts + [T]
     shots = []
     for i, s in enumerate(ep.shots):
-        shots.append({"index": i + 1, "start": round(bounds[i], 3), "end": round(bounds[i + 1], 3),
-                      "desired": round(([0.0] + desired)[i], 3), "image": s.image})
+        shot = {"index": i + 1, "start": round(bounds[i], 3), "end": round(bounds[i + 1], 3),
+                "desired": round(([0.0] + desired)[i], 3), "image": s.image}
+        if s.punch:  # the camera punches in as this word starts
+            pt = words[find_phrase(words, s.punch, at_idx[i])]["start"]
+            if not shot["start"] <= pt < shot["end"] - 0.3:
+                raise ValueError(f"shot {i + 1}: punch {s.punch!r} is spoken at {pt:.2f}s, outside the shot "
+                                 f"({shot['start']:.2f}–{shot['end']:.2f}s)")
+            shot["punch_t"] = round(pt, 3)
+        shots.append(shot)
     return shots, round(T, 3)
 
 

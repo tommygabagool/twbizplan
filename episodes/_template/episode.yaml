@@ -39,6 +39,9 @@ shots:                    # 10–15 shots; 'at' = narration phrase where the sho
   - image: "File:Example.jpg"           # a Wikimedia Commons file (must be public domain or CC0)
     motion: zoom_in                     # zoom_in | zoom_out | pan_left | pan_right | pan_up | pan_down
     # speed: 1.5                        # optional: faster camera move
+    # punch: the big word               # optional: quick zoom-in as this phrase is spoken
+    # snow: true                        # optional: falling snow over the shot
+    # flicker: true                     # optional: firelight flicker (lamp- or fire-lit scenes)
     focus: [0.5, 0.4]                   # point the camera favours (0–1)
     why: what this shows
   - image: "File:Some scroll scan.pdf"  # PDF scans need a page number

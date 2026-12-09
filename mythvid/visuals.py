@@ -119,9 +119,14 @@ class ShotRenderer:
         bg.paste(fg, ((cw - fg.width) // 2, int(chh * 0.42) - fg.height // 2))
         return bg
 
-    def frame(self, p: float) -> np.ndarray:
+    def frame(self, p: float, zoom: float = 1.0) -> np.ndarray:
+        """The shot at progress p (0–1); zoom > 1 tightens the framing about its centre (a punch-in)."""
         e = _ease(min(max(p, 0.0), 1.0))
         x, y, w, h = (a + (b - a) * e for a, b in zip(self.r0, self.r1))
+        if zoom != 1.0:
+            cx, cy = x + w / 2, y + h / 2
+            w, h = w / zoom, h / zoom
+            x, y = cx - w / 2, cy - h / 2
         sx, sy = w / W, h / H
         m = np.array([[sx, 0, x + 0.5 * sx - 0.5], [0, sy, y + 0.5 * sy - 0.5]], dtype=np.float64)
         return cv2.warpAffine(self.canvas, m, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
@@ -136,3 +141,85 @@ def vignette(strength: float = 0.30) -> np.ndarray:
     v = 1.0 - strength * np.clip(r - 0.35, 0, None) ** 1.6
     v = np.clip(v, 0, 1)
     return np.repeat((v * 255).astype(np.uint8)[:, :, None], 3, axis=2)
+
+
+# --------------------------------------------------------------------------- effects
+
+PUNCH_ZOOM = 0.10  # a punch-in tightens the framing by 10%...
+PUNCH_TIME = 0.22  # ...over this many seconds, then holds
+PUNCH_FLASH = 0.10  # and the frame brightens by up to 10%, fading in a quarter of a second
+
+
+def punch_zoom(t: float, pt: float | None) -> float:
+    """Extra zoom for a punch-in at time pt (ease-out, then hold)."""
+    if pt is None or t < pt:
+        return 1.0
+    x = min(1.0, (t - pt) / PUNCH_TIME)
+    return 1.0 + PUNCH_ZOOM * (1 - (1 - x) ** 3)
+
+
+def punch_flash(t: float, pt: float | None) -> float:
+    if pt is None or t < pt:
+        return 1.0
+    return 1.0 + PUNCH_FLASH * float(np.exp(-(t - pt) / 0.09))
+
+
+def flicker_gain(t: float, amount: float = 0.07) -> float:
+    """Firelight: a slow, irregular swell in brightness (a few overlapping sines, so it never visibly repeats)."""
+    w = (0.5 * np.sin(2 * np.pi * 0.9 * t) + 0.3 * np.sin(2 * np.pi * 2.3 * t + 1.1)
+         + 0.2 * np.sin(2 * np.pi * 5.7 * t + 2.3))
+    return 1.0 + amount * float(w)
+
+
+def brighten(img: np.ndarray, gain: float) -> np.ndarray:
+    return img if abs(gain - 1.0) < 1e-3 else cv2.convertScaleAbs(img, alpha=gain)
+
+
+class Snow:
+    """Falling snow in three depths (far, mid, near) that drift and sway at different speeds: parallax.
+
+    Each depth is one seamless W x H tile of soft flakes, drawn once; a frame just slides a window over it."""
+
+    LAYERS = (  # count, radius range (px), opacity range, fall speed (px/s), sway (px), blur sigma
+        (420, (1.1, 2.1), (0.35, 0.60), 70.0, 12.0, 0.6),
+        (150, (2.4, 3.8), (0.55, 0.85), 135.0, 22.0, 1.0),
+        (26, (6.0, 10.0), (0.40, 0.60), 270.0, 40.0, 3.5),
+    )
+
+    def __init__(self, seed: int = 7):
+        rng = np.random.default_rng(seed)
+        self.tiles, self.motion = [], []
+        for n, (r0, r1), (a0, a1), speed, sway, blur in self.LAYERS:
+            tile = np.zeros((H, W), np.float32)
+            for _ in range(n):
+                x, y = rng.uniform(0, W), rng.uniform(0, H)
+                r, a = rng.uniform(r0, r1), rng.uniform(a0, a1)
+                for dx in (-W, 0, W):  # draw across the edges so the tile wraps seamlessly
+                    for dy in (-H, 0, H):
+                        cx, cy = x + dx, y + dy
+                        if -2 * r1 < cx < W + 2 * r1 and -2 * r1 < cy < H + 2 * r1:
+                            cv2.circle(tile, (int(round(cx * 4)), int(round(cy * 4))), int(round(r * 4)), a,
+                                       -1, cv2.LINE_AA, shift=2)
+            tile = cv2.GaussianBlur(tile, (0, 0), blur, borderType=cv2.BORDER_REFLECT)
+            tile = np.clip(tile * 255, 0, 255).astype(np.uint8)
+            self.tiles.append(np.tile(tile, (2, 2)))  # 2H x 2W: any H x W window is one slice
+            self.motion.append((speed, sway, rng.uniform(5.0, 8.0), rng.uniform(0, 2 * np.pi), rng.uniform(-14, 14)))
+
+    def alpha(self, t: float) -> np.ndarray:
+        inv = None
+        for tex, (speed, sway, period, phase, drift) in zip(self.tiles, self.motion):
+            dy = (speed * t) % H
+            dx = (sway * np.sin(2 * np.pi * t / period + phase) + drift * t) % W
+            y0, x0 = int((H - dy) % H), int((W - dx) % W)
+            a = 255 - tex[y0 : y0 + H, x0 : x0 + W].astype(np.uint16)
+            inv = a if inv is None else inv * a // 255
+        return 255 - inv  # uint16, 0–255
+
+    def apply(self, img: np.ndarray, t: float, strength: float = 1.0) -> np.ndarray:
+        if strength <= 0.01:
+            return img
+        a = self.alpha(t)
+        if strength < 0.99:
+            a = (a * strength).astype(np.uint16)
+        x = img.astype(np.uint16)
+        return (x + (255 - x) * a[:, :, None] // 255).astype(np.uint8)

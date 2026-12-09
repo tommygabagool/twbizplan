@@ -1,0 +1,93 @@
+The Nisse — Never forget his Christmas porridge
+Episode: nisse    Credits generated 2026-12-09 by make_video.py
+
+STORY SOURCES (narration is presented as legend; see script.md for which source backs each beat)
+- Benjamin Thorpe, Northern Mythology II: Scandinavian Popular Traditions and Superstitions (London: Edward Lumley, 1851), "The Nisse or Niss", Norwegian traditions pp. 16–17 and Danish traditions pp. 158–160. Scan: https://commons.wikimedia.org/wiki/File:Northern_mythology,_comprising_the_principal_popular_traditions_and_superstitions_of_Scandinavia,_north_Germany,_and_the_Netherlands_(IA_bub_gb_BGIAAAAAMAAJ).pdf
+- Thomas Keightley, The Fairy Mythology (new ed., London: George Bell, 1892), "Nisses", pp. 139–141. Scan: https://commons.wikimedia.org/wiki/File:The_Fairy_Mythology_(new_ed.,_Bell,_1892)_(IA_fairymythologyil00keigiala).pdf
+
+IMAGES (public domain or CC0 only; verified against Wikimedia Commons license metadata)
+01  00:00.0–00:04.3  Two nisser looking through the window at a young woman setting the table.
+    Artist/date: Hans Christian Ley; between 1846 and 1875
+    File page:   https://commons.wikimedia.org/wiki/File:Hans_Christian_Ley_-_To_nisser_kigger_ind_ad_vinduet_til_en_ung_pige,_der_d%C3%A6kker_bord.png
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Hans_Christian_Ley_-_To_nisser_kigger_ind_ad_vinduet_til_en_ung_pige%2C_der_d%C3%A6kker_bord.png&w=1672
+    License:     Public domain
+    Used for:    Hook: two nisser watch a girl through the window. Hans Christian Ley (Danish, 1828–1875)
+02  00:04.3–00:09.6  Moonlit landscape with dancing nisser.
+    Artist/date: Hans Christian Ley; between 1846 and 1875
+    File page:   https://commons.wikimedia.org/wiki/File:Hans_Christian_Ley_-_M%C3%A5neskinslandskab_med_dansende_nisser.png
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Hans_Christian_Ley_-_M%C3%A5neskinslandskab_med_dansende_nisser.png&w=1151
+    License:     Public domain
+    Used for:    Danced to death: Hans Christian Ley, Moonlit Landscape with Dancing Nisser
+03  00:09.6–00:15.1  Julemotiv tegnet av Jenny Nystrøm (24207693358)
+    Artist/date: Jenny Nyström / Adam Cuerden; circa 1899
+    File page:   https://commons.wikimedia.org/wiki/File:Julemotiv_tegnet_av_Jenny_Nystr%C3%B8m_(24207693358).jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Julemotiv_tegnet_av_Jenny_Nystr%C3%B8m_%2824207693358%29.jpg/1920px-Julemotiv_tegnet_av_Jenny_Nystr%C3%B8m_%2824207693358%29.jpg
+    License:     Public domain
+    Used for:    Grey coats, red caps: nisser at work in the barn by lantern light. Jenny Nyström, Christmas card (about 1899)
+04  00:15.1–00:19.5  Swedish: Då och då tog tomten tag i tyglarna
+    Artist/date: John Bauer; n.d.
+    File page:   https://commons.wikimedia.org/wiki/File:John_Bauer-D%C3%A5_och_d%C3%A5_tog_tomten_tag_i_tyglarna.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=John_Bauer-D%C3%A5_och_d%C3%A5_tog_tomten_tag_i_tyglarna.jpg&w=2007
+    License:     Public domain
+    Used for:    He tended the horses: John Bauer, 'Now and then the tomte took hold of the reins'
+05  00:19.5–00:25.3  Jenny Nyström - Grötstunden
+    Artist/date: Jenny Nyström; before 1947
+    File page:   https://commons.wikimedia.org/wiki/File:Jenny_Nystr%C3%B6m_-_Gr%C3%B6tstunden.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Jenny_Nystr%C3%B6m_-_Gr%C3%B6tstunden.jpg/1920px-Jenny_Nystr%C3%B6m_-_Gr%C3%B6tstunden.jpg
+    License:     Public domain
+    Used for:    His price, a bowl of porridge: Jenny Nyström, Grötstunden (Porridge Time)
+06  00:25.3–00:30.8  Nye Eventyr og Historier II s 249 - Nissen og Madamen
+    Artist/date: Lorenz Frølich; 1871
+    File page:   https://commons.wikimedia.org/wiki/File:Nye_Eventyr_og_Historier_II_s_249_-_Nissen_og_Madamen.png
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Nye_Eventyr_og_Historier_II_s_249_-_Nissen_og_Madamen.png&w=1963
+    License:     Public domain
+    Used for:    The nisse at the pot by the fire: Lorenz Frølich's illustration to H. C. Andersen's 'The Pixy and the Gardener's Wife' (1871)
+07  00:30.8–00:35.2  Danish: Italiensk kostald Italiensk kostald
+    Artist/date: Niels Skovgaard; 1909
+    File page:   https://commons.wikimedia.org/wiki/File:Niels_Skovgaard,_Italiensk_kostald,_1909,_KMS3001,_Statens_Museum_for_Kunst.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Niels_Skovgaard%2C_Italiensk_kostald%2C_1909%2C_KMS3001%2C_Statens_Museum_for_Kunst.jpg/3840px-Niels_Skovgaard%2C_Italiensk_kostald%2C_1909%2C_KMS3001%2C_Statens_Museum_for_Kunst.jpg
+    License:     Public domain
+    Used for:    The cowshed at night: Niels Skovgaard, Italian Cowshed (1909), Statens Museum for Kunst
+08  00:35.2–00:40.6  Vilhelm Pedersen, Nissen 2, ubt
+    Artist/date: Vilhelm Pedersen; n.d.
+    File page:   https://commons.wikimedia.org/wiki/File:Vilhelm_Pedersen,_Nissen_2,_ubt.jpeg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Vilhelm_Pedersen%2C_Nissen_2%2C_ubt.jpeg&w=1203
+    License:     Public domain
+    Used for:    He crept back: Vilhelm Pedersen's nisse, illustration to H. C. Andersen
+09  00:40.6–00:44.9  Dutch: Een Hollands ontbijt A Dutch breakfast
+    Artist/date: Floris van Schooten; 17 th century
+    File page:   https://commons.wikimedia.org/wiki/File:Floris_van_Schooten_-_Een_Hollands_ontbijt_(KMSKA).jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Floris_van_Schooten_-_Een_Hollands_ontbijt_%28KMSKA%29.jpg&w=6705
+    License:     Public domain
+    Used for:    The butter: Floris van Schooten, A Dutch Breakfast (17th century), KMSKA Antwerp
+10  00:44.9–00:50.8  Money chest LMST LG5
+    Artist/date: Marie-Lan Taÿ Pamart; 2026-08-25
+    File page:   https://commons.wikimedia.org/wiki/File:Money_chest_LMST_LG5.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Money_chest_LMST_LG5.jpg/3840px-Money_chest_LMST_LG5.jpg
+    License:     Public domain
+    Used for:    A chest full of money: an old iron-mounted money chest (museum photo by Marie-Lan Taÿ Pamart, released to the public domain)
+11  00:50.8–00:56.1  Road in the Village of Baldersbrønde (Winter Day)
+    Artist/date: Laurits Andersen Ring; 1912
+    File page:   https://commons.wikimedia.org/wiki/File:L.A._Ring,_Road_in_the_Village_of_Baldersbr%C3%B8nde_(Winter_Day),_1912,_NG6658,_National_Gallery.png
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/L.A._Ring%2C_Road_in_the_Village_of_Baldersbr%C3%B8nde_%28Winter_Day%29%2C_1912%2C_NG6658%2C_National_Gallery.png/1920px-L.A._Ring%2C_Road_in_the_Village_of_Baldersbr%C3%B8nde_%28Winter_Day%29%2C_1912%2C_NG6658%2C_National_Gallery.png
+    License:     Public domain
+    Used for:    Morning in a Danish village: L. A. Ring, Road in the Village of Baldersbrønde (Winter Day), 1912, National Gallery
+12  00:56.1–01:00.1  Two nisser looking through the window at a young woman setting the table.
+    Artist/date: Hans Christian Ley; between 1846 and 1875
+    File page:   https://commons.wikimedia.org/wiki/File:Hans_Christian_Ley_-_To_nisser_kigger_ind_ad_vinduet_til_en_ung_pige,_der_d%C3%A6kker_bord.png
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Hans_Christian_Ley_-_To_nisser_kigger_ind_ad_vinduet_til_en_ung_pige%2C_der_d%C3%A6kker_bord.png&w=1672
+    License:     Public domain
+    Used for:    Back to the window: Hans Christian Ley, Two Nisser Look in at a Young Girl Setting the Table
+
+VOICE
+- Narration: ElevenLabs eleven_multilingual_v2, voice george (JBFqnCBsd6RMkjVDRZzb), speed 0.905.
+
+AUDIO
+- Voice treatment: warm EQ + gentle compression, de-essed (up to 12 dB), faint room reverb (14%).
+- Ambient bed: synthesized 'wind' bed with 1 bowl strike(s). No music or third-party recordings.
+
+FONTS
+- Inter (SIL Open Font License 1.1); Cinzel (SIL Open Font License 1.1).
+
+TOOLS
+- Word timings: faster-whisper (MIT). Video: MoviePy (MIT) + FFmpeg.
