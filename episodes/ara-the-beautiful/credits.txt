@@ -1,0 +1,101 @@
+Ara the Beautiful — An Armenian legend from the age of Assyria
+Episode: ara-the-beautiful    Credits generated 2026-12-09 by make_video.py
+
+STORY SOURCES (narration is presented as legend; see script.md for which source backs each beat)
+- Moses of Khorene, "Ara and Semiramis" (History of Armenia I.15), in Zabelle C. Boyajian, Armenian Legends and Poems (London: J. M. Dent, 1916), pp. 23–24. Scan: https://commons.wikimedia.org/wiki/File:Boyajian_-_Armenian_legends_and_poems.djvu
+- Moses Khorenatsʻi, History of the Armenians, trans. Robert W. Thomson (Cambridge, Mass.: Harvard University Press, 1978), I.15, pp. 96–98.
+- Wikipedia, "Ara the Handsome" (the arlez; the village of Lezk near Van). https://en.wikipedia.org/wiki/Ara_the_Handsome
+- Wikipedia, "Aralez (mythology)". https://en.wikipedia.org/wiki/Aralez_(mythology)
+
+IMAGES (public domain or CC0 only; verified against Wikimedia Commons license metadata)
+01  00:00.0–00:05.7  A Babilonia (Semiramide)
+    Artist/date: Cesare Saccaggi; circa 1905
+    File page:   https://commons.wikimedia.org/wiki/File:Great_Semiramis,_Queen_of_Assyria_-_Cesare_Saccaggi.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Great_Semiramis%2C_Queen_of_Assyria_-_Cesare_Saccaggi.jpg&w=1041
+    License:     Public domain
+    Used for:    Hook: the queen. Cesare Saccaggi, Great Semiramis, Queen of Assyria (about 1905)
+02  00:05.7–00:10.7  Valley of Mount Ararat by Ivan Aivazovsky (1882)
+    Artist/date: Ivan Aivazovsky; 22 February 2014, 20:55:29
+    File page:   https://commons.wikimedia.org/wiki/File:Valley_of_Mount_Ararat_by_Ivan_Aivazovsky_(1882).jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/5/5b/Valley_of_Mount_Ararat_by_Ivan_Aivazovsky_%281882%29.jpg
+    License:     Public domain
+    Used for:    Armenia: Ivan Aivazovsky, Valley of Mount Ararat (1882)
+03  00:10.7–00:15.3  Semiramis Receiving Word of the Revolt of Babylon.
+    Artist/date: Guercino; 1624
+    File page:   https://commons.wikimedia.org/wiki/File:Giovanni_Francesco_Barbieri,_Semiramis_Receiving_Word_of_the_Revolt_of_Babylon_(1624).jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/0/09/Giovanni_Francesco_Barbieri%2C_Semiramis_Receiving_Word_of_the_Revolt_of_Babylon_%281624%29.jpg
+    License:     Public domain
+    Used for:    Shamiram hears the news (Guercino, Semiramis Receiving Word of the Revolt of Babylon, 1624)
+04  00:15.3–00:20.5  The Monuments of Nineveh, Vol 2 - Plate 1 - The Palaces of Nimroud Restored
+    Artist/date: Austen Henry Layard; 1853
+    File page:   https://commons.wikimedia.org/wiki/File:Artist%E2%80%99s_impression_of_Assyrian_palaces_from_The_Monuments_of_Nineveh_by_Sir_Austen_Henry_Layard,_1853.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Artist%E2%80%99s_impression_of_Assyrian_palaces_from_The_Monuments_of_Nineveh_by_Sir_Austen_Henry_Layard%2C_1853.jpg&w=1959
+    License:     Public domain
+    Used for:    Rule my empire: Assyrian palaces as imagined in Layard's Monuments of Nineveh (1853)
+05  00:20.5–00:25.8  Sémiramis
+    Artist/date: Claude Vignon / Gilles Rousselet / Abraham Bosse / Pierre Mariette I; circa 1639
+    File page:   https://commons.wikimedia.org/wiki/File:S%C3%A9miramis_MET_DP818809.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/S%C3%A9miramis_MET_DP818809.jpg/1920px-S%C3%A9miramis_MET_DP818809.jpg
+    License:     CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+    Used for:    Shamiram goes to war: Sémiramis, print after Claude Vignon, about 1639 (the Met, CC0)
+06  00:25.8–00:30.5  Semiramis on the Lion Hunt
+    Artist/date: Gerard de Lairesse; n.d.
+    File page:   https://commons.wikimedia.org/wiki/File:Gerard_de_Lairesse,_Semiramis_on_the_Lion_Hunt,_NGA_56524.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Gerard_de_Lairesse%2C_Semiramis_on_the_Lion_Hunt%2C_NGA_56524.jpg/3840px-Gerard_de_Lairesse%2C_Semiramis_on_the_Lion_Hunt%2C_NGA_56524.jpg
+    License:     CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+    Used for:    Bodies on the field (Gerard de Lairesse, Semiramis on the Lion Hunt, National Gallery of Art, CC0)
+07  00:30.5–00:34.6  Ara and Semiramis Boyajian
+    Artist/date: Zabelle C. Boyajian; 1916
+    File page:   https://commons.wikimedia.org/wiki/File:Ara_and_Semiramis_Boyajian.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Ara_and_Semiramis_Boyajian.jpg&w=719
+    License:     Public domain
+    Used for:    Ara on his bier in her castle, Shamiram above him (Zabelle C. Boyajian, Armenian Legends and Poems, 1916)
+08  00:34.6–00:38.9  Chaos Monster and Sun God
+    Artist/date: editor Austen Henry Layard , drawing by L. Gruner; 1853
+    File page:   https://commons.wikimedia.org/wiki/File:Chaos_Monster_and_Sun_God.png
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Chaos_Monster_and_Sun_God.png&w=2011
+    License:     Public domain
+    Used for:    From a winged god to a winged beast (Nimrud relief, drawn by L. Gruner for Layard's Monuments of Nineveh, 1853)
+09  00:38.9–00:43.7  Requiescat
+    Artist/date: Briton Rivière; 1888
+    File page:   https://commons.wikimedia.org/wiki/File:Briton_Rivi%C3%A8re_-_Requiescat_-_Google_Art_Project.jpg
+    Image URL:   https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Briton_Rivi%C3%A8re_-_Requiescat_-_Google_Art_Project.jpg/3840px-Briton_Rivi%C3%A8re_-_Requiescat_-_Google_Art_Project.jpg
+    License:     Public domain
+    Used for:    A dog keeps watch over its dead master (Briton Rivière, Requiescat, 1888)
+10  00:43.7–00:48.0  Semiramis, haar zoon en geest van overleden man in crypte, RP-P-1911-258
+    Artist/date: Rijksmuseum; in of voor 1845
+    File page:   https://commons.wikimedia.org/wiki/File:Semiramis,_haar_zoon_en_geest_van_overleden_man_in_crypte,_RP-P-1911-258.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Semiramis%2C_haar_zoon_en_geest_van_overleden_man_in_crypte%2C_RP-P-1911-258.jpg&w=4823
+    License:     CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+    Used for:    The pit: a crypt with a ghost, stage design for Sémiramis, act 4, Amsterdam, before 1845 (Rijksmuseum, CC0)
+11  00:48.0–00:52.6  Artist’s impression of a hall in an Assyrian palace from The Monuments of Nineveh by Sir Austen Henry Layard, 1853
+    Artist/date: Sir Austen Henry Layard, 1853; 1853-01-01
+    File page:   https://commons.wikimedia.org/wiki/File:Artist%E2%80%99s_impression_of_a_hall_in_an_Assyrian_palace_from_The_Monuments_of_Nineveh_by_Sir_Austen_Henry_Layard,_1853.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Artist%E2%80%99s_impression_of_a_hall_in_an_Assyrian_palace_from_The_Monuments_of_Nineveh_by_Sir_Austen_Henry_Layard%2C_1853.jpg&w=1959
+    License:     Public domain
+    Used for:    Her court celebrates: an Assyrian palace hall as imagined in Layard's Monuments of Nineveh (1853)
+12  00:52.6–00:56.8  Վանի ամրոց - Van Fortress, 1916
+    Artist/date: Aram Vruyr; 1916
+    File page:   https://commons.wikimedia.org/wiki/File:%D5%8E%D5%A1%D5%B6%D5%AB_%D5%A1%D5%B4%D6%80%D5%B8%D6%81_-_Van_Fortress,_1916.jpg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=%D5%8E%D5%A1%D5%B6%D5%AB_%D5%A1%D5%B4%D6%80%D5%B8%D6%81_-_Van_Fortress%2C_1916.jpg&w=847
+    License:     Public domain
+    Used for:    Van Fortress, photographed by Aram Vruyr in 1916
+13  00:56.8–01:00.8  Semiramis and dead Ara the Beautiful
+    Artist/date: Vardges Sureniants; 1899; 19th-20th century
+    File page:   https://commons.wikimedia.org/wiki/File:Shamiram_ara.jpeg
+    Image URL:   https://commons.wikimedia.org/w/thumb.php?f=Shamiram_ara.jpeg&w=459
+    License:     Public domain
+    Used for:    Ending: pushing in on Ara's body (Vardges Sureniants, Shamiram at the body of Ara, 1899, National Gallery of Armenia)
+
+VOICE
+- Narration: ElevenLabs eleven_multilingual_v2, voice george (JBFqnCBsd6RMkjVDRZzb), speed 1.0.
+
+AUDIO
+- Voice treatment: warm EQ + gentle compression, de-essed (up to 12 dB), faint room reverb (14%).
+- Ambient bed: synthesized 'drone' bed with 1 bowl strike(s). No music or third-party recordings.
+
+FONTS
+- Inter (SIL Open Font License 1.1); Cinzel (SIL Open Font License 1.1).
+
+TOOLS
+- Word timings: faster-whisper (MIT). Video: MoviePy (MIT) + FFmpeg.

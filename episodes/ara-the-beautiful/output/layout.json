@@ -1,0 +1,1141 @@
+{
+ "duration": 60.84,
+ "shots": [
+  {
+   "index": 1,
+   "start": 0.0,
+   "end": 5.74,
+   "desired": 0.0,
+   "image": "File:Great Semiramis, Queen of Assyria - Cesare Saccaggi.jpg"
+  },
+  {
+   "index": 2,
+   "start": 5.74,
+   "end": 10.72,
+   "desired": 5.86,
+   "image": "File:Valley of Mount Ararat by Ivan Aivazovsky (1882).jpg"
+  },
+  {
+   "index": 3,
+   "start": 10.72,
+   "end": 15.321,
+   "desired": 10.62,
+   "image": "File:Giovanni Francesco Barbieri, Semiramis Receiving Word of the Revolt of Babylon (1624).jpg"
+  },
+  {
+   "index": 4,
+   "start": 15.321,
+   "end": 20.5,
+   "desired": 15.441,
+   "image": "File:Artist\u2019s impression of Assyrian palaces from The Monuments of Nineveh by Sir Austen Henry Layard, 1853.jpg"
+  },
+  {
+   "index": 5,
+   "start": 20.5,
+   "end": 25.76,
+   "desired": 20.62,
+   "image": "File:S\u00e9miramis MET DP818809.jpg"
+  },
+  {
+   "index": 6,
+   "start": 25.76,
+   "end": 30.5,
+   "desired": 25.88,
+   "image": "File:Gerard de Lairesse, Semiramis on the Lion Hunt, NGA 56524.jpg"
+  },
+  {
+   "index": 7,
+   "start": 30.5,
+   "end": 34.58,
+   "desired": 30.5,
+   "image": "File:Ara and Semiramis Boyajian.jpg"
+  },
+  {
+   "index": 8,
+   "start": 34.58,
+   "end": 38.88,
+   "desired": 34.7,
+   "image": "File:Chaos Monster and Sun God.png"
+  },
+  {
+   "index": 9,
+   "start": 38.88,
+   "end": 43.7,
+   "desired": 39.0,
+   "image": "File:Briton Rivi\u00e8re - Requiescat - Google Art Project.jpg"
+  },
+  {
+   "index": 10,
+   "start": 43.7,
+   "end": 48.0,
+   "desired": 43.82,
+   "image": "File:Semiramis, haar zoon en geest van overleden man in crypte, RP-P-1911-258.jpg"
+  },
+  {
+   "index": 11,
+   "start": 48.0,
+   "end": 52.65,
+   "desired": 48.0,
+   "image": "File:Artist\u2019s impression of a hall in an Assyrian palace from The Monuments of Nineveh by Sir Austen Henry Layard, 1853.jpg"
+  },
+  {
+   "index": 12,
+   "start": 52.65,
+   "end": 56.84,
+   "desired": 52.9,
+   "image": "File:\u054e\u0561\u0576\u056b \u0561\u0574\u0580\u0578\u0581 - Van Fortress, 1916.jpg"
+  },
+  {
+   "index": 13,
+   "start": 56.84,
+   "end": 60.84,
+   "desired": 55.26,
+   "image": "File:Shamiram ara.jpeg"
+  }
+ ],
+ "captions": [
+  {
+   "text": "He turned down",
+   "start": 0.01,
+   "end": 0.61,
+   "box": [
+    287,
+    1084,
+    794,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "a queen.",
+   "start": 0.61,
+   "end": 1.57,
+   "box": [
+    323,
+    1139,
+    751,
+    1236
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "So she invaded,",
+   "start": 1.57,
+   "end": 2.67,
+   "box": [
+    320,
+    1084,
+    754,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "and when",
+   "start": 2.67,
+   "end": 2.97,
+   "box": [
+    289,
+    1139,
+    791,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "he died,",
+   "start": 2.91,
+   "end": 3.59,
+   "box": [
+    350,
+    1139,
+    725,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "she wouldn't let",
+   "start": 3.59,
+   "end": 4.09,
+   "box": [
+    204,
+    1084,
+    877,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "him stay dead.",
+   "start": 4.09,
+   "end": 5.22,
+   "box": [
+    320,
+    1084,
+    759,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Ara of Armenia",
+   "start": 5.81,
+   "end": 6.47,
+   "box": [
+    323,
+    1084,
+    758,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "was so handsome",
+   "start": 6.47,
+   "end": 7.73,
+   "box": [
+    274,
+    1084,
+    806,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "they called him",
+   "start": 7.73,
+   "end": 8.29,
+   "box": [
+    269,
+    1084,
+    811,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "the Beautiful.",
+   "start": 8.29,
+   "end": 9.08,
+   "box": [
+    276,
+    1084,
+    799,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "Shamiram, queen",
+   "start": 9.89,
+   "end": 10.67,
+   "box": [
+    265,
+    1084,
+    809,
+    1290
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "of Assyria,",
+   "start": 10.67,
+   "end": 11.53,
+   "box": [
+    252,
+    1139,
+    822,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "had only heard",
+   "start": 11.53,
+   "end": 12.11,
+   "box": [
+    309,
+    1084,
+    771,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "of him.",
+   "start": 12.11,
+   "end": 12.99,
+   "box": [
+    363,
+    1139,
+    712,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "She wanted",
+   "start": 12.99,
+   "end": 13.35,
+   "box": [
+    242,
+    1139,
+    838,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "him anyway.",
+   "start": 13.35,
+   "end": 14.24,
+   "box": [
+    221,
+    1139,
+    853,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Marry me,",
+   "start": 15.391,
+   "end": 16.09,
+   "box": [
+    277,
+    1139,
+    797,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "she begged,",
+   "start": 16.09,
+   "end": 16.85,
+   "box": [
+    247,
+    1139,
+    827,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and rule",
+   "start": 16.85,
+   "end": 17.25,
+   "box": [
+    316,
+    1139,
+    764,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "my empire.",
+   "start": 17.25,
+   "end": 18.31,
+   "box": [
+    272,
+    1139,
+    803,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Again and again,",
+   "start": 18.31,
+   "end": 19.21,
+   "box": [
+    284,
+    1084,
+    796,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "he refused.",
+   "start": 19.21,
+   "end": 20.04,
+   "box": [
+    256,
+    1139,
+    819,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Her armies marched",
+   "start": 20.57,
+   "end": 21.47,
+   "box": [
+    267,
+    1084,
+    813,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "in with",
+   "start": 21.47,
+   "end": 21.95,
+   "box": [
+    357,
+    1139,
+    723,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "one order:",
+   "start": 21.95,
+   "end": 22.89,
+   "box": [
+    269,
+    1139,
+    807,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "take him alive.",
+   "start": 22.89,
+   "end": 23.8,
+   "box": [
+    319,
+    1084,
+    760,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "They failed.",
+   "start": 24.402,
+   "end": 25.18,
+   "box": [
+    240,
+    1139,
+    834,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Ara fell,",
+   "start": 25.83,
+   "end": 26.63,
+   "box": [
+    311,
+    1139,
+    763,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and she had",
+   "start": 26.63,
+   "end": 27.03,
+   "box": [
+    235,
+    1139,
+    846,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "the dead searched",
+   "start": 27.03,
+   "end": 27.79,
+   "box": [
+    294,
+    1084,
+    787,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "until they",
+   "start": 27.79,
+   "end": 28.33,
+   "box": [
+    274,
+    1139,
+    807,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "found him.",
+   "start": 28.33,
+   "end": 29.1,
+   "box": [
+    270,
+    1139,
+    805,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "She laid",
+   "start": 29.591,
+   "end": 29.95,
+   "box": [
+    335,
+    1139,
+    746,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "him high",
+   "start": 29.95,
+   "end": 30.45,
+   "box": [
+    329,
+    1139,
+    751,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "in her castle",
+   "start": 30.45,
+   "end": 31.05,
+   "box": [
+    213,
+    1139,
+    867,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and said:",
+   "start": 31.05,
+   "end": 31.78,
+   "box": [
+    305,
+    1139,
+    769,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "I've commanded",
+   "start": 32.31,
+   "end": 32.87,
+   "box": [
+    232,
+    1084,
+    849,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "the gods",
+   "start": 32.87,
+   "end": 33.25,
+   "box": [
+    310,
+    1139,
+    769,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "to lick",
+   "start": 33.25,
+   "end": 33.65,
+   "box": [
+    359,
+    1139,
+    718,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "his wounds.",
+   "start": 33.65,
+   "end": 34.65,
+   "box": [
+    235,
+    1139,
+    839,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "He shall live.",
+   "start": 34.65,
+   "end": 35.62,
+   "box": [
+    203,
+    1139,
+    872,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Armenians called such",
+   "start": 36.27,
+   "end": 37.17,
+   "box": [
+    232,
+    1084,
+    849,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "spirits Aralez:",
+   "start": 37.17,
+   "end": 38.4,
+   "box": [
+    339,
+    1084,
+    736,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "dogs that lick",
+   "start": 38.95,
+   "end": 39.67,
+   "box": [
+    301,
+    1084,
+    778,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "dead heroes back",
+   "start": 39.67,
+   "end": 40.67,
+   "box": [
+    228,
+    1084,
+    852,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "to life.",
+   "start": 40.67,
+   "end": 41.38,
+   "box": [
+    357,
+    1139,
+    717,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Instead, he began",
+   "start": 41.915,
+   "end": 42.69,
+   "box": [
+    313,
+    1084,
+    767,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "to rot.",
+   "start": 42.69,
+   "end": 43.36,
+   "box": [
+    356,
+    1139,
+    717,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "So she",
+   "start": 43.77,
+   "end": 44.15,
+   "box": [
+    374,
+    1139,
+    706,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "threw him",
+   "start": 44.15,
+   "end": 44.51,
+   "box": [
+    275,
+    1139,
+    803,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "in a pit,",
+   "start": 44.51,
+   "end": 45.27,
+   "box": [
+    350,
+    1139,
+    724,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "dressed a lover",
+   "start": 45.27,
+   "end": 45.85,
+   "box": [
+    332,
+    1084,
+    749,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "as Ara,",
+   "start": 45.85,
+   "end": 46.65,
+   "box": [
+    349,
+    1139,
+    726,
+    1248
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "and announced:",
+   "start": 46.65,
+   "end": 47.49,
+   "box": [
+    232,
+    1084,
+    843,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "the gods licked",
+   "start": 47.49,
+   "end": 48.25,
+   "box": [
+    310,
+    1084,
+    769,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "him back",
+   "start": 48.25,
+   "end": 48.59,
+   "box": [
+    313,
+    1139,
+    766,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "to life.",
+   "start": 48.59,
+   "end": 49.3,
+   "box": [
+    357,
+    1139,
+    717,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "Armenia believed her,",
+   "start": 49.99,
+   "end": 51.13,
+   "box": [
+    214,
+    1084,
+    861,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "and the",
+   "start": 51.13,
+   "end": 51.43,
+   "box": [
+    337,
+    1139,
+    742,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "war ended.",
+   "start": 51.43,
+   "end": 52.28,
+   "box": [
+    258,
+    1139,
+    817,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  },
+  {
+   "text": "But one village",
+   "start": 52.72,
+   "end": 53.41,
+   "box": [
+    342,
+    1084,
+    738,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "near Van told",
+   "start": 53.41,
+   "end": 54.17,
+   "box": [
+    310,
+    1084,
+    770,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "it differently:",
+   "start": 54.17,
+   "end": 55.21,
+   "box": [
+    232,
+    1084,
+    843,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "the dogs came,",
+   "start": 55.21,
+   "end": 56.41,
+   "box": [
+    310,
+    1084,
+    769,
+    1302
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "and Ara opened",
+   "start": 56.41,
+   "end": 57.15,
+   "box": [
+    329,
+    1084,
+    752,
+    1286
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 2,
+   "safe": true
+  },
+  {
+   "text": "his eyes.",
+   "start": 57.15,
+   "end": 58.26,
+   "box": [
+    320,
+    1139,
+    754,
+    1232
+   ],
+   "font_px": 84,
+   "stroke_px": 9,
+   "lines": 1,
+   "safe": true
+  }
+ ],
+ "titles": [
+  {
+   "box": [
+    65,
+    242,
+    1021,
+    577
+   ],
+   "font_px": 150,
+   "safe": true
+  },
+  {
+   "box": [
+    112,
+    611,
+    971,
+    771
+   ],
+   "font_px": 64,
+   "safe": true
+  }
+ ],
+ "title_seconds": 3.2,
+ "upscale": [
+  1.24,
+  0.56,
+  1.8,
+  1.8,
+  0.81,
+  0.71,
+  0.55,
+  1.4,
+  0.8,
+  1.05,
+  1.78,
+  0.55,
+  2.68
+ ]
+}
