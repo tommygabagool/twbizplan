@@ -4,3 +4,4 @@ __pycache__/
 episodes/*/cache/
 episodes/*/output/check/*.png
 episodes/*/voice_samples/
+*TEMP_MPY_*
