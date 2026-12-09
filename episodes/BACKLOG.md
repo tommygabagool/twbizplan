@@ -6,7 +6,8 @@ One episode a week. Start one with `python make_video.py episodes/<slug> --new`.
 |------|------|--------|
 | 1 | `tsukumogami-ki` | Rendered |
 | 2 | `deacon-of-myrka` | Rendered. It's set on Christmas Eve, so post it before then. |
-| 3+ | `ara-the-beautiful`, `shipwrecked-sailor`, `ina-and-the-eel` | Ideas |
+| 3 | `ara-the-beautiful` | Rendered. Voice: ElevenLabs George. |
+| 4+ | `shipwrecked-sailor`, `ina-and-the-eel` | Ideas |
 
 ## The Deacon of Myrká (Iceland)
 - **Hook:** "On Christmas Eve, her boyfriend rode up to take her to the celebration. She didn't know he was already dead."
@@ -23,8 +24,9 @@ One episode a week. Start one with `python make_video.py episodes/<slug> --new`.
 - **Culture and era:** Armenian legend set in the Assyrian age, recorded by Movses Khorenatsi (traditionally dated to the 5th century CE).
 - **Sources:**
   - Moses Khorenats'i, *History of the Armenians*, trans. Robert W. Thomson (Harvard University Press, 1978), Book I.
+  - Moses of Khorene, "Ara and Semiramis", in Zabelle C. Boyajian, *Armenian Legends and Poems* (London, 1916), pp. 23–24. This is public domain and scanned on Commons as `File:Boyajian - Armenian legends and poems.djvu`. The script follows it.
   - *Encyclopaedia Iranica*, "Ara the Beautiful".
-- **Visuals:** Vardges Sureniants' painting *Shamiram at the Body of Ara*, plus Assyrian reliefs (public domain).
+- **Visuals:** Vardges Sureniants' painting *Shamiram at the Body of Ara* (1899) and Boyajian's 1916 plate of Ara on his bier. Around them: Semiramis paintings and CC0 prints (Saccaggi, Guercino, the Met, the Rijksmuseum, Lairesse), Layard's 1853 Assyrian palaces and Nimrud relief drawings, Aivazovsky's Ararat, Rivière's *Requiescat* for the Aralez, and a 1916 photo of Van.
 
 ## The Shipwrecked Sailor (Middle Kingdom Egypt)
 - **Hook:** "A castaway washes up on an island ruled by a 15-metre golden serpent, the last survivor of a falling star."

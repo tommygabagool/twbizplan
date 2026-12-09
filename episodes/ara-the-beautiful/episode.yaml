@@ -1,0 +1,129 @@
+# Episode: Ara the Beautiful (Ara Geghetsik) and Queen Shamiram, Armenia
+# Render:  python make_video.py episodes/ara-the-beautiful
+# script.md has the sources for each beat.
+
+title: Ara the Beautiful
+title_lines: ["Ara the", "Beautiful"]   # big two-line title card
+subtitle: An Armenian legend from the age of Assyria
+caption: "He turned down a queen. She invaded, and when he died, she ordered her gods to lick him back to life. An Armenian legend."
+hashtags: ["#mythology", "#folklore", "#armenia", "#ancienthistory", "#legend"]
+sources:
+  - 'Moses of Khorene, "Ara and Semiramis" (History of Armenia I.15), in Zabelle C. Boyajian, Armenian Legends and Poems (London: J. M. Dent, 1916), pp. 23–24. Scan: https://commons.wikimedia.org/wiki/File:Boyajian_-_Armenian_legends_and_poems.djvu'
+  - 'Moses Khorenatsʻi, History of the Armenians, trans. Robert W. Thomson (Cambridge, Mass.: Harvard University Press, 1978), I.15, pp. 96–98.'
+  - 'Wikipedia, "Ara the Handsome" (the arlez; the village of Lezk near Van). https://en.wikipedia.org/wiki/Ara_the_Handsome'
+  - 'Wikipedia, "Aralez (mythology)". https://en.wikipedia.org/wiki/Aralez_(mythology)'
+
+voice:
+  provider: elevenlabs
+  elevenlabs: {voice: george}   # ElevenLabs' built-in George (free plan)
+  kokoro: {voice: bm_george, lang: en-gb}   # fallback if ElevenLabs is unavailable: set provider: kokoro
+  unit: beat              # read each beat in one go, so the intonation flows across sentences
+  beat_pause: 0.6         # silence between beats (s)
+  fx: warm                # soft low-end lift, tamed harshness, gentle compression
+  reverb: 0.14            # faint room reverb
+  deess: 12               # de-esser: turns the S's down by up to 12 dB
+  say:                    # pronunciation fixes: spoken text only, captions keep the spelling
+    "Van": "Vahn"         # the city on Lake Van, said the Armenian way
+
+timing: {target: 60.0}
+
+ambient:
+  preset: drone           # a low, dark bed
+  volume_db: -27
+  bells: ["opened his eyes"]
+
+script:
+  - text: He turned down a queen. So she invaded, and when he died, she wouldn't let him stay dead.
+    source: Hook; summarises the tale below.
+  - text: Ara of Armenia was so handsome they called him the Beautiful. Shamiram, queen of Assyria, had only heard of him. She wanted him anyway.
+    source: Boyajian (1916) p.23 ("Ara the Beautiful"; Semiramis, "having heard speak for many years of the beauty of Ara, wished to possess him").
+  - text: Marry me, she begged, and rule my empire. Again and again, he refused.
+    source: Boyajian (1916) p.23 (messengers with gifts, "many prayers and promises", asking him to "wed her and reign over all that Ninus had possessed"; "the messengers had been and returned many times and Ara had not consented").
+  - text: "Her armies marched in with one order: take him alive."
+    source: Boyajian (1916) p.23 (she took "all the multitude of her hosts" to Armenia and "commanded her generals to devise some means of saving the life of Ara").
+  - text: They failed. Ara fell, and she had the dead searched until they found him.
+    source: Boyajian (1916) p.23 ("Ara died, being slain by the warriors of Semiramis"; she "sent out to the battlefield to search for the body of her beloved amongst those who had died").
+  - text: "She laid him high in her castle and said: I've commanded the gods to lick his wounds. He shall live."
+    source: Boyajian (1916) pp.23–24 ("she commanded them to place it in an upper chamber in her castle"; "I have commanded the gods to lick his wounds, and he shall live again").
+  - text: "Armenians called such spirits Aralez: dogs that lick dead heroes back to life."
+    source: Wikipedia, "Aralez (mythology)" (winged dog-like spirits that lick dead heroes' wounds to revive them) and "Ara the Handsome" note b (Khorenatsi says only "the gods"; the aralez are named with Ara in the Primary History).
+  - text: "Instead, he began to rot. So she threw him in a pit, dressed a lover as Ara, and announced: the gods licked him back to life."
+    source: Boyajian (1916) p.24 ("when the body began to decay, she commanded them to cast it into a deep pit"; she dressed up "one of her men in secret" and proclaimed "The gods have licked Ara and have brought him back to life again"). Wikipedia, "Ara the Handsome" (Hacikyan 2000; Boettiger 1918) says one of her lovers.
+  - text: "Armenia believed her, and the war ended. But one village near Van told it differently: the dogs came, and Ara opened his eyes."
+    source: Boyajian (1916) p.24 ("having caused this report to be spread over all the land of Armenia and satisfied the people she put an end to the fighting"). Wikipedia, "Ara the Handsome" (Tovma Artsruni, 10th century, says the village of Lezk near Van was held to be the place of Ara's resurrection, its name from lez, "to lick"; the tradition was still told there in the 19th century).
+
+# Shots: 'at' is the narration phrase where the shot starts; cuts land within 4–6 s of each other.
+shots:
+  - image: "File:Great Semiramis, Queen of Assyria - Cesare Saccaggi.jpg"
+    motion: zoom_in
+    focus: [0.5, 0.22]
+    why: "Hook: the queen. Cesare Saccaggi, Great Semiramis, Queen of Assyria (about 1905)"
+  - image: "File:Valley of Mount Ararat by Ivan Aivazovsky (1882).jpg"
+    at: Ara of Armenia
+    fit: contain
+    motion: zoom_in
+    focus: [0.52, 0.45]
+    why: "Armenia: Ivan Aivazovsky, Valley of Mount Ararat (1882)"
+  - image: "File:Giovanni Francesco Barbieri, Semiramis Receiving Word of the Revolt of Babylon (1624).jpg"
+    at: queen of Assyria
+    motion: zoom_in
+    focus: [0.64, 0.34]
+    why: "Shamiram hears the news (Guercino, Semiramis Receiving Word of the Revolt of Babylon, 1624)"
+  - image: "File:Artist’s impression of Assyrian palaces from The Monuments of Nineveh by Sir Austen Henry Layard, 1853.jpg"
+    at: Marry me
+    motion: pan_right
+    focus: [0.5, 0.5]
+    why: "Rule my empire: Assyrian palaces as imagined in Layard's Monuments of Nineveh (1853)"
+  - image: "File:Sémiramis MET DP818809.jpg"
+    at: Her armies marched
+    crop: [0.0, 0.0, 1.0, 0.86]
+    motion: zoom_in
+    focus: [0.5, 0.2]
+    why: "Shamiram goes to war: Sémiramis, print after Claude Vignon, about 1639 (the Met, CC0)"
+  - image: "File:Gerard de Lairesse, Semiramis on the Lion Hunt, NGA 56524.jpg"
+    at: Ara fell
+    motion: pan_left
+    focus: [0.5, 0.6]
+    why: "Bodies on the field (Gerard de Lairesse, Semiramis on the Lion Hunt, National Gallery of Art, CC0)"
+  - image: "File:Ara and Semiramis Boyajian.jpg"
+    at: in her castle
+    fit: contain
+    motion: zoom_in
+    focus: [0.45, 0.45]
+    why: "Ara on his bier in her castle, Shamiram above him (Zabelle C. Boyajian, Armenian Legends and Poems, 1916)"
+  - image: "File:Chaos Monster and Sun God.png"
+    at: He shall live
+    motion: pan_left
+    speed: 2.0
+    focus: [0.5, 0.45]
+    why: "From a winged god to a winged beast (Nimrud relief, drawn by L. Gruner for Layard's Monuments of Nineveh, 1853)"
+  - image: "File:Briton Rivière - Requiescat - Google Art Project.jpg"
+    at: dogs that lick
+    motion: zoom_in
+    focus: [0.74, 0.58]
+    why: "A dog keeps watch over its dead master (Briton Rivière, Requiescat, 1888)"
+  - image: "File:Semiramis, haar zoon en geest van overleden man in crypte, RP-P-1911-258.jpg"
+    at: So she threw him
+    crop: [0.225, 0.236, 0.768, 0.782]
+    motion: zoom_in
+    focus: [0.74, 0.72]
+    why: "The pit: a crypt with a ghost, stage design for Sémiramis, act 4, Amsterdam, before 1845 (Rijksmuseum, CC0)"
+  - image: "File:Artist’s impression of a hall in an Assyrian palace from The Monuments of Nineveh by Sir Austen Henry Layard, 1853.jpg"
+    at: licked him back to life
+    motion: zoom_in
+    focus: [0.5, 0.55]
+    why: "Her court celebrates: an Assyrian palace hall as imagined in Layard's Monuments of Nineveh (1853)"
+  - image: "File:Վանի ամրոց - Van Fortress, 1916.jpg"
+    at: one village near Van
+    fit: contain
+    motion: zoom_in
+    focus: [0.5, 0.5]
+    why: "Van Fortress, photographed by Aram Vruyr in 1916"
+  - image: "File:Shamiram ara.jpeg"
+    at: the dogs came
+    motion: zoom_in
+    speed: 1.5
+    focus: [0.3, 0.74]
+    why: "Ending: pushing in on Ara's body (Vardges Sureniants, Shamiram at the body of Ara, 1899, National Gallery of Armenia)"
+
+thumbnail: {shot: 1, focus: [0.5, 0.24], zoom: 1.1}

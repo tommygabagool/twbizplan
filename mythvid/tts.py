@@ -193,6 +193,7 @@ class ElevenLabsTTS:
 
     name = "elevenlabs"
     uses_context = True
+    metered = True  # charged per character: see synthesize()
 
     def __init__(self, cfg: dict):
         self.key = os.environ.get("ELEVENLABS_API_KEY", "") or "proxy-injected"
@@ -308,8 +309,14 @@ def synthesize(ep: Episode, force: bool = False) -> dict:
     lead = float(tcfg["lead_in"])
     goal_voice = tcfg["target"] - lead - (tail_lo + tail_hi) / 2  # speech + pauses we want
 
-    speed = float(vcfg.get(provider.name, {}).get("speed", 1.0)) if provider.name == "kokoro" else 1.0
-    for attempt in range(4):
+    pcfg = vcfg.get(provider.name)
+    speed = float(pcfg.get("speed", 1.0)) if isinstance(pcfg, dict) else 1.0
+    # A metered provider (charged per character) re-voices the script at most once; small corrections are
+    # made by time-stretching instead, which costs nothing.
+    metered = getattr(provider, "metered", False)
+    tempo = 1.0
+    stretch = False  # time-stretch the speech to the target instead of re-voicing it
+    for attempt in range(2 if metered else 4):
         clips = []
         for i, s in enumerate(sents):
             text = spoken(s["text"], vcfg.get("say"))
@@ -335,8 +342,11 @@ def synthesize(ep: Episode, force: bool = False) -> dict:
         total_lo, total_hi = lead + voice_len + tail_lo, lead + voice_len + tail_hi
         log(f"TTS pass {attempt + 1}: speed {speed:.3f} -> voice {voice_len:.2f}s "
             f"(video {total_lo:.1f}–{total_hi:.1f}s)")
-        fits = total_lo <= tcfg["max"] and total_hi >= tcfg["min"] and abs(voice_len - goal_voice) < 1.5
-        if fits:
+        in_range = total_lo <= tcfg["max"] and total_hi >= tcfg["min"]
+        if in_range and abs(voice_len - goal_voice) < 1.5:
+            break
+        if metered and abs(speech / max(1.0, goal_voice - sum(pauses)) - 1) <= 0.08:
+            stretch = True  # close enough to stretch rather than pay for another pass
             break
         # speech time scales ~1/speed; pauses stay fixed
         new_speed = speed * speech / max(1.0, goal_voice - sum(pauses))
@@ -345,10 +355,13 @@ def synthesize(ep: Episode, force: bool = False) -> dict:
             break
         speed = new_speed
 
-    if lead + speech + sum(pauses) + tail_lo > tcfg["max"] or lead + speech + sum(pauses) + tail_hi < tcfg["min"]:
+    if stretch or lead + speech + sum(pauses) + tail_lo > tcfg["max"] or \
+            lead + speech + sum(pauses) + tail_hi < tcfg["min"]:
         factor = speech / max(1.0, goal_voice - sum(pauses))
-        log(f"Speed limits reached; time-stretching speech by {factor:.3f} with ffmpeg atempo")
+        why = "Fitting without re-voicing" if stretch else "Speed limits reached"
+        log(f"{why}; time-stretching speech by {factor:.3f} with ffmpeg atempo")
         clips = [atempo(c, factor) for c in clips]
+        tempo = factor
 
     # assemble with lead-in and pauses, recording each unit's span
     parts = [np.zeros(int(lead * SR), np.float32)]
@@ -371,6 +384,7 @@ def synthesize(ep: Episode, force: bool = False) -> dict:
         "provider": provider.name,
         "provider_desc": provider.describe(),
         "speed": round(speed, 3),
+        "tempo": round(tempo, 3),  # time-stretch applied after synthesis (1 = none)
         "lead_in": lead,
         "duration": round(len(audio) / SR, 3),
         "unit": vcfg.get("unit", "beat"),
