@@ -66,6 +66,7 @@ Re-running is cheap because every stage is cached. Force a stage with `--redo vo
 | `punch` | Optional. A narration phrase within the shot. As its first word starts, the camera punches in 10% in a fifth of a second, with a brief brighten. Use it on the beat's big word ("No butter.") for emphasis. |
 | `snow` | `true` for falling snow over the shot: three depths that fall and sway at different speeds (parallax). It fades in and out with the shot. |
 | `flicker` | `true` for a firelight flicker (a slow, irregular swell in brightness of about 7%) on lamp- or fire-lit scenes. |
+| `embers` | `true` for glowing sparks rising over the shot, as if from torches just out of frame: three depths that rise, sway and twinkle at different speeds, brightest at the bottom. They glow on dark scenes and stay faint on bright ones, so use them on night and fire-lit shots. |
 
 ## What the build does
 

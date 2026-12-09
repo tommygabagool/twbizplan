@@ -205,13 +205,20 @@ class Snow:
             self.tiles.append(np.tile(tile, (2, 2)))  # 2H x 2W: any H x W window is one slice
             self.motion.append((speed, sway, rng.uniform(5.0, 8.0), rng.uniform(0, 2 * np.pi), rng.uniform(-14, 14)))
 
+    RISE = False  # particles fall (snow); Embers rise
+
+    def _layer(self, k: int, t: float) -> np.ndarray:
+        tex, (speed, sway, period, phase, drift) = self.tiles[k], self.motion[k]
+        dy = (speed * t) % H
+        dx = (sway * np.sin(2 * np.pi * t / period + phase) + drift * t) % W
+        y0 = int(dy % H) if self.RISE else int((H - dy) % H)
+        x0 = int((W - dx) % W)
+        return tex[y0 : y0 + H, x0 : x0 + W]
+
     def alpha(self, t: float) -> np.ndarray:
         inv = None
-        for tex, (speed, sway, period, phase, drift) in zip(self.tiles, self.motion):
-            dy = (speed * t) % H
-            dx = (sway * np.sin(2 * np.pi * t / period + phase) + drift * t) % W
-            y0, x0 = int((H - dy) % H), int((W - dx) % W)
-            a = 255 - tex[y0 : y0 + H, x0 : x0 + W].astype(np.uint16)
+        for k in range(len(self.tiles)):
+            a = 255 - self._layer(k, t).astype(np.uint16)
             inv = a if inv is None else inv * a // 255
         return 255 - inv  # uint16, 0–255
 
@@ -223,3 +230,52 @@ class Snow:
             a = (a * strength).astype(np.uint16)
         x = img.astype(np.uint16)
         return (x + (255 - x) * a[:, :, None] // 255).astype(np.uint8)
+
+
+class Embers(Snow):
+    """Sparks rising from torches below the frame: warm, glowing, twinkling, in three depths (parallax).
+
+    Each spark is a pale-gold core in an orange halo. They are brightest near the bottom of the frame and
+    fade as they rise, so they read as coming off a fire just out of shot. Blended with "screen", so they
+    glow on dark scenes and stay subtle on bright ones."""
+
+    RISE = True
+    LAYERS = (  # count, radius range (px), opacity range, rise speed (px/s), sway (px), blur sigma
+        (70, (1.6, 2.6), (0.75, 1.0), 95.0, 20.0, 0.8),
+        (34, (2.8, 4.2), (0.80, 1.0), 165.0, 34.0, 1.2),
+        (8, (9.0, 14.0), (0.22, 0.34), 250.0, 50.0, 5.0),
+    )
+    CORE = np.array([255, 226, 160], np.float32) / 255.0  # RGB: pale gold
+    HALO = np.array([255, 120, 40], np.float32) / 255.0  # RGB: hot orange
+
+    def __init__(self, seed: int = 13):
+        super().__init__(seed)
+        # a soft halo around every spark: the same tile, blurred wide
+        self.halos = [cv2.GaussianBlur(tex[:H, :W], (0, 0), 7.0, borderType=cv2.BORDER_WRAP) for tex in self.tiles]
+        self.halos = [np.tile(np.clip(h.astype(np.float32) * 3.2, 0, 255).astype(np.uint8), (2, 2)) for h in self.halos]
+        y = np.linspace(0.0, 1.0, H, dtype=np.float32)[:, None]
+        self.fade = (0.12 + 0.88 * y ** 1.3) / 255.0  # dim at the top of the frame, full at the bottom
+        rng = np.random.default_rng(seed + 1)
+        self.twinkle = [(rng.uniform(1.3, 2.6), rng.uniform(0, 2 * np.pi)) for _ in self.LAYERS]
+
+    def _slide(self, tex: np.ndarray, k: int, t: float) -> np.ndarray:
+        speed, sway, period, phase, drift = self.motion[k]
+        y0 = int((speed * t) % H)
+        x0 = int((W - (sway * np.sin(2 * np.pi * t / period + phase) + drift * t) % W) % W)
+        return tex[y0 : y0 + H, x0 : x0 + W]
+
+    def apply(self, img: np.ndarray, t: float, strength: float = 1.0) -> np.ndarray:
+        if strength <= 0.01:
+            return img
+        core = np.zeros((H, W), np.float32)
+        halo = np.zeros((H, W), np.float32)
+        for k, (freq, ph) in enumerate(self.twinkle):
+            pulse = 0.65 + 0.35 * np.sin(2 * np.pi * freq * t + ph)  # each depth pulses at its own rate
+            core += self._slide(self.tiles[k], k, t) * pulse
+            halo += self._slide(self.halos[k], k, t) * pulse
+        f = self.fade * strength
+        c = np.minimum(core * f, 1.0)[:, :, None]
+        h = np.minimum(halo * f, 1.0)[:, :, None]
+        keep = (1.0 - c * self.CORE) * (1.0 - h * self.HALO)  # screen blend of both
+        out = 255.0 - (255.0 - img.astype(np.float32)) * keep
+        return out.astype(np.uint8)

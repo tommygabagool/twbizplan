@@ -1,0 +1,153 @@
+# Episode: Bona Dea, the Good Goddess (Rome, 62 BC)
+# Render:  python make_video.py episodes/bona-dea
+# script.md has the sources for each beat.
+
+title: Bona Dea
+subtitle: The goddess no man could name
+caption: "A man crept into Julius Caesar's house on the one night men were banned. It ended Caesar's marriage. Who was the Good Goddess?"
+hashtags: ["#mythology", "#history", "#ancientrome", "#juliuscaesar", "#folklore"]
+sources:
+  - "Plutarch, Life of Caesar 9–10, in Plutarch's Lives, the translation called Dryden's, revised by A. H. Clough, vol. IV (Boston: Little, Brown, 1865), pp. 264–266. Scan: https://commons.wikimedia.org/wiki/File:Plutarch%27s_Lives_(Clough,_v.4,_1865).djvu"
+  - "Cicero, Letters to Atticus 1.12, 1.13 and 1.16, in The Letters of Cicero, trans. E. S. Shuckburgh, vol. I (London: George Bell, 1899), pp. 27, 31, 37–40. Scan: https://commons.wikimedia.org/wiki/File:The_letters_of_Cicero_-_the_whole_extant_correspondence_in_chronological_order_(IA_lettersofcicero01ciceiala).pdf"
+  - "Juvenal, Satire 6.335–341, in Juvenal and Persius, trans. G. G. Ramsay (London: Heinemann, 1918), p. 109. Scan: https://commons.wikimedia.org/wiki/File:Juvenal_and_Persius_by_G._G._Ramsay.djvu"
+  - "Lactantius, Divine Institutes I.22, in The Ante-Nicene Fathers, vol. VII, trans. W. Fletcher (1886), p. 38. Scan: https://commons.wikimedia.org/wiki/File:The_Ante-Nicene_Fathers_-_translations_of_the_writings_of_the_Fathers_down_to_A.D._325_(IA_antenicenefather07robeuoft).pdf"
+
+voice:
+  provider: elevenlabs
+  elevenlabs: {voice: george}   # ElevenLabs' built-in George (free plan)
+  kokoro: {voice: bm_george, lang: en-gb}   # fallback if ElevenLabs is unavailable: set provider: kokoro
+  unit: beat              # read each beat in one go, so the intonation flows across sentences
+  beat_pause: 0.45        # silence between beats (s): short, to keep the pace up
+  fx: warm                # soft low-end lift, tamed harshness, gentle compression
+  reverb: 0.14            # faint room reverb
+  deess: 12               # de-esser: turns the S's down by up to 12 dB
+  say: {}                 # pronunciation fixes: spoken text only, captions keep the spelling
+
+timing: {target: 60.0}
+
+ambient:
+  preset: temple          # a low drone and soft air: a closed house at night
+  volume_db: -27
+  bells: ["And the goddess's true name"]
+
+script:
+  - text: A maid grabbed the singing girl. "Who are you?" The voice that answered was a man's.
+    source: Plutarch, Caesar 10 (Clough IV p.265, "Aurelia's woman met him, and invited him to play with her ... she presently pulled him forward, and asked him who he was, and whence he came ... and as he said so, betrayed himself by his voice").
+  - text: This was Julius Caesar's house, on the one night no man could enter.
+    source: Plutarch, Caesar 9–10 (Clough IV pp.264–265, "It is not lawful for a man to be by, nor so much as in the house, whilst the rites are celebrated"; Pompeia, Caesar's wife, "was at that time celebrating this feast"). Cicero, Att. 1.12 (Shuckburgh I p.27, "caught in woman's clothes at Gaius Caesar's house").
+  - text: Rome, 62 BC. The secret rite of the Good Goddess. Men were banished. Even paintings of men were veiled.
+    source: Plutarch, Caesar 9 (Clough IV p.265, "the husband ... and with him every male creature, quits the house ... the principal ceremonies are performed during the night"). Juvenal 6.335–341 (Ramsay p.109, "no picture of the male form may be exhibited except behind a veil"). Date, December 62 BC (Shuckburgh I, introduction p.xxvii).
+  - text: "The intruder: Publius Clodius. Rich, reckless, in love with Caesar's wife."
+    source: Plutarch, Caesar 9 (Clough IV p.264, "eminent both for his riches and eloquence, but in licentiousness of life and audacity exceeded the most noted profligates of the day. He was in love with Pompeia, Caesar's wife").
+  - text: Beardless, he came as a singing girl. A slave let him in and left him waiting. He crept through the house, dodging the lamps.
+    source: Plutarch, Caesar 10 (Clough IV p.265, "Clodius, who as yet had no beard ... took upon him the dress and ornaments of a singing woman ... introduced by the maid, who was in the intrigue ... as she was away a long time, he grew uneasy in waiting ... traversed the house from one room to another, still taking care to avoid the lights").
+  - text: That's when the maid found him.
+    source: Plutarch, Caesar 10 (Clough IV p.265, "till at last Aurelia's woman met him").
+  - text: "She screamed: a man! Caesar's mother locked the doors and hunted him with torches."
+    source: Plutarch, Caesar 10 (Clough IV p.266, "the woman shrieking, ran into the company where there were lights, and cried out, she had discovered a man ... Aurelia covered up the sacred things and stopped the proceedings, and having ordered the doors to be shut, went about with lights to find Clodius"). Aurelia is Caesar's mother (p.264).
+  - text: They found him hiding in his accomplice's room, and threw him out.
+    source: Plutarch, Caesar 10 (Clough IV p.266, "who was got into the maid's room that he had come in with, and was seized there. The women knew him, and drove him out of doors").
+  - text: By morning, all Rome knew. Caesar divorced his wife. Caesar's wife, he said, must be above suspicion.
+    source: Plutarch, Caesar 10 (Clough IV p.266, "In the morning, it was all about the town ... Caesar at once dismissed Pompeia ... 'I wished my wife to be not so much as suspected'"). Cicero, Att. 1.13 (Shuckburgh I p.31, "Caesar divorced his wife").
+  - text: Clodius walked free. The jury was bribed, Cicero wrote, with cash and favours from certain ladies.
+    source: Plutarch, Caesar 10 (Clough IV p.266, "Clodius, at any rate, escaped"). Cicero, Att. 1.16 (Shuckburgh I p.40, "he summoned them to an interview, made a promise, offered security, paid money down ... even favours from certain ladies, and introductions to young men of rank, were thrown in as a kind of pourboire to some of the jurors").
+  - text: And the goddess's true name? Two thousand years later, it's still a secret.
+    source: Plutarch, Caesar 9 (Clough IV p.265, the Greeks say she is "that mother of Bacchus whose name is not to be uttered"). Lactantius, Div. Inst. I.22 (ANF VII p.38, Varro writes "that, as long as she lived, no male except her husband saw her or heard her name. On this account women sacrifice to her in secret, and call her the Good Goddess"). Ancient writers only guessed at her name (Fauna, Fatua, Ops, Maia).
+
+# Shots: 'at' is the narration phrase where the shot starts; cuts land within 4–6 s of each other.
+shots:
+  - image: "File:Wall painting from Room H of the Villa of P. Fannius Synistor at Boscoreale MET DP118093.jpg"
+    crop: [0.34, 0.0, 0.86, 1.0]
+    motion: zoom_in
+    focus: [0.56, 0.32]
+    speed: 1.3
+    punch: a man's
+    why: "Hook: a woman with a kithara, a girl peering over her chair. Wall painting from the Villa of P. Fannius Synistor at Boscoreale, about 50–40 BC, Metropolitan Museum of Art (CC0)"
+  - image: "File:Head of Julius Caesar from Tusculum MAntTorino 2089 n01.jpg"
+    at: This was Julius Caesar's house
+    motion: zoom_in
+    focus: [0.5, 0.38]
+    speed: 1.3
+    flicker: true
+    why: "Julius Caesar: the Tusculum portrait, carved about 45–44 BC, in his lifetime. Museo di Antichità, Turin"
+  - image: "File:Pompeii Ruins Scenes of a Dionysiac Mystery Cult, Villa of the Mysteries Fresco, c. 50 BC (48445612742).jpg"
+    at: The secret rite
+    motion: pan_right
+    focus: [0.5, 0.45]
+    speed: 1.2
+    flicker: true
+    why: "A women's mystery rite in a Roman house: the frieze of the Villa of the Mysteries, Pompeii, about 50 BC"
+  - image: "File:Romans of the Decadence, by Thomas Couture, detail, 1847, oil on canvas - Fogg Art Museum, Harvard University - DSC01487.jpg"
+    at: "The intruder"
+    crop: [0.5, 0.16, 0.84, 0.98]
+    motion: zoom_in
+    focus: [0.55, 0.3]
+    speed: 1.3
+    why: "Rich and reckless: a young reveller with his wine cup. Thomas Couture, Romans of the Decadence (1847), detail, Harvard Art Museums"
+  - image: "File:Roman fresco depicting a man in a theater mask and a woman wearing a garland while playing a lyre, from Pompeii, 1st C. AD (48452359492).jpg"
+    at: Beardless
+    crop: [0.26, 0.12, 0.8, 0.9]
+    motion: pan_right
+    focus: [0.5, 0.4]
+    speed: 1.2
+    why: "Disguise and the lyre: an actor with his mask pushed up beside a woman with a lyre. Fresco from Pompeii, 1st century AD, Naples Archaeological Museum"
+  - image: "File:Une gardienne du feu sacre de vests by Louis Hector Leroux.jpg"
+    at: He crept through the house
+    motion: zoom_in
+    focus: [0.3, 0.62]
+    speed: 1.3
+    flicker: true
+    embers: true
+    why: "A dark house asleep by the fire: Louis Hector Leroux, A Guardian of the Sacred Fire of Vesta"
+  - image: "File:Villa dei Misteri V - 1.jpg"
+    at: That's when the maid found him
+    motion: zoom_in
+    focus: [0.6, 0.22]
+    speed: 1.2
+    punch: a man
+    why: "The scream: the terrified woman of the Villa of the Mysteries frieze, Pompeii, about 50 BC"
+  - image: "File:Leroux - Keeper of the Flame.png"
+    at: Caesar's mother locked the doors
+    motion: zoom_in
+    focus: [0.5, 0.35]
+    speed: 1.3
+    flicker: true
+    embers: true
+    why: "Fire in the night: Louis Hector Leroux, Keeper of the Flame (a Vestal; the Vestals led the Good Goddess's rites)"
+  - image: "File:Louis Hector Leroux--Vestal under lamp guarding flame--Drouot.png"
+    at: They found him hiding
+    motion: zoom_out
+    focus: [0.5, 0.45]
+    speed: 1.2
+    flicker: true
+    why: "The accomplice's room: Louis Hector Leroux, a young woman under a hanging lamp"
+  - image: "File:Sir Lawrence Alma-Tadema - The Women of Amphissa - 1978.12 - Clark Art InstituteFXD.jpg"
+    at: By morning
+    crop: [0.12, 0.0, 0.62, 1.0]
+    motion: pan_left
+    focus: [0.5, 0.4]
+    speed: 1.2
+    why: "Morning, and everyone knows: Lawrence Alma-Tadema, The Women of Amphissa (1887), Clark Art Institute"
+  - image: "File:Bust of Julius Caesar.jpg"
+    at: Caesar's wife, he said
+    motion: zoom_in
+    focus: [0.5, 0.3]
+    speed: 1.3
+    punch: above suspicion
+    why: "Caesar's verdict on his wife: marble bust of Julius Caesar, Greek Cross Hall, Vatican Museums"
+  - image: "File:Silver denarius of Julius Caesar MET DP143309.jpg"
+    at: The jury was bribed
+    motion: zoom_in
+    focus: [0.5, 0.5]
+    speed: 1.2
+    punch: with cash
+    why: "Roman silver: a denarius struck for Julius Caesar about 47–46 BC, Metropolitan Museum of Art (CC0)"
+  - image: "File:Louis-Héctor Leroux - Invocation to the Goddess Hygieia - 1972.51 - Yale University Art Gallery.jpg"
+    at: And the goddess's true name
+    motion: zoom_in
+    focus: [0.62, 0.22]
+    speed: 1.5
+    flicker: true
+    why: "Women pray to a goddess holding a bowl, a serpent coiled around her: the same figure the Good Goddess's statues show. Louis Hector Leroux, Invocation to the Goddess Hygieia, Yale University Art Gallery"
+
+thumbnail: {shot: 7, focus: [0.6, 0.3], zoom: 1.1}

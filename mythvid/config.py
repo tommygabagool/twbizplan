@@ -87,6 +87,7 @@ class Shot:
     punch: str | None = None  # narration phrase where the camera punches in (a quick zoom for emphasis)
     snow: bool = False  # falling snow over this shot
     flicker: bool = False  # firelight flicker on this shot (lamp- or fire-lit scenes)
+    embers: bool = False  # glowing sparks rising over this shot (torch- or fire-lit scenes)
 
 
 @dataclass
@@ -184,6 +185,7 @@ def load_episode(path: str | Path) -> Episode:
                 punch=s.get("punch"),
                 snow=bool(s.get("snow", False)),
                 flicker=bool(s.get("flicker", False)),
+                embers=bool(s.get("embers", False)),
             )
         )
     if not ep.shots:
